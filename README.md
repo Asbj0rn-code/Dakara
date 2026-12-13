@@ -12,6 +12,7 @@ HTML, CSS y JavaScript sin compilación ni dependencias. Se puede abrir en un na
 ├── gamejams.html           Campaña principal (calendario, sede, puestos)
 ├── campanas.html           Resto de campañas + Eco-Arcade
 ├── ediciones.html          Archivo de ediciones pasadas (piloto 2026)
+├── juegos.html             Arcade web: hub de juegos y Recicla Match
 ├── ods.html                Objetivos de Desarrollo Sostenible
 ├── empresa.html            Empresa, equipo y modelo de negocio
 ├── colabora.html           Patrocinio y niveles de colaboración
@@ -19,7 +20,9 @@ HTML, CSS y JavaScript sin compilación ni dependencias. Se puede abrir en un na
 ├── contacto.html           Contacto + bloque legal
 ├── assets/
 │   ├── css/styles.css      Sistema de diseño completo (tema claro/oscuro)
+│   ├── css/arcade.css      Hub de juegos y cartas (juegos.html y portada)
 │   ├── js/main.js          Navegación, tema, formulario, interacciones
+│   ├── js/arcade.js        Recicla Match: tablero, marcador y pantalla completa
 │   └── img/                Logotipo, favicons y fotografía
 ├── .github/workflows/deploy-pages.yml   Publicación en GitHub Pages
 └── odd/tasks/web-dakara.md              Registro de construcción e intenciones
@@ -57,6 +60,7 @@ El plan de empresa original (`.pdf`) **no se versiona**: está excluido en `.git
 - **Textos y secciones**: editar el HTML de la página correspondiente.
 - **Colores, tipografía y espaciado**: tokens CSS al inicio de `assets/css/styles.css`.
 - **Comportamiento**: `assets/js/main.js` (sin dependencias).
+- **Juegos**: `assets/js/arcade.js` (niveles en `LEVELS`, residuos y destinos en `RESIDUES`/`STREAMS`) y `assets/css/arcade.css` (hub y tablero).
 - **Tema**: oscuro por defecto; la elección del usuario se guarda en `localStorage` (`dakara-theme`).
 - **Caché**: las hojas de estilo se referencian con `?v=YYYYMMDDx`; al publicar cambios de CSS conviene subir ese sufijo para forzar la recarga.
 
