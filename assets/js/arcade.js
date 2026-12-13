@@ -6,79 +6,27 @@
   if (!board) return;
 
   /* ---------------------------------------------------------------------
-     Iconos
-     --------------------------------------------------------------------- */
-
-  var BOTTLE =
-    '<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">' +
-    '<path d="M19 5h10"/><path d="M21 5v6c0 3-5 4.5-5 9v20a4 4 0 0 0 4 4h8a4 4 0 0 0 4-4V20c0-4.5-5-6-5-9V5"/>' +
-    '<path d="M16 28h16"/></svg>';
-
-  var CAN =
-    '<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">' +
-    '<rect x="15" y="8" width="18" height="32" rx="4"/><path d="M15 15h18"/><path d="M15 33h18"/>' +
-    '<path d="M20 21h8"/><path d="M20 27h8"/></svg>';
-
-  var CUP =
-    '<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">' +
-    '<path d="M16 12h16l-2 26a3 3 0 0 1-3 2.8h-6a3 3 0 0 1-3-2.8Z"/><path d="M14 12h20"/>' +
-    '<path d="M18 20h12"/></svg>';
-
-  var PAPER =
-    '<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">' +
-    '<rect x="9" y="11" width="30" height="26" rx="3"/><path d="M15 18h12"/><path d="M15 24h18"/><path d="M15 30h10"/></svg>';
-
-  var BOX =
-    '<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">' +
-    '<path d="M24 8l13 6.5v19L24 40 11 33.5v-19Z"/><path d="M11 14.5L24 21l13-6.5"/><path d="M24 21v19"/></svg>';
-
-  var JAR =
-    '<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">' +
-    '<rect x="14" y="9" width="20" height="8" rx="2"/><path d="M16 17h16v20a5 5 0 0 1-5 5h-6a5 5 0 0 1-5-5Z"/>' +
-    '<path d="M16 27h16"/></svg>';
-
-  var APPLE =
-    '<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">' +
-    '<path d="M24 15c-6-4-14 0-14 9s7 15 14 15 14-6 14-15-8-13-14-9Z"/><path d="M24 15V8"/>' +
-    '<path d="M24 8c4-2 7-1 8 1-2 2-5 2-8 0Z"/></svg>';
-
-  var BATTERY =
-    '<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">' +
-    '<rect x="12" y="16" width="24" height="21" rx="3"/><path d="M19 16v-3h10v3"/>' +
-    '<path d="M28 21l-6 8h5l-1 6 6-8h-5l1-6Z"/></svg>';
-
-  var BULB =
-    '<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">' +
-    '<path d="M24 6a12 12 0 0 1 7 21.7V31H17v-3.3A12 12 0 0 1 24 6Z"/>' +
-    '<path d="M19 36h10"/><path d="M21 41h6"/></svg>';
-
-  var BIN =
-    '<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">' +
-    '<path d="M11 15h26l-2.4 22.2a4 4 0 0 1-4 3.6h-13.2a4 4 0 0 1-4-3.6Z"/><path d="M8 15h32"/>' +
-    '<path d="M20 15V10a3 3 0 0 1 3-3h2a3 3 0 0 1 3 3v5"/><path d="M20 22v11"/><path d="M28 22v11"/></svg>';
-
-  /* ---------------------------------------------------------------------
-     Datos: destinos, residuos y niveles
+     Iconos: emoji nativos del dispositivo
      --------------------------------------------------------------------- */
 
   var STREAMS = {
-    amarillo: { label: "Amarillo", stream: "Envases ligeros", color: "#ffd84d" },
-    azul: { label: "Azul", stream: "Papel y cartón", color: "#8fb6ff" },
-    verde: { label: "Verde", stream: "Envases de vidrio", color: "#86dfa2" },
-    marron: { name: "Marrón", stream: "Residuos orgánicos", color: "#d9a86c" },
-    especiales: { label: "Punto limpio", stream: "Especiales y peligrosos", color: "#b9a6ff" }
+    amarillo: { label: "Amarillo", stream: "Envases ligeros", color: "#ffd84d", emoji: "🟡" },
+    azul: { label: "Azul", stream: "Papel y cartón", color: "#8fb6ff", emoji: "🔵" },
+    verde: { label: "Verde", stream: "Envases de vidrio", color: "#86dfa2", emoji: "🟢" },
+    marron: { label: "Marrón", stream: "Residuos orgánicos", color: "#d9a86c", emoji: "🟤" },
+    especiales: { label: "Punto limpio", stream: "Especiales y peligrosos", color: "#b9a6ff", emoji: "♻️" }
   };
 
   var RESIDUES = {
-    botella: { name: "Botella de plástico", sub: "Envase PET", stream: "amarillo", icon: BOTTLE },
-    lata: { name: "Lata de refresco", sub: "Aluminio", stream: "amarillo", icon: CAN },
-    yogur: { name: "Vaso de yogur", sub: "Plástico", stream: "amarillo", icon: CUP },
-    periodico: { name: "Periódico", sub: "Papel usado", stream: "azul", icon: PAPER },
-    caja: { name: "Caja de cartón", sub: "Cartón", stream: "azul", icon: BOX },
-    frasco: { name: "Frasco de vidrio", sub: "Vidrio", stream: "verde", icon: JAR },
-    restos: { name: "Restos de comida", sub: "Orgánico", stream: "marron", icon: APPLE },
-    pila: { name: "Pila usada", sub: "Residuo especial", stream: "especiales", icon: BATTERY },
-    bombilla: { name: "Bombilla fundida", sub: "Residuo especial", stream: "especiales", icon: BULB }
+    botella: { name: "Botella de plástico", sub: "Envase PET", stream: "amarillo", emoji: "🧴" },
+    lata: { name: "Lata de refresco", sub: "Aluminio", stream: "amarillo", emoji: "🥫" },
+    yogur: { name: "Vaso de yogur", sub: "Plástico", stream: "amarillo", emoji: "🥣" },
+    periodico: { name: "Periódico", sub: "Papel usado", stream: "azul", emoji: "📰" },
+    caja: { name: "Caja de cartón", sub: "Cartón", stream: "azul", emoji: "📦" },
+    frasco: { name: "Frasco de vidrio", sub: "Vidrio", stream: "verde", emoji: "🫙" },
+    restos: { name: "Restos de comida", sub: "Orgánico", stream: "marron", emoji: "🍎" },
+    pila: { name: "Pila usada", sub: "Residuo especial", stream: "especiales", emoji: "🔋" },
+    bombilla: { name: "Bombilla fundida", sub: "Residuo especial", stream: "especiales", emoji: "💡" }
   };
 
   var LEVELS = [
@@ -219,9 +167,9 @@
   function residueMarkup(residue) {
     return (
       '<span class="flip__tag">Residuo</span>' +
-      '<span class="flip__art">' +
-      residue.icon +
-      "</span>" +
+      '<span class="flip__art"><span class="flip__emoji" aria-hidden="true">' +
+      residue.emoji +
+      "</span></span>" +
       '<span class="flip__name">' +
       residue.name +
       "</span>" +
@@ -235,9 +183,9 @@
     var stream = STREAMS[streamKey];
     return (
       '<span class="flip__bin-bar"><span>Contenedor</span><span>' + (blind ? "?" : "") + "</span></span>" +
-      '<span class="flip__art">' +
-      BIN +
-      "</span>" +
+      '<span class="flip__art"><span class="flip__emoji" aria-hidden="true">' +
+      stream.emoji +
+      "</span></span>" +
       '<span class="flip__name">' +
       stream.label +
       "</span>" +

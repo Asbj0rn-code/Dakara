@@ -209,6 +209,12 @@
   height: auto;
 }
 
+.teaser-emoji {
+  font-family: "Apple Color Emoji", "Segoe UI Emoji", "Noto Color Emoji", "Twemoji Mozilla", sans-serif;
+  font-size: clamp(1.9rem, 6vw, 2.9rem);
+  line-height: 1;
+}
+
 .teaser-card--bin {
   background: #ffd84d;
 }
@@ -855,6 +861,12 @@
   color: var(--ink);
 }
 
+.flip__emoji {
+  font-family: "Apple Color Emoji", "Segoe UI Emoji", "Noto Color Emoji", "Twemoji Mozilla", sans-serif;
+  font-size: clamp(1.7rem, 6vw, 3rem);
+  line-height: 1;
+}
+
 .flip__art svg {
   width: min(64%, 84px);
   height: auto;
@@ -950,6 +962,10 @@
 
   .flip__bin-bar {
     font-size: clamp(0.3rem, 5.5cqw, 0.44rem);
+  }
+
+  .flip__emoji {
+    font-size: clamp(1rem, 30cqw, 3.2rem);
   }
 
   .flip.is-blind .flip__name {
