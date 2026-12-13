@@ -504,7 +504,9 @@
   var gameEl = el.game;
 
   function nativeFullscreen() {
-    return document.fullscreenElement || document.webkitFullscreenElement || null;
+    var fullscreen = document.fullscreenElement || document.webkitFullscreenElement || null;
+    if (!fullscreen || !gameEl) return null;
+    return fullscreen === gameEl || gameEl.contains(fullscreen) ? fullscreen : null;
   }
 
   function inImmersive() {

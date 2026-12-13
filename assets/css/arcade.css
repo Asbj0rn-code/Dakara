@@ -1389,3 +1389,350 @@ body.is-locked {
     transform: rotateY(180deg);
   }
 }
+
+/* ==========================================================================
+   CIERRA EL GRIFO — supervivencia con agua
+   ========================================================================== */
+
+#cierra-el-grifo {
+  scroll-margin-top: 104px;
+}
+
+.hubcard__visual--water {
+  background-color: #120c24;
+  background-image:
+    radial-gradient(circle at 28% 18%, rgba(121, 226, 255, 0.2), transparent 55%),
+    radial-gradient(rgba(200, 255, 62, 0.12) 1.5px, transparent 1.6px);
+  background-size: auto, 16px 16px;
+}
+
+.faucet-mini {
+  display: block;
+  width: min(280px, 100%);
+  height: auto;
+}
+
+.faucet-stage {
+  position: relative;
+  padding: 0;
+  background: #0d0820;
+  overflow: hidden;
+}
+
+.game--faucet .faucet-stage {
+  min-height: clamp(380px, 56vh, 640px);
+}
+
+.faucet-canvas {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.faucet-grid {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  display: grid;
+  grid-template-columns: repeat(var(--fg-cols, 4), minmax(0, 1fr));
+  grid-template-rows: repeat(var(--fg-rows, 2), minmax(0, 1fr));
+  gap: clamp(6px, 1.5vw, 18px);
+  padding: clamp(14px, 3vw, 30px);
+  padding-bottom: var(--fg-bottom, 120px);
+  pointer-events: none;
+}
+
+.faucet {
+  position: relative;
+  pointer-events: auto;
+  justify-self: center;
+  align-self: center;
+  display: grid;
+  place-items: center;
+  width: min(80%, 160px);
+  height: min(80%, 160px);
+  padding: 0;
+  border: 0;
+  border-radius: 24%;
+  background: transparent;
+  color: #f7f3e6;
+  cursor: pointer;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+  filter: drop-shadow(0 5px 0 rgba(0, 0, 0, 0.35));
+  transition: transform 0.14s var(--ease), filter 0.14s var(--ease);
+}
+
+.faucet__svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.faucet .faucet__lever {
+  color: var(--lime);
+  transform-box: view-box;
+  transform-origin: 32px 17px;
+  transition: transform 0.2s var(--ease), color 0.2s var(--ease);
+}
+
+.faucet.is-open {
+  color: #ffe9e5;
+  filter: drop-shadow(0 0 14px rgba(255, 107, 94, 0.55))
+    drop-shadow(0 5px 0 rgba(0, 0, 0, 0.35));
+}
+
+.faucet.is-open .faucet__lever {
+  color: #ff6b5e;
+  transform: rotate(-48deg);
+}
+
+.faucet.is-open::after {
+  content: "";
+  position: absolute;
+  inset: 12%;
+  border: 2px solid rgba(255, 107, 94, 0.55);
+  border-radius: 50%;
+  pointer-events: none;
+  animation: faucet-pulse 1.2s ease-out infinite;
+}
+
+@keyframes faucet-pulse {
+  0% {
+    transform: scale(0.82);
+    opacity: 0.9;
+  }
+  70%,
+  100% {
+    transform: scale(1.08);
+    opacity: 0;
+  }
+}
+
+.faucet:active {
+  transform: scale(0.94);
+}
+
+.faucet:focus-visible {
+  outline: 3px solid var(--lime);
+  outline-offset: 4px;
+  border-radius: 24%;
+}
+
+@media (hover: hover) {
+  .faucet:hover {
+    transform: translateY(-2px) scale(1.04);
+  }
+
+  .faucet.is-open:hover {
+    filter: drop-shadow(0 0 18px rgba(255, 107, 94, 0.7))
+      drop-shadow(0 7px 0 rgba(0, 0, 0, 0.35));
+  }
+}
+
+.faucet-meter {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 14px;
+  border-bottom: 2px solid var(--line);
+  background: var(--paper-2);
+}
+
+.faucet-meter__label {
+  flex: 0 0 auto;
+  font-family: var(--font-pixel);
+  font-size: 0.46rem;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  color: var(--muted);
+}
+
+.faucet-meter__track {
+  flex: 1;
+  height: 12px;
+  border: 2px solid var(--line);
+  border-radius: 999px;
+  background: var(--surface);
+  overflow: hidden;
+}
+
+.faucet-meter__fill {
+  display: block;
+  width: 0;
+  height: 100%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #79e2ff, #5b3dff 62%, #ff6b5e);
+  transition: width 0.15s linear;
+}
+
+.faucet-meter__pct {
+  min-width: 40px;
+  text-align: right;
+  font-family: var(--font-pixel);
+  font-size: 0.56rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.faucet-meter.is-high .faucet-meter__fill {
+  background: linear-gradient(90deg, #ffd84d, #ff6b5e);
+}
+
+.faucet-meter.is-high .faucet-meter__pct {
+  color: var(--coral);
+}
+
+.faucet-start__panel {
+  width: min(440px, 100%);
+  max-height: 100%;
+  overflow: auto;
+  padding: 22px 20px;
+  text-align: left;
+}
+
+.faucet-start__lead {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.9rem;
+  line-height: 1.5;
+  text-align: center;
+}
+
+.faucet-start__list {
+  display: grid;
+  gap: 8px;
+  margin: 14px 0;
+  padding: 0;
+  list-style: none;
+}
+
+.faucet-start__list li {
+  display: flex;
+  align-items: flex-start;
+  gap: 9px;
+  color: var(--muted);
+  font-size: 0.86rem;
+  line-height: 1.45;
+}
+
+.faucet-start__list b {
+  display: grid;
+  flex: 0 0 auto;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  border: 2px solid var(--line);
+  border-radius: 7px;
+  background: var(--lime);
+  color: #171029;
+  font-family: var(--font-pixel);
+  font-size: 0.5rem;
+}
+
+.faucet-start__panel .btn {
+  width: 100%;
+}
+
+.game.is-immersive .faucet-stage,
+.game:fullscreen .faucet-stage,
+.game:-webkit-full-screen .faucet-stage {
+  min-height: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .faucet,
+  .faucet__lever,
+  .faucet-meter__fill {
+    transition: none;
+  }
+
+  .faucet.is-open::after {
+    animation: none;
+    opacity: 0.45;
+  }
+}
+
+/* Escritorio y tablet apaisados: HUD arriba y tanque a todo el ancho */
+@media (orientation: landscape) and (min-width: 900px) {
+  .game--faucet,
+  .game--faucet.is-immersive,
+  .game--faucet:fullscreen,
+  .game--faucet:-webkit-full-screen {
+    display: flex;
+    flex-direction: column;
+    grid-template-columns: none;
+    grid-template-rows: none;
+    grid-template-areas: none;
+  }
+
+  .game--faucet .game__rail,
+  .game--faucet.is-immersive .game__rail,
+  .game--faucet:fullscreen .game__rail,
+  .game--faucet:-webkit-full-screen .game__rail {
+    display: flex;
+    flex-direction: column;
+    border-right: 0;
+    overflow: visible;
+  }
+
+  .game--faucet .game__bar,
+  .game--faucet.is-immersive .game__bar,
+  .game--faucet:fullscreen .game__bar,
+  .game--faucet:-webkit-full-screen .game__bar {
+    flex-direction: row;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 14px;
+  }
+
+  .game--faucet .game__stats,
+  .game--faucet.is-immersive .game__stats,
+  .game--faucet:fullscreen .game__stats,
+  .game--faucet:-webkit-full-screen .game__stats {
+    display: flex;
+    flex-wrap: wrap;
+    margin-left: auto;
+  }
+
+  .game--faucet .game__actions,
+  .game--faucet.is-immersive .game__actions,
+  .game--faucet:fullscreen .game__actions,
+  .game--faucet:-webkit-full-screen .game__actions {
+    width: auto;
+    flex-direction: row;
+  }
+
+  .game--faucet .game__actions .btn,
+  .game--faucet.is-immersive .game__actions .btn,
+  .game--faucet:fullscreen .game__actions .btn,
+  .game--faucet:-webkit-full-screen .game__actions .btn {
+    width: auto;
+  }
+
+  .game--faucet .game__board,
+  .game--faucet.is-immersive .game__board,
+  .game--faucet:fullscreen .game__board,
+  .game--faucet:-webkit-full-screen .game__board {
+    grid-area: auto;
+    flex: 0 0 auto;
+  }
+
+  .game--faucet .game__foot,
+  .game--faucet.is-immersive .game__foot,
+  .game--faucet:fullscreen .game__foot,
+  .game--faucet:-webkit-full-screen .game__foot {
+    grid-area: auto;
+  }
+
+  .game--faucet.is-immersive .game__board,
+  .game--faucet:fullscreen .game__board,
+  .game--faucet:-webkit-full-screen .game__board {
+    flex: 1;
+    min-height: 0;
+  }
+}
