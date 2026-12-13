@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<script>(function(){var d=document.documentElement,t=null;try{t=localStorage.getItem("dakara-theme")}catch(e){}if(t!=="dark"&&t!=="light"){t="dark"}d.setAttribute("data-theme",t);d.classList.add("js")})();</script>
+
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Juegos · Arcade web de DAKARA Entertainment</title>
+<meta name="description" content="Arcade web de DAKARA Entertainment: juegos de navegador sobre reciclaje y ODS que se juegan sin instalar nada, también en el móvil. Primer juego: Recicla Match, une cada residuo con su contenedor.">
+<meta name="theme-color" content="#0F0A1C">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Arcade web de DAKARA Entertainment">
+<meta property="og:description" content="Juegos de navegador sobre reciclaje y ODS. Recicla Match: une cada residuo con su contenedor.">
+<link rel="icon" type="image/png" sizes="32x32" href="assets/img/favicon-32.png">
+<link rel="icon" type="image/png" sizes="64x64" href="assets/img/favicon-64.png">
+<link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bungee&family=Silkscreen:wght@400;700&family=Sora:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/styles.css?v=20261213k">
+<link rel="stylesheet" href="assets/css/arcade.css?v=20261213l">
+</head>
+<body>
+<a class="skip-link" href="#contenido">Saltar al contenido</a>
+
+<header class="site-header">
+  <div class="wrap site-header__inner">
+    <a class="brand" href="index.html" aria-label="DAKARA Entertainment, inicio">
+      <img class="brand__mark" src="assets/img/dakara-symbol.webp" alt="" width="26" height="42">
+      <span class="brand__text"><span class="brand__name">Dakara</span></span>
+    </a>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="menu" aria-label="Abrir menú" data-nav-toggle><span></span></button>
+    <nav class="site-nav" id="menu" aria-label="Navegación principal" data-nav>
+      <a href="gamejams.html">Game Jams</a>
+      <a href="ediciones.html">Ediciones</a>
+      <a href="campanas.html">Campañas</a>
+      <a href="ods.html">ODS</a>
+      <a href="empresa.html">Empresa</a>
+      <a href="colabora.html">Colabora</a>
+      <a href="noticias.html">Noticias</a>
+      <a href="contacto.html">Contacto</a>
+      <a class="nav-play" href="juegos.html" aria-current="page"><svg class="nav-play__icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M8.5 5.2v13.6L20 12Z"/></svg>Juegos</a>
+    </nav>
+    <a class="btn site-header__cta" href="colabora.html">Contratar</a>
+    <button class="theme-toggle" type="button" aria-label="Activar modo claro" aria-pressed="true" data-theme-toggle>
+      <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 2.5v2.6M12 18.9v2.6M2.5 12h2.6M18.9 12h2.6M5.2 5.2l1.9 1.9M16.9 16.9l1.9 1.9M18.8 5.2l-1.9 1.9M7.1 16.9l-1.9 1.9" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+      <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20.5 14.5A8.5 8.5 0 0 1 9.5 3.5a8.5 8.5 0 1 0 11 11Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>
+    </button>
+  </div>
+</header>
+
+<main id="contenido">
+
+  <section class="page-hero">
+    <div class="wrap page-hero__inner">
+      <div class="page-hero__copy">
+        <nav class="breadcrumb" aria-label="Migas de pan"><a href="index.html">Inicio</a><span>/</span><span>Juegos</span></nav>
+        <h1>Arcade web</h1>
+        <p class="lead">Juegos de navegador sobre reciclaje y ODS que se abren sin instalar nada. Se juegan con el dedo o con el teclado, en cualquier pantalla, y se pueden poner a pantalla completa.</p>
+        <div class="btn-row">
+          <a class="btn-arcade" href="#recicla-match">
+            <span class="btn-arcade__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor" focusable="false"><path d="M8.5 5.2v13.6L20 12Z"/></svg></span>
+            <span class="btn-arcade__label">Jugar a Recicla Match</span>
+          </a>
+          <a class="btn btn--ghost" href="campanas.html#recicla">Ver la campaña</a>
+        </div>
+      </div>
+      <figure class="page-hero__media arcade-teaser">
+        <div class="teaser-board" aria-hidden="true">
+          <div class="teaser-card">
+            <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M19 5h10"/><path d="M21 5v6c0 3-5 4.5-5 9v20a4 4 0 0 0 4 4h8a4 4 0 0 0 4-4V20c0-4.5-5-6-5-9V5"/><path d="M16 28h16"/></svg>
+          </div>
+          <div class="teaser-card teaser-card--bin">
+            <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M11 15h26l-2.4 22.2a4 4 0 0 1-4 3.6h-13.2a4 4 0 0 1-4-3.6Z"/><path d="M8 15h32"/><path d="M20 15V10a3 3 0 0 1 3-3h2a3 3 0 0 1 3 3v5"/><path d="M20 22v11"/><path d="M28 22v11"/></svg>
+          </div>
+          <div class="teaser-card teaser-card--back" aria-hidden="true">?</div>
+          <div class="teaser-card">
+            <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="11" width="30" height="26" rx="3"/><path d="M15 18h12"/><path d="M15 24h18"/><path d="M15 30h10"/></svg>
+          </div>
+        </div>
+        <p class="teaser-note">4 niveles · 2 minutos</p>
+      </figure>
+    </div>
+  </section>
+
+  <section class="section" id="juegos">
+    <div class="wrap">
+      <div class="section-head">
+        <div class="section-head__text">
+          <h2>Elige un juego</h2>
+          <p class="lead">Un hub pequeño y creciente: cada juego enseña un gesto sostenible en menos de dos minutos. El primero ya está disponible; los siguientes están en el taller.</p>
+        </div>
+      </div>
+
+      <ul class="arcade-hub">
+        <li class="hubcard hubcard--play">
+          <div class="hubcard__visual" aria-hidden="true">
+            <div class="hubcard__mini">
+              <div class="teaser-card teaser-card--matched">
+                <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M19 5h10"/><path d="M21 5v6c0 3-5 4.5-5 9v20a4 4 0 0 0 4 4h8a4 4 0 0 0 4-4V20c0-4.5-5-6-5-9V5"/><path d="M16 28h16"/></svg>
+              </div>
+              <div class="teaser-card teaser-card--bin teaser-card--matched">
+                <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M11 15h26l-2.4 22.2a4 4 0 0 1-4 3.6h-13.2a4 4 0 0 1-4-3.6Z"/><path d="M8 15h32"/><path d="M20 15V10a3 3 0 0 1 3-3h2a3 3 0 0 1 3 3v5"/><path d="M20 22v11"/><path d="M28 22v11"/></svg>
+              </div>
+            </div>
+          </div>
+          <div class="hubcard__body">
+            <div class="hubcard__meta">
+              <span class="chip chip--lime">Disponible</span>
+              <span class="chip">4 niveles</span>
+              <span class="chip">Táctil</span>
+            </div>
+            <h3>Recicla Match</h3>
+            <p>Memoria de residuos: empareja cada residuo con su contenedor. Cuatro niveles, del tablero corto al que se juega a ciegas.</p>
+            <a class="btn-arcade btn-arcade--sm" href="#recicla-match">
+              <span class="btn-arcade__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor" focusable="false"><path d="M8.5 5.2v13.6L20 12Z"/></svg></span>
+              <span class="btn-arcade__label">Jugar ahora</span>
+            </a>
+          </div>
+        </li>
+
+        <li class="hubcard hubcard--soon">
+          <div class="hubcard__visual hubcard__visual--soon" aria-hidden="true">
+            <div class="teaser-card teaser-card--back">?</div>
+          </div>
+          <div class="hubcard__body">
+            <h3>No Desperdicies</h3>
+            <p>La nevera del juego: coloca, aprovecha y no tires comida. Versión corta de la campaña para ferias y aulas.</p>
+            <p class="chip chip--soon">Próximamente</p>
+          </div>
+        </li>
+
+        <li class="hubcard hubcard--soon">
+          <div class="hubcard__visual hubcard__visual--soon" aria-hidden="true">
+            <div class="teaser-card teaser-card--back">?</div>
+          </div>
+          <div class="hubcard__body">
+            <h3>Reto Verde</h3>
+            <p>Preguntas rápidas por equipos sobre residuos, agua y energía. Pensado para proyectar en un aula o en una feria.</p>
+            <p class="chip chip--soon">Próximamente</p>
+          </div>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="section section--paper2" id="recicla-match">
+    <div class="wrap">
+      <div class="section-head">
+        <div class="section-head__text">
+          <h2>Recicla Match</h2>
+          <p class="lead">Cuatro niveles y un tablero que crece: de 6 cartas a 18. Los contenedores repiten color y, en el último nivel, dejan de decir qué residuo admiten: solo queda el color.</p>
+        </div>
+        <div class="camp__tags">
+          <span class="ods-badge ods-11">ODS 11</span>
+          <span class="ods-badge ods-12">ODS 12</span>
+        </div>
+      </div>
+
+      <div class="arcade-stage">
+        <div class="game" data-game aria-labelledby="juego-title">
+          <div class="game__rail">
+            <div class="game__bar">
+              <h3 class="game__title" id="juego-title">Recicla Match</h3>
+              <div class="game__stats">
+                <span class="stat-chip"><b data-level>1/4</b><span>Nivel</span></span>
+                <span class="stat-chip"><b data-found>0/3</b><span>Parejas</span></span>
+                <span class="stat-chip"><b data-moves>0</b><span>Intentos</span></span>
+                <span class="stat-chip"><b data-time>0:00</b><span>Tiempo</span></span>
+              </div>
+              <div class="game__actions">
+                <button class="btn btn--on-dark" type="button" data-restart>Barajar de nuevo</button>
+                <button class="btn" type="button" data-fullscreen aria-pressed="false">
+                  <span data-fullscreen-label>Pantalla completa</span>
+                </button>
+              </div>
+            </div>
+
+            <div class="game__levels">
+              <span class="game__levels-label">Elige nivel</span>
+              <div class="level-picker" data-levels role="group" aria-label="Niveles del juego"></div>
+            </div>
+          </div>
+
+          <div class="game__board">
+            <div class="arcade-board" data-board role="group" aria-label="Tablero de cartas: residuos y contenedores"></div>
+          </div>
+
+          <div class="game__foot">
+            <p class="game__hint">Toca dos cartas: un residuo y su contenedor. En el nivel 4 los contenedores solo muestran su color.</p>
+            <p class="game__status" data-status role="status" aria-live="polite"></p>
+          </div>
+
+          <div class="game__rotate" data-rotate hidden>
+            <div class="game__rotate-panel">
+              <svg class="game__rotate-icon" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+                <rect x="23" y="5" width="18" height="32" rx="4"/>
+                <path d="M29 32h6"/>
+                <path d="M9 22a23 23 0 0 0 4.5 27"/>
+                <path d="M5 42l4 7 7-3"/>
+              </svg>
+              <h3>Gira el dispositivo</h3>
+              <p>Recicla Match se juega en horizontal. Gira el móvil o la tablet para seguir.</p>
+              <button class="btn btn--on-dark" type="button" data-exit-rotate>Salir de pantalla completa</button>
+            </div>
+          </div>
+
+          <div class="game__board">
+            <div class="arcade-board" data-board role="group" aria-label="Tablero de cartas: residuos y contenedores"></div>
+          </div>
+
+          <div class="game__foot">
+            <p class="game__hint">Toca dos cartas: un residuo y su contenedor. En el nivel 4 los contenedores solo muestran su color.</p>
+            <p class="game__status" data-status role="status" aria-live="polite"></p>
+          </div>
+
+          <div class="win" data-win hidden>
+            <div class="win__panel" role="dialog" aria-modal="true" aria-labelledby="win-title">
+              <p class="win__kicker" data-win-kicker>Nivel 1 de 4</p>
+              <h3 id="win-title" data-win-title>Nivel superado</h3>
+              <p class="win__stars" data-win-stars aria-hidden="true"></p>
+              <ul class="win__stats">
+                <li><b data-win-moves>0</b><span>Intentos</span></li>
+                <li><b data-win-time>0:00</b><span>Tiempo</span></li>
+              </ul>
+              <p class="game__hint" data-win-best></p>
+              <div class="btn-row">
+                <button class="btn" type="button" data-next-level>Siguiente nivel</button>
+                <button class="btn btn--ghost" type="button" data-play-again>Repetir nivel</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <noscript>
+          <p class="arcade-noscript">El juego necesita JavaScript. Los contenedores y sus residuos están explicados igualmente en la lista de abajo.</p>
+        </noscript>
+      </div>
+
+      <div class="grid grid--2" style="margin-top:32px">
+        <div>
+          <h3>Cómo se juega</h3>
+          <ol class="arcade-rules">
+            <li><b>Levanta dos cartas</b> por turno. Cada carta es un residuo o un contenedor.</li>
+            <li><b>Si forman pareja</b> (el residuo va a ese contenedor), se quedan boca arriba y sumas una.</li>
+            <li><b>Si no</b>, se vuelven a girar: memoriza dónde estaban y prueba otra vez.</li>
+            <li><b>Completa todas las parejas</b> con los menos intentos posible: cada nivel guarda su mejor marca en tu navegador.</li>
+          </ol>
+        </div>
+        <div>
+          <h3>Los cinco destinos</h3>
+          <ul class="arcade-legend">
+            <li><span style="--dot-color:#ffd84d"></span>Amarillo · envases</li>
+            <li><span style="--dot-color:#8fb6ff"></span>Azul · papel y cartón</li>
+            <li><span style="--dot-color:#86dfa2"></span>Verde · vidrio</li>
+            <li><span style="--dot-color:#d9a86c"></span>Marrón · orgánico</li>
+            <li><span style="--dot-color:#b9a6ff"></span>Punto limpio · especiales</li>
+          </ul>
+          <p class="arcade-noscript" style="border-style:solid">La pila no va en ningún contenedor de calle: se lleva al punto limpio o al comercio donde la recogieron. Es la pareja que más se falla.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap" style="text-align:center">
+      <h2 style="max-width:22ch;margin-inline:auto">Llévate el arcade a tu centro</h2>
+      <p class="lead" style="margin-inline:auto">Estos juegos son la versión web de lo que montamos en la red Eco-Arcade: cortos, táctiles y con la acción sostenible como recompensa. Podemos adaptarlos a tu campaña.</p>
+      <div class="btn-row" style="justify-content:center">
+        <a class="btn" href="contacto.html?motivo=arcade">Pedir una demo</a>
+        <a class="btn btn--ghost" href="campanas.html#ecoarcade">Ver Eco-Arcade</a>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer__call">
+      <p class="footer__giant" aria-hidden="true">Dakara<span>.</span></p>
+      <div class="footer__top">
+      <div class="footer__brand">
+        <a class="brand" href="index.html" aria-label="DAKARA Entertainment, inicio">
+          <span class="brand__tile"><img class="brand__mark" src="assets/img/dakara-symbol.webp" alt="" width="24" height="38"></span>
+          <span class="brand__text"><span class="brand__name">Dakara</span><span class="brand__sub">Entertainment</span></span>
+        </a>
+        <p>Enciende tus ideas, transforma el mundo. Videojuegos, eventos y tecnología para entender los ODS jugando.</p>
+        <p class="mono">Plaza de los Mostenses 13 · 28015 Madrid</p>
+      </div>
+      <nav class="footer__nav" aria-label="Navegación del pie">
+        <div><h3>Empresa</h3><ul><li><a href="empresa.html">Quiénes somos</a></li><li><a href="empresa.html#equipo">Equipo</a></li><li><a href="noticias.html">Noticias</a></li><li><a href="contacto.html">Contacto</a></li></ul></div>
+        <div><h3>Campañas</h3><ul><li><a href="gamejams.html">Game Jams</a></li>
+            <li><a href="ediciones.html">Ediciones pasadas</a></li><li><a href="campanas.html#recicla">Recicla y Gana</a></li><li><a href="campanas.html#ecoarcade">Eco-Arcade</a></li><li><a href="campanas.html#desperdicio">No Desperdicies</a></li></ul></div>
+        <div><h3>Juega</h3><ul><li><a href="juegos.html">Arcade web</a></li><li><a href="juegos.html#recicla-match">Recicla Match</a></li><li><a href="juegos.html#juegos">Todos los juegos</a></li></ul></div>
+      </nav>
+      </div>
+    </div>
+    <div class="footer__bottom">
+      <p>© <span data-year>2026</span> DAKARA Entertainment S.L. · Proyecto académico IPE II/Sostenibilidad · IES Infanta Elena</p>
+      <ul class="footer__legal"><li><a href="contacto.html#legal">Aviso legal</a></li><li><a href="contacto.html#legal">Privacidad</a></li><li><a href="contacto.html#legal">Cookies</a></li></ul>
+    </div>
+  </div>
+</footer>
+
+<script src="assets/js/main.js" defer></script>
+<script src="assets/js/arcade.js" defer></script>
+</body>
+</html>

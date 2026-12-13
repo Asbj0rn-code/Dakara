@@ -32,7 +32,7 @@
     });
 
     window.addEventListener("resize", function () {
-      if (window.innerWidth > 1080) closeNav();
+      if (window.innerWidth > 1240) closeNav();
     });
   }
 

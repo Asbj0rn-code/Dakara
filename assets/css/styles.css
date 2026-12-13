@@ -2053,14 +2053,15 @@ main [id] {
   }
 }
 
-@media (max-width: 1080px) {
+@media (max-width: 1240px) {
   .nav-toggle {
     display: grid;
+    margin-left: auto;
   }
 
   .site-nav {
     position: fixed;
-    inset: 70px 0 auto;
+    inset: 92px 0 auto;
     flex-direction: column;
     align-items: stretch;
     gap: 0;
@@ -2089,7 +2090,9 @@ main [id] {
   .site-nav a[aria-current="page"] {
     border-bottom-color: var(--ink);
   }
+}
 
+@media (max-width: 1080px) {
   .site-header__cta {
     display: none;
   }
@@ -4277,6 +4280,59 @@ html[data-theme="dark"] .theme-toggle .icon-moon {
   margin-left: 4px;
   padding: 11px 16px;
   font-size: 0.66rem;
+}
+
+/* Entrada destacada al arcade en la barra superior */
+.site-nav a.nav-play {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  margin-left: 6px;
+  padding: 9px 14px;
+  border: 2px solid var(--primary-border);
+  border-radius: 12px;
+  background: var(--primary-bg);
+  color: var(--primary-fg);
+  font-size: 0.68rem;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  box-shadow: 3px 3px 0 var(--shadow);
+  transition: transform 0.12s var(--ease), box-shadow 0.12s var(--ease),
+    background 0.12s var(--ease), color 0.12s var(--ease);
+}
+
+.site-nav a.nav-play:hover,
+.site-nav a.nav-play:focus-visible {
+  background: var(--btn-hover-bg);
+  color: var(--btn-hover-fg);
+  border-color: transparent;
+  transform: translate(-2px, -2px);
+  box-shadow: 5px 5px 0 var(--shadow);
+}
+
+.site-nav a.nav-play[aria-current="page"] {
+  border-color: var(--primary-border);
+  box-shadow: 3px 3px 0 var(--shadow);
+}
+
+.nav-play__icon {
+  width: 13px;
+  height: 13px;
+  flex: 0 0 auto;
+}
+
+@media (max-width: 1240px) {
+  .site-nav a.nav-play {
+    justify-content: center;
+    margin: 12px 0 2px;
+    padding: 13px 16px;
+    border-bottom: 2px solid var(--primary-border);
+    font-size: 0.8rem;
+  }
+
+  .site-nav a.nav-play:hover {
+    transform: none;
+  }
 }
 
 /* Botones */
