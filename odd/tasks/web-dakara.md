@@ -40,6 +40,7 @@ Comprobación: validador de enlaces internos + capturas headless (Chrome) a 1440
 - S30. Segundo juego «Cierra el Grifo»: cuadrícula de 8 grifos (4×2), el agua sube mientras haya grifos abiertos, los grifos se abren cada vez más rápido y la partida termina si la pantalla se llena; superficie de agua con inercia inclinable por giroscopio (con flechas como respaldo), marcador de tiempo/abiertos/cerrados/récord, pantalla completa y tarjeta en el hub.
 - S31. Ajustes de Cierra el Grifo: sin mensajes de inclinación en la interfaz, la barra mide «Desperdicio de agua», la apertura acelera más rápido y un toque en un grifo cerrado lo abre (el siguiente toque lo cierra).
 - S32. Robustez de caché del arcade: CSS y JS versionados con `?v=...`, enlaces a Juegos/Inicio con versión y reintento automático si un asset llega vacío; `main.js` marca su carga para el reintento.
+- S33. Página de juegos sin duplicados: cada juego disponible aparece una sola vez como panel jugable, el hub queda solo para «Próximamente», el héroe es genérico y los enlaces se actualizan.
 
 ## Tasks
 
@@ -80,6 +81,7 @@ Comprobación: validador de enlaces internos + capturas headless (Chrome) a 1440
 - T33. Cierra el Grifo: motor de agua, grifos, giroscopio, sección y tarjeta del hub — inline — hecho
 - T34. Ajustes de Cierra el Grifo (avisos, etiqueta, dificultad y toque en cerrado) — inline — hecho
 - T35. Cache-busting y reintento de assets del arcade — inline — hecho
+- T36. Eliminar duplicados de juegos en `juegos.html` y mover el hub a «Próximamente» — inline — hecho
 
 ## Log
 
@@ -157,3 +159,6 @@ Comprobación: validador de enlaces internos + capturas headless (Chrome) a 1440
 
 - L64 (petición del usuario, textual): «La pagina entera se ha llenado de errores, en ocasiones la pantalla se queda en negro y ahora ninguno de los dos juegos es jugable, revisa y corrige»
 - L65: Causa reproducida en la web publicada con UA de iPad: `styles.css` y los JS llegaban a ese cliente con 0 bytes; la página salía sin estilos, `main.js`/`arcade.js`/`grifos.js` no inicializaban y los dos juegos quedaban sin responder (el tablero del grifo se veía negro). Corrección: `?v=20261213q` en `styles.css`, `arcade.css`, `main.js`, `arcade.js` y `grifos.js`; enlaces a `juegos.html` e `index.html` con `?v=q`; reintento inline en las diez páginas que detecta el CSS base vacío o `main.js` no cargado y los vuelve a pedir con `?retry=`, y en `juegos.html` reintenta `arcade.js`/`grifos.js` si el tablero o la rejilla quedan vacíos; `main.js` expone `DAKARA_MAIN_READY`. Verificación local: fondo oscuro, `main.js` listo, 8 grifos, 6 cartas y consola limpia. Riesgo: ninguno.
+
+- L66 (petición del usuario, textual): «Ahora funciona perfecto. Lo único es que en el apartado de juegos los juegos aparecen varias veces en la página. Haz que aparezcan cada uno una sola vez»
+- L67: Eliminadas las tarjetas de Recicla Match y Cierra el Grifo del hub; cada juego queda solo en su panel jugable. El hub «Elige un juego» pasa a «Próximamente» con No Desperdicies y Reto Verde después de los paneles; el héroe usa CTA «Jugar ahora» y un teaser con ambos juegos; «Ver más juegos» del panel de fin apunta a Recicla Match y el pie enlaza «Próximamente»; retirado el ancla `#juegos`. Verificación local: secciones hero/recicla/cierra/próximamente/final, un panel por juego (1 y 1), 0 tarjetas de disponibles, 2 próximos, 8 grifos, 6 cartas, fondo oscuro, `main.js` listo y consola limpia. Riesgo: ninguno.
