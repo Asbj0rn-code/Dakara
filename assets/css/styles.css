@@ -5852,3 +5852,94 @@ html[data-theme="dark"] .theme-toggle .icon-moon {
 .news__media {
   background: #0f0a1c;
 }
+
+/* Emblema de marca en la portada: el logo entra como pieza del héroe */
+
+.hero h1.hero__h1 {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: clamp(12px, 1.8vh, 20px);
+  margin: 0 0 clamp(12px, 2vh, 20px);
+  font-size: clamp(2.1rem, 4.6vw, 4.4rem);
+  line-height: 0.9;
+}
+
+.hero__lockup-text {
+  display: block;
+  min-width: 0;
+}
+
+.hero__emblem {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: clamp(112px, 26vh, 232px);
+  aspect-ratio: 528 / 633;
+  padding: clamp(8px, 1.5vh, 15px);
+  border: 2px solid var(--line);
+  border-radius: 20px;
+  background:
+    radial-gradient(112% 84% at 50% 40%, rgba(121, 226, 255, 0.2), rgba(121, 226, 255, 0) 64%),
+    #0f0a1c;
+  box-shadow: 7px 7px 0 var(--shadow), inset 0 0 0 1px rgba(121, 226, 255, 0.18);
+}
+
+.hero__emblem img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  filter: drop-shadow(0 8px 16px rgba(0, 0, 0, 0.5));
+}
+
+.hero__lockup-text .hero__claim {
+  margin-top: clamp(8px, 1.3vh, 14px);
+}
+
+/* Pantallas bajas: el emblema y el titular ceden altura para no romper la primera pantalla */
+@media (max-height: 800px) and (min-width: 941px) {
+  .hero {
+    padding-top: 100px;
+    padding-bottom: 16px;
+  }
+
+  .hero__emblem {
+    width: min(20vh, 176px);
+  }
+
+  .hero h1.hero__h1 {
+    font-size: clamp(2rem, 3.6vw, 3.4rem);
+    gap: 14px;
+    margin-bottom: 12px;
+  }
+
+  .hero__tagline {
+    margin-bottom: 10px;
+  }
+
+  .hero .lead {
+    margin-bottom: 12px;
+  }
+
+  .hero__scores {
+    margin-bottom: 14px;
+  }
+}
+
+@media (max-width: 940px) {
+  .hero__emblem {
+    width: clamp(108px, 19vw, 168px);
+    box-shadow: 6px 6px 0 var(--shadow), inset 0 0 0 1px rgba(121, 226, 255, 0.18);
+  }
+}
+
+@media (max-width: 680px) {
+  .hero h1.hero__h1 {
+    gap: 14px;
+    font-size: clamp(2.4rem, 10.5vw, 3.4rem);
+  }
+
+  .hero__emblem {
+    width: min(34vw, 132px);
+  }
+}
