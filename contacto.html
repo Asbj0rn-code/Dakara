@@ -17,14 +17,14 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bungee&family=Silkscreen:wght@400;700&family=Sora:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/css/styles.css?v=20261213k">
+<link rel="stylesheet" href="assets/css/styles.css?v=20261213q">
 </head>
 <body>
 <a class="skip-link" href="#contenido">Saltar al contenido</a>
 
 <header class="site-header">
   <div class="wrap site-header__inner">
-    <a class="brand" href="index.html" aria-label="DAKARA Entertainment, inicio">
+    <a class="brand" href="index.html?v=20261213q" aria-label="DAKARA Entertainment, inicio">
       <img class="brand__mark" src="assets/img/dakara-symbol.webp" alt="" width="26" height="42">
       <span class="brand__text"><span class="brand__name">Dakara</span></span>
     </a>
@@ -38,7 +38,7 @@
       <a href="colabora.html">Colabora</a>
       <a href="noticias.html">Noticias</a>
       <a href="contacto.html" aria-current="page">Contacto</a>
-      <a class="nav-play" href="juegos.html"><svg class="nav-play__icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M8.5 5.2v13.6L20 12Z"/></svg>Juegos</a>
+      <a class="nav-play" href="juegos.html?v=20261213q"><svg class="nav-play__icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M8.5 5.2v13.6L20 12Z"/></svg>Juegos</a>
     </nav>
     <a class="btn site-header__cta" href="colabora.html">Contratar</a>
     <button class="theme-toggle" type="button" aria-label="Activar modo claro" aria-pressed="true" data-theme-toggle>
@@ -53,7 +53,7 @@
   <section class="page-hero page-hero--contacto">
     <div class="wrap page-hero__inner">
 <div class="page-hero__copy">
-      <nav class="breadcrumb" aria-label="Migas de pan"><a href="index.html">Inicio</a><span>/</span><span>Contacto</span></nav>
+      <nav class="breadcrumb" aria-label="Migas de pan"><a href="index.html?v=20261213q">Inicio</a><span>/</span><span>Contacto</span></nav>
       <h1>Contacto</h1>
       <p class="lead">Inscripciones, patrocinio, una Eco-Arcade en tu centro o un taller en tu instituto. Respondemos en un máximo de 48 horas laborables.</p>
     </div>
@@ -194,7 +194,7 @@
       <p class="footer__giant" aria-hidden="true">Dakara<span>.</span></p>
       <div class="footer__top">
       <div class="footer__brand">
-        <a class="brand" href="index.html" aria-label="DAKARA Entertainment, inicio">
+        <a class="brand" href="index.html?v=20261213q" aria-label="DAKARA Entertainment, inicio">
           <span class="brand__tile"><img class="brand__mark" src="assets/img/dakara-symbol.webp" alt="" width="24" height="38"></span>
           <span class="brand__text"><span class="brand__name">Dakara</span><span class="brand__sub">Entertainment</span></span>
         </a>
@@ -216,6 +216,21 @@
   </div>
 </footer>
 
-<script src="assets/js/main.js" defer></script>
+<script src="assets/js/main.js?v=20261213q" defer></script>
+<script>
+window.addEventListener("load", function () {
+  if (window.getComputedStyle(document.body).backgroundColor === "rgba(0, 0, 0, 0)") {
+    var css = document.createElement("link");
+    css.rel = "stylesheet";
+    css.href = "assets/css/styles.css?retry=" + Date.now();
+    document.head.appendChild(css);
+  }
+  if (!window.DAKARA_MAIN_READY) {
+    var main = document.createElement("script");
+    main.src = "assets/js/main.js?retry=" + Date.now();
+    document.body.appendChild(main);
+  }
+});
+</script>
 </body>
 </html>

@@ -180,3 +180,5 @@
     el.textContent = String(new Date().getFullYear());
   });
 })();
+
+window.DAKARA_MAIN_READY = true;

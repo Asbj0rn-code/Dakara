@@ -17,15 +17,15 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bungee&family=Silkscreen:wght@400;700&family=Sora:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/css/styles.css?v=20261213k">
-<link rel="stylesheet" href="assets/css/arcade.css?v=20261213p">
+<link rel="stylesheet" href="assets/css/styles.css?v=20261213q">
+<link rel="stylesheet" href="assets/css/arcade.css?v=20261213q">
 </head>
 <body>
 <a class="skip-link" href="#contenido">Saltar al contenido</a>
 
 <header class="site-header">
   <div class="wrap site-header__inner">
-    <a class="brand" href="index.html" aria-label="DAKARA Entertainment, inicio">
+    <a class="brand" href="index.html?v=20261213q" aria-label="DAKARA Entertainment, inicio">
       <img class="brand__mark" src="assets/img/dakara-symbol.webp" alt="" width="26" height="42">
       <span class="brand__text"><span class="brand__name">Dakara</span></span>
     </a>
@@ -39,7 +39,7 @@
       <a href="colabora.html">Colabora</a>
       <a href="noticias.html">Noticias</a>
       <a href="contacto.html">Contacto</a>
-      <a class="nav-play" href="juegos.html" aria-current="page"><svg class="nav-play__icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M8.5 5.2v13.6L20 12Z"/></svg>Juegos</a>
+      <a class="nav-play" href="juegos.html?v=20261213q" aria-current="page"><svg class="nav-play__icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M8.5 5.2v13.6L20 12Z"/></svg>Juegos</a>
     </nav>
     <a class="btn site-header__cta" href="colabora.html">Contratar</a>
     <button class="theme-toggle" type="button" aria-label="Activar modo claro" aria-pressed="true" data-theme-toggle>
@@ -54,7 +54,7 @@
   <section class="page-hero">
     <div class="wrap page-hero__inner">
       <div class="page-hero__copy">
-        <nav class="breadcrumb" aria-label="Migas de pan"><a href="index.html">Inicio</a><span>/</span><span>Juegos</span></nav>
+        <nav class="breadcrumb" aria-label="Migas de pan"><a href="index.html?v=20261213q">Inicio</a><span>/</span><span>Juegos</span></nav>
         <h1>Arcade web</h1>
         <p class="lead">Juegos de navegador sobre reciclaje y ODS que se abren sin instalar nada. Se juegan con el dedo o con el teclado, en cualquier pantalla, y se pueden poner a pantalla completa.</p>
         <div class="btn-row">
@@ -434,7 +434,7 @@
       <p class="footer__giant" aria-hidden="true">Dakara<span>.</span></p>
       <div class="footer__top">
       <div class="footer__brand">
-        <a class="brand" href="index.html" aria-label="DAKARA Entertainment, inicio">
+        <a class="brand" href="index.html?v=20261213q" aria-label="DAKARA Entertainment, inicio">
           <span class="brand__tile"><img class="brand__mark" src="assets/img/dakara-symbol.webp" alt="" width="24" height="38"></span>
           <span class="brand__text"><span class="brand__name">Dakara</span><span class="brand__sub">Entertainment</span></span>
         </a>
@@ -445,7 +445,7 @@
         <div><h3>Empresa</h3><ul><li><a href="empresa.html">Quiénes somos</a></li><li><a href="empresa.html#equipo">Equipo</a></li><li><a href="noticias.html">Noticias</a></li><li><a href="contacto.html">Contacto</a></li></ul></div>
         <div><h3>Campañas</h3><ul><li><a href="gamejams.html">Game Jams</a></li>
             <li><a href="ediciones.html">Ediciones pasadas</a></li><li><a href="campanas.html#recicla">Recicla y Gana</a></li><li><a href="campanas.html#ecoarcade">Eco-Arcade</a></li><li><a href="campanas.html#desperdicio">No Desperdicies</a></li></ul></div>
-        <div><h3>Juega</h3><ul><li><a href="juegos.html">Arcade web</a></li><li><a href="juegos.html#recicla-match">Recicla Match</a></li><li><a href="juegos.html#cierra-el-grifo">Cierra el Grifo</a></li><li><a href="juegos.html#juegos">Todos los juegos</a></li></ul></div>
+        <div><h3>Juega</h3><ul><li><a href="juegos.html?v=20261213q">Arcade web</a></li><li><a href="juegos.html?v=20261213q#recicla-match">Recicla Match</a></li><li><a href="juegos.html?v=20261213q#cierra-el-grifo">Cierra el Grifo</a></li><li><a href="juegos.html?v=20261213q#juegos">Todos los juegos</a></li></ul></div>
       </nav>
       </div>
     </div>
@@ -456,8 +456,42 @@
   </div>
 </footer>
 
-<script src="assets/js/main.js" defer></script>
-<script src="assets/js/arcade.js" defer></script>
-<script src="assets/js/grifos.js" defer></script>
+<script src="assets/js/main.js?v=20261213q" defer></script>
+<script src="assets/js/arcade.js?v=20261213q" defer></script>
+<script src="assets/js/grifos.js?v=20261213q" defer></script>
+<script>
+window.addEventListener("load", function () {
+  if (window.getComputedStyle(document.body).backgroundColor === "rgba(0, 0, 0, 0)") {
+    var css = document.createElement("link");
+    css.rel = "stylesheet";
+    css.href = "assets/css/styles.css?retry=" + Date.now();
+    document.head.appendChild(css);
+  }
+  var grid = document.querySelector("[data-fg-grid]");
+  if (grid && !grid.children.length) {
+    var grifos = document.createElement("script");
+    grifos.src = "assets/js/grifos.js?retry=" + Date.now();
+    document.body.appendChild(grifos);
+  }
+  var board = document.querySelector("[data-board]");
+  if (board && !board.children.length) {
+    var arcade = document.createElement("script");
+    arcade.src = "assets/js/arcade.js?retry=" + Date.now();
+    document.body.appendChild(arcade);
+  }
+  var arcadeBtn = document.querySelector(".btn-arcade");
+  if (arcadeBtn && window.getComputedStyle(arcadeBtn).backgroundColor === "rgba(0, 0, 0, 0)") {
+    var arcadeCss = document.createElement("link");
+    arcadeCss.rel = "stylesheet";
+    arcadeCss.href = "assets/css/arcade.css?retry=" + Date.now();
+    document.head.appendChild(arcadeCss);
+  }
+  if (!window.DAKARA_MAIN_READY) {
+    var main = document.createElement("script");
+    main.src = "assets/js/main.js?retry=" + Date.now();
+    document.body.appendChild(main);
+  }
+});
+</script>
 </body>
 </html>

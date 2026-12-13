@@ -39,6 +39,7 @@ Comprobación: validador de enlaces internos + capturas headless (Chrome) a 1440
 - S29. Táctil y pantalla completa: cartas ≥44 px, sin depender de hover, `touch-action: manipulation`, 2 columnas en vertical y 5 en horizontal dentro de pantalla completa; botón «Pantalla completa» con Fullscreen API y reserva inmersiva para iOS, salida con Escape o con el botón; movimiento reducido sin giro 3D.
 - S30. Segundo juego «Cierra el Grifo»: cuadrícula de 8 grifos (4×2), el agua sube mientras haya grifos abiertos, los grifos se abren cada vez más rápido y la partida termina si la pantalla se llena; superficie de agua con inercia inclinable por giroscopio (con flechas como respaldo), marcador de tiempo/abiertos/cerrados/récord, pantalla completa y tarjeta en el hub.
 - S31. Ajustes de Cierra el Grifo: sin mensajes de inclinación en la interfaz, la barra mide «Desperdicio de agua», la apertura acelera más rápido y un toque en un grifo cerrado lo abre (el siguiente toque lo cierra).
+- S32. Robustez de caché del arcade: CSS y JS versionados con `?v=...`, enlaces a Juegos/Inicio con versión y reintento automático si un asset llega vacío; `main.js` marca su carga para el reintento.
 
 ## Tasks
 
@@ -78,6 +79,7 @@ Comprobación: validador de enlaces internos + capturas headless (Chrome) a 1440
 - T32. Verificación del arcade: enlaces y anclas, nesting HTML, JS/CSS válidos y 22 comprobaciones de navegador (partida completa, victoria, reinicio, pantalla completa nativa y reserva inmersiva) — inline — hecho
 - T33. Cierra el Grifo: motor de agua, grifos, giroscopio, sección y tarjeta del hub — inline — hecho
 - T34. Ajustes de Cierra el Grifo (avisos, etiqueta, dificultad y toque en cerrado) — inline — hecho
+- T35. Cache-busting y reintento de assets del arcade — inline — hecho
 
 ## Log
 
@@ -152,3 +154,6 @@ Comprobación: validador de enlaces internos + capturas headless (Chrome) a 1440
 
 - L62 (petición del usuario, textual): «Elimina los mensajes de movimiento del agua, al no servir para nada y ser tan solo visual no es información relevante. También quiero que en la barra que se llena no ponga "Inundación", en su lugar pon desperdicio de agua. Además, quiero que la velocidad con la que se van abriendo los grifos más rapido cada vez sea un poco más rápida. Tambien quiero que si el jugador pulsa por error en un grifo cerrado éste se abra y tenga que volver a pulsar para cerrarlo de nuevo»
 - L63: Retirados los avisos de inclinación del panel de inicio y de la barra; el giroscopio y las flechas siguen moviendo el agua sin mensajes. La barra pasa de «Inundación» a «Desperdicio de agua» (etiqueta sin salto y pista flexible). La apertura acelera más: coeficiente 0,015 y mínimo 0,38 s (antes 0,012 y 0,42 s; a 60 s pasa de 0,93 s a 0,75 s). Un toque en un grifo cerrado lo abre y el siguiente lo cierra; el toque en uno abierto sigue cerrando. El anuncio de estado ya no se limita a 650 ms para que el abrir/cerrar rápido no deje el texto anterior. Verificación: 5 comprobaciones del modelo (agua, inclinación, nueva curva, rejilla y sensor) y 19 en Chrome headless (sin avisos, etiqueta, toque en cerrado que abre y segundo toque que cierra, agua subiendo, giroscopio simulado sin mensajes, móvil 390 sin desbordes y consola limpia); 456 enlaces/146 anclas y CSS 243/243. Riesgo: ninguno.
+
+- L64 (petición del usuario, textual): «La pagina entera se ha llenado de errores, en ocasiones la pantalla se queda en negro y ahora ninguno de los dos juegos es jugable, revisa y corrige»
+- L65: Causa reproducida en la web publicada con UA de iPad: `styles.css` y los JS llegaban a ese cliente con 0 bytes; la página salía sin estilos, `main.js`/`arcade.js`/`grifos.js` no inicializaban y los dos juegos quedaban sin responder (el tablero del grifo se veía negro). Corrección: `?v=20261213q` en `styles.css`, `arcade.css`, `main.js`, `arcade.js` y `grifos.js`; enlaces a `juegos.html` e `index.html` con `?v=q`; reintento inline en las diez páginas que detecta el CSS base vacío o `main.js` no cargado y los vuelve a pedir con `?retry=`, y en `juegos.html` reintenta `arcade.js`/`grifos.js` si el tablero o la rejilla quedan vacíos; `main.js` expone `DAKARA_MAIN_READY`. Verificación local: fondo oscuro, `main.js` listo, 8 grifos, 6 cartas y consola limpia. Riesgo: ninguno.

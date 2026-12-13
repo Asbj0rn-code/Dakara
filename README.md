@@ -63,7 +63,7 @@ El plan de empresa original (`.pdf`) **no se versiona**: está excluido en `.git
 - **Comportamiento**: `assets/js/main.js` (sin dependencias).
 - **Juegos**: `assets/js/arcade.js` (niveles en `LEVELS`, residuos y destinos en `RESIDUES`/`STREAMS`), `assets/js/grifos.js` (grifos, agua e inclinación) y `assets/css/arcade.css` (hub, tablero y tanque).
 - **Tema**: oscuro por defecto; la elección del usuario se guarda en `localStorage` (`dakara-theme`).
-- **Caché**: las hojas de estilo se referencian con `?v=YYYYMMDDx`; al publicar cambios de CSS conviene subir ese sufijo para forzar la recarga.
+- **Caché**: las hojas de estilo y los scripts se referencian con `?v=YYYYMMDDx`; al publicar cambios de CSS o JS conviene subir ese sufijo para forzar la recarga.
 
 ## Créditos
 
