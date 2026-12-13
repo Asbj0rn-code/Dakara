@@ -557,6 +557,16 @@
     return gameEl ? gameEl.classList.contains("is-immersive") : false;
   }
 
+  /* Safari en iPadOS muestra un aviso anti-phishing ("parece que estás
+     escribiendo") con cada ráfaga de toques dentro de su pantalla completa
+     nativa, y no existe API para desactivarlo. En iOS/iPadOS usamos el modo
+     inmersivo propio en lugar del fullscreen del sistema. */
+  function isIOS() {
+    var ua = navigator.userAgent || "";
+    if (/iPad|iPhone|iPod/.test(ua)) return true;
+    return ua.indexOf("Macintosh") !== -1 && navigator.maxTouchPoints > 1;
+  }
+
   function isPortrait() {
     return window.innerHeight > window.innerWidth;
   }
@@ -597,7 +607,7 @@
         el.fullscreenLabel.textContent = active ? "Salir" : "Pantalla completa";
       }
     }
-    if (active) {
+    if (nativeFullscreen()) {
       lockLandscape();
     } else {
       unlockOrientation();
@@ -624,6 +634,10 @@
 
   function requestFullscreen() {
     if (!gameEl) return;
+    if (isIOS()) {
+      enterImmersive();
+      return;
+    }
     var request = gameEl.requestFullscreen || gameEl.webkitRequestFullscreen;
     if (!request) {
       enterImmersive();
