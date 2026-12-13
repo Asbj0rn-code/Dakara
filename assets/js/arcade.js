@@ -6,15 +6,20 @@
   if (!board) return;
 
   /* ---------------------------------------------------------------------
-     Iconos: emoji nativos del dispositivo
+     Iconos: emoji nativos para residuos y papelera SVG para contenedores
      --------------------------------------------------------------------- */
 
+  var BIN =
+    '<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">' +
+    '<path d="M11 15h26l-2.4 22.2a4 4 0 0 1-4 3.6h-13.2a4 4 0 0 1-4-3.6Z"/><path d="M8 15h32"/>' +
+    '<path d="M20 15V10a3 3 0 0 1 3-3h2a3 3 0 0 1 3 3v5"/><path d="M20 22v11"/><path d="M28 22v11"/></svg>';
+
   var STREAMS = {
-    amarillo: { label: "Amarillo", stream: "Envases ligeros", color: "#ffd84d", emoji: "🟡" },
-    azul: { label: "Azul", stream: "Papel y cartón", color: "#8fb6ff", emoji: "🔵" },
-    verde: { label: "Verde", stream: "Envases de vidrio", color: "#86dfa2", emoji: "🟢" },
-    marron: { label: "Marrón", stream: "Residuos orgánicos", color: "#d9a86c", emoji: "🟤" },
-    especiales: { label: "Punto limpio", stream: "Especiales y peligrosos", color: "#b9a6ff", emoji: "♻️" }
+    amarillo: { label: "Amarillo", stream: "Envases ligeros", color: "#ffd84d" },
+    azul: { label: "Azul", stream: "Papel y cartón", color: "#8fb6ff" },
+    verde: { label: "Verde", stream: "Envases de vidrio", color: "#86dfa2" },
+    marron: { label: "Marrón", stream: "Residuos orgánicos", color: "#d9a86c" },
+    especiales: { label: "Punto limpio", stream: "Especiales y peligrosos", color: "#b9a6ff" }
   };
 
   var RESIDUES = {
@@ -183,9 +188,9 @@
     var stream = STREAMS[streamKey];
     return (
       '<span class="flip__bin-bar"><span>Contenedor</span><span>' + (blind ? "?" : "") + "</span></span>" +
-      '<span class="flip__art"><span class="flip__emoji" aria-hidden="true">' +
-      stream.emoji +
-      "</span></span>" +
+      '<span class="flip__art">' +
+      BIN +
+      "</span>" +
       '<span class="flip__name">' +
       stream.label +
       "</span>" +
