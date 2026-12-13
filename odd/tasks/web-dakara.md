@@ -1,8 +1,8 @@
 # DAKARA Entertainment — web corporativa
 
 Objetivo: sitio estático multipágina que presenta DAKARA Entertainment como empresa real (videojuegos + ODS), con la campaña Game Jams "Press Start to Change" y la red de arcades "Recicla y Gana / Eco-Arcade".
-Entrega: HTML/CSS/JS sin build, se abre con doble clic. `D:\Dakara` no es repositorio git: sin commits.
-Comprobación: validador de enlaces internos + capturas headless (Chrome) a 1440 y 390 px.
+Entrega: HTML/CSS/JS sin build, se abre con doble clic. Publicado en `https://github.com/Asbj0rn-code/Dakara` (rama `main`) y desplegado en `https://asbj0rn-code.github.io/Dakara/` con GitHub Pages vía Actions.
+Comprobación: validador de enlaces internos + capturas headless (Chrome) a 1440 y 390 px; publicación verificada con peticiones HTTP al sitio desplegado.
 
 ## Specs
 
@@ -67,6 +67,8 @@ Comprobación: validador de enlaces internos + capturas headless (Chrome) a 1440
 - T26. Elementos de juego: HUD, marcador, pegatinas, numeración, scoreboard e iconos SVG — inline — hecho
 - T27. Modo oscuro: script previo al pintado, botón, persistencia y tokens — inline — hecho
 - T28. Verificación claro/oscuro, capturas 1440/390, checker y enlaces — inline — hecho
+- T29. Subida del sitio al repositorio de GitHub y despliegue en Pages — inline — hecho (4733aac)
+- T30. Privacidad de publicación: PDF del plan fuera del repositorio y nombres del equipo sustituidos por departamentos — inline — hecho (4733aac)
 
 ## Log
 
@@ -104,3 +106,8 @@ Comprobación: validador de enlaces internos + capturas headless (Chrome) a 1440
 
 - L28 (petición del usuario, textual): «La pagina principal está en oscuro, pero cuando voy a cualquiera de las secciones están en claro. Quiero que el modo por defecto para todas sea el modo oscuro y que el modo seleccionado se mantenga para la navegacion de todas las secciones.»
 - L29: Causa: solo `index.html` llevaba el script de tema en el `<head>`; los interiores arrancaban sin `data-theme` y caían al tema claro. Añadido el script a las nueve páginas con **oscuro por defecto** (ya no sigue `prefers-color-scheme`), `theme-color` a #0F0A1C, etiqueta inicial del botón «Activar modo claro» y `aria-pressed="true"`, y retirado el listener de cambio de sistema. Persistencia probada con CDP sobre `file://`: portada oscura por defecto → botón a claro → Campañas carga claro → botón a oscuro → ODS y Empresa cargan oscuro. Corregidas las superficies que usaban `var(--ink)` como fondo y se volvían blancas en oscuro (marco de la máquina, máquina de temáticas, stats y fotos) y el color de las etiquetas del marcador. Checker: 1 FAIL/22 WARN a 1440, 0 FAIL a 390 y barrido; 9 HTML sin enlaces rotos, CSS 933/933 y JS válido.
+
+- L30 (petición del usuario, textual): «Quiero que subas el proyecto de la pagina web a mi repo de Github. Quiero que se pueda configurar para que se pueda abrir la pagina en un navegador: https://github.com/Asbj0rn-code/Dakara.git»
+- L31: Repositorio local inicializado sobre el commit inicial del remoto (`LICENSE` MIT). Añadidos `.gitignore` (tooling de agentes: `.agents/`, `.taste-skill/`, `.atl/`, `skills-lock.json`; PDF del plan), `.gitattributes`, `README.md` y `.github/workflows/deploy-pages.yml` (rsync sin `.git` ni `.github` → `upload-pages-artifact` → `deploy-pages`). El repositorio era privado y el plan gratuito no admite Pages (HTTP 422 al activarlo), así que se preguntó al usuario antes de cambiar la visibilidad.
+- L32 (decisión del usuario, textual): «Haz que el repo pase a ser público pero no quiero que se suba el pdf ni los nombres del equipo.» Cumplido: historia del remoto reescrita para eliminar el PDF (`PlanEmpresa_*.pdf` ignorado), nombres sustituidos por departamentos en `empresa.html` (tarjetas IT/MK/GS), cita de `index.html`, cita de `ods.html` y este documento. Repositorio público y Pages activado con Source = GitHub Actions.
+- L33: Verificación del despliegue: run de Actions en verde (build + deploy). `https://asbj0rn-code.github.io/Dakara/` responde 200 con el título correcto y 0 apariciones de nombres; `gamejams.html`, `empresa.html`, `styles.css`, `main.js` e imágenes 200; la URL del PDF responde 404. Riesgo de la publicación: item 5 (entrega/entorno: CI y despliegue) y item 3 (contratos públicos: la web queda visible para cualquiera).

@@ -44,15 +44,13 @@ El flujo `.github/workflows/deploy-pages.yml` publica el sitio en cada push a `m
 1. Empaqueta el contenido estático (excluye `.git` y `.github`).
 2. Sube el artefacto y lo despliega con `actions/deploy-pages`.
 
-Requisito de una sola vez: en **Settings → Pages → Build and deployment**, la fuente (`Source`) debe ser **GitHub Actions**. También se puede activar por API:
+Requisito de una sola vez (ya configurado en este repositorio): en **Settings → Pages → Build and deployment**, la fuente (`Source`) debe ser **GitHub Actions**.
 
-```bash
-gh api -X POST repos/Asbj0rn-code/Dakara/pages -f build_type=workflow
-```
+Dirección del sitio: <https://asbj0rn-code.github.io/Dakara/>
 
-Dirección del sitio una vez publicado: <https://asbj0rn-code.github.io/Dakara/>
+> GitHub Pages en repositorios **privados** requiere un plan de pago (Pro, Team o Enterprise); con el repositorio público funciona en el plan gratuito.
 
-> GitHub Pages en repositorios **privados** requiere un plan de pago (Pro, Team o Enterprise). Con un repositorio público funciona en el plan gratuito.
+El plan de empresa original (`.pdf`) **no se versiona**: está excluido en `.gitignore` porque contiene datos personales del equipo.
 
 ## Cómo cambiar el sitio
 
