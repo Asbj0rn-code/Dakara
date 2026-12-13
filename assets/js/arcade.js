@@ -15,11 +15,11 @@
     '<path d="M20 15V10a3 3 0 0 1 3-3h2a3 3 0 0 1 3 3v5"/><path d="M20 22v11"/><path d="M28 22v11"/></svg>';
 
   var STREAMS = {
-    amarillo: { label: "Amarillo", stream: "Envases ligeros", color: "#ffd84d" },
-    azul: { label: "Azul", stream: "Papel y cartón", color: "#8fb6ff" },
-    verde: { label: "Verde", stream: "Envases de vidrio", color: "#86dfa2" },
-    marron: { label: "Marrón", stream: "Residuos orgánicos", color: "#d9a86c" },
-    especiales: { label: "Punto limpio", stream: "Especiales y peligrosos", color: "#b9a6ff" }
+    amarillo: { label: "Amarillo", stream: "Envases ligeros", color: "#ffd84d", ink: "#a97b00" },
+    azul: { label: "Azul", stream: "Papel y cartón", color: "#8fb6ff", ink: "#2f6fdb" },
+    verde: { label: "Verde", stream: "Envases de vidrio", color: "#86dfa2", ink: "#1f7a43" },
+    marron: { label: "Marrón", stream: "Residuos orgánicos", color: "#d9a86c", ink: "#8b5a2b" },
+    especiales: { label: "Punto limpio", stream: "Especiales y peligrosos", color: "#b9a6ff", ink: "#5b3dff" }
   };
 
   var RESIDUES = {
@@ -216,6 +216,7 @@
       );
       button.setAttribute("aria-label", "Carta " + (index + 1) + ", boca abajo");
       button.style.setProperty("--bin", stream.color);
+      button.style.setProperty("--bin-ink", stream.ink);
       button.innerHTML =
         '<span class="flip__inner">' +
         '<span class="flip__face flip__face--back">' +

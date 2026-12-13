@@ -217,6 +217,7 @@
 
 .teaser-card--bin {
   background: #ffd84d;
+  color: #a97b00;
 }
 
 .teaser-card--back {
@@ -858,7 +859,11 @@
   flex: 1;
   place-items: center;
   padding: 6px;
-  color: var(--ink);
+  color: var(--bin-ink, var(--ink));
+}
+
+html[data-theme="dark"] .flip__art {
+  color: var(--bin, var(--ink));
 }
 
 .flip__emoji {
