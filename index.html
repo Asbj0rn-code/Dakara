@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<script>(function(){var d=document.documentElement,t=null;try{t=localStorage.getItem("dakara-theme")}catch(e){}if(t!=="dark"&&t!=="light"){t="dark"}d.setAttribute("data-theme",t);d.classList.add("js","m-enter");setTimeout(function(){d.classList.add("m-enter-done")},700)})();</script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DAKARA Entertainment — Game Jams con temática ODS en toda España</title>
+<meta name="description" content="Organizamos Game Jams de 48 horas y campañas con videojuegos sobre los ODS para ayuntamientos, centros comerciales y empresas. Arcades que canjean envases por partidas.">
+<meta name="theme-color" content="#0F0A1C">
+<meta property="og:type" content="website">
+<meta property="og:title" content="DAKARA Entertainment — Game Jams con temática ODS">
+<meta property="og:description" content="Game Jams de 48 horas y campañas con videojuegos sobre los ODS. Ocho paradas en 2027.">
+<link rel="icon" type="image/png" sizes="32x32" href="assets/img/favicon-32.png">
+<link rel="icon" type="image/png" sizes="64x64" href="assets/img/favicon-64.png">
+<link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bungee&family=Silkscreen:wght@400;700&family=Sora:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/styles.css?v=20261213j">
+</head>
+<body>
+<header class="site-header nav">
+  <a class="skip-link" href="#contenido">Saltar al contenido</a>
+  <div class="wrap site-header__inner">
+    <a class="brand" href="index.html" aria-label="DAKARA Entertainment, inicio">
+      <img class="brand__mark" src="assets/img/dakara-symbol.webp" alt="" width="26" height="42">
+      <span class="brand__text">
+        <span class="brand__name">Dakara</span>
+      </span>
+    </a>
+
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="menu" aria-label="Abrir menú" data-nav-toggle><span></span></button>
+
+    <nav class="site-nav" id="menu" aria-label="Navegación principal" data-nav>
+      <a href="gamejams.html">Game Jams</a>
+      <a href="ediciones.html">Ediciones</a>
+      <a href="campanas.html">Campañas</a>
+      <a href="ods.html">ODS</a>
+      <a href="empresa.html">Empresa</a>
+      <a href="colabora.html">Colabora</a>
+      <a href="noticias.html">Noticias</a>
+      <a href="contacto.html">Contacto</a>
+    </nav>
+    <button class="theme-toggle" type="button" aria-label="Activar modo claro" aria-pressed="true" data-theme-toggle>
+      <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 2.5v2.6M12 18.9v2.6M2.5 12h2.6M18.9 12h2.6M5.2 5.2l1.9 1.9M16.9 16.9l1.9 1.9M18.8 5.2l-1.9 1.9M7.1 16.9l-1.9 1.9" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+      <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20.5 14.5A8.5 8.5 0 0 1 9.5 3.5a8.5 8.5 0 1 0 11 11Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>
+    </button>
+    <a class="btn site-header__cta" href="colabora.html">Contratar</a>
+  </div>
+</header>
+
+<main id="contenido">
+
+  <section class="hero" data-enter aria-labelledby="hero-title">
+    <div class="wrap">
+      <div class="hero__inner hero-text">
+        <div class="hero__copy">
+          <p class="hero__hud"><span class="hero__hud-led" aria-hidden="true"></span>Press Start to Change</p>
+          <h1 id="hero-title">
+            <span class="hero__wordmark">Dakara<span class="hero__bang" aria-hidden="true">!</span></span>
+            <span class="hero__claim">Game Jams y campañas con videojuegos</span>
+          </h1>
+          <p class="hero__tagline">Enciende tus ideas, transforma el mundo.</p>
+          <p class="lead">Organizamos Game Jams de 48 horas y campañas con videojuegos sobre los ODS para ayuntamientos, centros comerciales y empresas.</p>
+          <div class="hero__scores">
+            <div><b>8</b><span>paradas</span></div>
+            <div><b>386</b><span>jugadores</span></div>
+            <div><b>64</b><span>juegos</span></div>
+          </div>
+          <div class="btn-row">
+            <a class="btn" href="colabora.html">Contratar una campaña</a>
+            <a class="btn btn--ghost" href="gamejams.html#calendario">Ver el calendario 2027</a>
+          </div>
+        </div>
+        <figure class="hero__media">
+          <picture>
+            <source media="(max-width: 940px)" srcset="assets/img/ediciones/madrid-sala-900.jpg">
+            <img src="assets/img/ediciones/madrid-sala-portrait.jpg" fetchpriority="high" alt="Pabellón con participantes durante una Game Jam de DAKARA" width="853" height="1067">
+          </picture>
+          <span class="hero__sticker" aria-hidden="true">48H</span>
+          <span class="hero__badge" aria-hidden="true">1 envase = 1 partida</span>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="band" id="que-hacemos" aria-labelledby="que-hacemos-title">
+    <div class="wrap band__grid">
+      <div class="band__copy">
+        <h2 id="que-hacemos-title">Eventos y campañas</h2>
+        <p class="lead">Diseñamos, montamos y medimos experiencias con videojuegos para organizaciones que quieren explicar la sostenibilidad de otra forma. Nos ocupamos del espacio, del equipamiento y de los datos.</p>
+        <div class="pillars">
+          <article class="pillar">
+            <span class="card__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="7" width="19" height="10" rx="5"/><path d="M7 10v4M5 12h4M15.5 11h.01M18 13h.01"/></svg></span><h3>Game Jams de 48 horas</h3>
+            <p>Equipos de una a cinco personas crean un videojuego sobre el ODS que se desvela al empezar. Montamos 80 puestos en un pabellón cedido o alquilado.</p>
+          </article>
+          <article class="pillar">
+            <span class="card__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="2.5" width="16" height="19" rx="2"/><rect x="7" y="5.5" width="10" height="6" rx="1"/><path d="M9 17h.01M12 17h.01M15 17h.01"/></svg></span><h3>Juegos arcade</h3>
+            <p>Una máquina introduce un envase, lo valida y devuelve una partida. La red Eco-Arcade compite por centros, ciudades y una liga nacional.</p>
+          </article>
+          <article class="pillar">
+            <span class="card__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v4M12 18v4M2 12h4M18 12h4M4.9 4.9l2.8 2.8M16.3 16.3l2.8 2.8M19.1 4.9l-2.8 2.8M7.7 16.3l-2.8 2.8"/><circle cx="12" cy="12" r="3"/></svg></span><h3>Formación en IA</h3>
+            <p>Formación en desarrollo, diseño y uso crítico de la inteligencia artificial para centros educativos y equipos de empresa.</p>
+          </article>
+        </div>
+      </div>
+      <figure class="band__media">
+        <img src="assets/img/ediciones/madrid-equipo.jpg" alt="Cuatro personas trabajando alrededor de un portátil durante una Game Jam" width="1280" height="828">
+      </figure>
+    </div>
+  </section>
+
+  <section class="band band--paper2" id="campanas" aria-labelledby="campanas-title">
+    <div class="wrap">
+      <div class="band__head">
+        <h2 id="campanas-title">Campañas</h2>
+        <p class="lead">Cuatro formatos con el mismo principio: la acción sostenible es la forma más divertida de conseguir algo.</p>
+        <a class="link-arrow" href="campanas.html">Ver todas las campañas</a>
+      </div>
+
+      <div class="campgrid">
+        <article class="campcard">
+          <figure class="campcard__visual">
+            <img src="assets/img/ediciones/valencia-sala.jpg" alt="Sala de eventos con participantes y portátiles durante una Game Jam" width="1280" height="960">
+          </figure>
+          <div class="campcard__body">
+            <h3>Game Jams</h3>
+            <p>Ocho paradas, ocho temáticas ODS y 48 horas para publicar un juego jugable.</p>
+            <a class="link-arrow" href="gamejams.html">Ver el circuito</a>
+          </div>
+        </article>
+
+        <article class="campcard">
+          <div class="campcard__visual mock mock--recycle" aria-hidden="true">
+            <div class="mock__bar"><span>RECICLA Y GANA</span><span>+1</span></div>
+            <p class="mock__big">1</p>
+            <p class="mock__label">envase = 1 partida</p>
+            <div class="mock__credits"><span></span><span></span><span></span><span></span><span></span></div>
+          </div>
+          <div class="campcard__body">
+            <h3>Campaña Recicla y Gana</h3>
+            <p>Cada botella o lata suma un crédito para jugar y puntos para canjear en el centro.</p>
+            <a class="link-arrow" href="campanas.html#recicla">Ver cómo funciona</a>
+          </div>
+        </article>
+
+        <article class="campcard">
+          <figure class="campcard__visual">
+            <img src="assets/img/ediciones/sevilla-arcade.jpg" alt="Máquina arcade encendida durante un evento de DAKARA" width="1280" height="1707">
+          </figure>
+          <div class="campcard__body">
+            <h3>Campaña Eco-Arcade</h3>
+            <p>Máquinas modulares de bajo consumo con juegos propios sobre reciclaje y energía.</p>
+            <a class="link-arrow" href="campanas.html#ecoarcade">Ver la máquina</a>
+          </div>
+        </article>
+
+        <article class="campcard">
+          <div class="campcard__visual mock mock--fridge" aria-hidden="true">
+            <div class="mock__bar"><span>NO DESPERDICIES</span><span>3/4</span></div>
+            <div class="mock__grid">
+              <span></span><span></span><span></span><span></span>
+              <span></span><span></span><span></span><span></span>
+            </div>
+            <p class="mock__score">+120 puntos</p>
+          </div>
+          <div class="campcard__body">
+            <h3>Campaña No Desperdicies</h3>
+            <p>Un juego para organizar la nevera, aprovechar las sobras y comprar mejor.</p>
+            <a class="link-arrow" href="campanas.html#desperdicio">Ver el juego</a>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="band" id="impacto" aria-labelledby="impacto-title">
+    <div class="wrap band__grid">
+      <div class="band__copy">
+        <h2 id="impacto-title">Impacto en 2026</h2>
+        <p class="lead">La edición piloto se celebró en Madrid, Valencia y Sevilla. En tres fines de semana pasaron 386 personas, se terminaron 64 juegos y se recogieron 8.400 envases en la red Eco-Arcade.</p>
+        <p>Once de esos juegos se publicaron en las máquinas durante el verano. El 38% de los participantes era su primera game jam y el 30% de los equipos llegó sin programador: el emparejamiento del viernes se convirtió en la parte más importante del evento.</p>
+        <div class="scoreboard">
+          <div><b>386</b><span>participantes</span></div>
+          <div><b>64</b><span>juegos</span></div>
+          <div><b>8.400</b><span>envases</span></div>
+        </div>
+        <p><a class="link-arrow" href="ediciones.html">Ver las ediciones pasadas</a></p>
+      </div>
+      <figure class="band__media">
+        <img src="assets/img/ediciones/valencia-equipo.jpg" alt="Dos participantes comparando código en un portátil durante una Game Jam" width="1280" height="853">
+      </figure>
+    </div>
+  </section>
+
+  <section class="band band--paper2" id="formato" aria-labelledby="formato-title">
+    <div class="wrap band__grid">
+      <div class="band__copy">
+        <h2 id="formato-title">Cómo funciona una Game Jam</h2>
+        <ol class="step-list">
+          <li>
+            <div><span class="card__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8a2 2 0 0 0 0 4v4h18v-4a2 2 0 0 0 0-4V4H3Z"/><path d="M13 4v16"/></svg></span><h3>Inscripción de equipos</h3><p>Equipos de una a cinco personas. No hace falta experiencia ni un proyecto empezado.</p></div>
+          </li>
+          <li>
+            <div><span class="card__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M8 8h.01M16 8h.01M12 12h.01M8 16h.01M16 16h.01"/></svg></span><h3>Temática ODS</h3><p>El viernes a las 18:00 se desvela el ODS de la sede. Nadie lo conoce antes.</p></div>
+          </li>
+          <li>
+            <div><span class="card__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span><h3>48 horas de juego</h3><p>Programación, arte, sonido y diseño con mentores de apoyo. La entrega se cierra sola.</p></div>
+          </li>
+          <li>
+            <div><span class="card__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3v18M5 4h11l-2 4 2 4H5"/></svg></span><h3>Feria de juegos</h3><p>El domingo se juega en público. Los mejores trabajos se publican en la red Eco-Arcade.</p></div>
+          </li>
+        </ol>
+      </div>
+      <figure class="band__media">
+        <img src="assets/img/ediciones/montaje.jpg" alt="Equipo técnico montando mesas, ordenadores y cableado en un pabellón antes de una Game Jam" width="1280" height="960">
+      </figure>
+    </div>
+  </section>
+
+  <section class="band" id="alianzas" aria-labelledby="alianzas-title">
+    <div class="wrap band__grid">
+      <div class="band__copy">
+        <h2 id="alianzas-title">Alianzas</h2>
+        <p class="lead">No lo hacemos solos. Administraciones, entidades de reciclaje, centros educativos y espacios culturales comparten el objetivo.</p>
+        <ul class="names">
+          <li>Ecoembes</li>
+          <li>Ecovidrio</li>
+          <li>Ayuntamiento de Madrid</li>
+          <li>Comunidad de Madrid</li>
+          <li>La Nave</li>
+          <li>DEV</li>
+          <li>AEVI</li>
+          <li>Fundación Ecolec</li>
+        </ul>
+        <p>Las empresas y administraciones financian sedes, máquinas o talleres; nosotros aportamos el formato, los mentores y la medición.</p>
+        <p><a class="link-arrow" href="colabora.html">Ver cómo colaborar</a></p>
+      </div>
+      <figure class="band__media">
+        <img src="assets/img/ediciones/sevilla-equipo.jpg" alt="Participante programando en un portátil durante una Game Jam" width="1280" height="853">
+      </figure>
+    </div>
+  </section>
+
+  <section class="band band--dark band--cta" id="cierre" aria-labelledby="cta-title">
+    <div class="wrap band__grid">
+      <div class="band__copy">
+        <h2 id="cta-title">Hablemos de tu próxima parada</h2>
+        <p class="lead">Buscamos espacios, ayuntamientos y patrocinadores para la temporada 2027. Si tienes un sitio, una causa o un presupuesto, tenemos el formato.</p>
+        <div class="btn-row">
+          <a class="btn" href="colabora.html">Contratar una campaña</a>
+          <a class="btn btn--on-dark" href="contacto.html">Escribir al equipo</a>
+        </div>
+        <blockquote class="quote">
+          «No pedimos ideas sobre sostenibilidad. Pedimos juegos que la hagan jugable.»
+          <cite>Dirección de Marketing y Eventos</cite>
+        </blockquote>
+      </div>
+      <figure class="band__media">
+        <img src="assets/img/ediciones/detalle-codigo.jpg" alt="Participante con auriculares programando en un portátil durante una Game Jam" width="1280" height="853">
+      </figure>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer closing">
+  <div class="wrap">
+    <div class="footer__call">
+      <p class="footer__giant" aria-hidden="true">Dakara<span>.</span></p>
+      <div class="footer__top">
+      <div class="footer__brand">
+        <a class="brand" href="index.html" aria-label="DAKARA Entertainment, inicio">
+          <span class="brand__tile"><img class="brand__mark" src="assets/img/dakara-symbol.webp" alt="" width="24" height="38"></span>
+          <span class="brand__text">
+            <span class="brand__name">Dakara</span>
+            <span class="brand__sub">Entertainment</span>
+          </span>
+        </a>
+        <p>Enciende tus ideas, transforma el mundo. Videojuegos, eventos y tecnología para entender los ODS jugando.</p>
+        <p class="mono">Plaza de los Mostenses 13 · 28015 Madrid</p>
+      </div>
+      <nav class="footer__nav" aria-label="Navegación del pie">
+        <div>
+          <h3>Empresa</h3>
+          <ul>
+            <li><a href="empresa.html">Quiénes somos</a></li>
+            <li><a href="empresa.html#equipo">Equipo</a></li>
+            <li><a href="noticias.html">Noticias</a></li>
+            <li><a href="contacto.html">Contacto</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3>Campañas</h3>
+          <ul>
+            <li><a href="gamejams.html">Game Jams</a></li>
+            <li><a href="ediciones.html">Ediciones pasadas</a></li>
+            <li><a href="campanas.html#recicla">Recicla y Gana</a></li>
+            <li><a href="campanas.html#ecoarcade">Eco-Arcade</a></li>
+            <li><a href="campanas.html#desperdicio">No Desperdicies</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3>Colabora</h3>
+          <ul>
+            <li><a href="colabora.html#centros">Centros comerciales</a></li>
+            <li><a href="colabora.html#administraciones">Administraciones</a></li>
+            <li><a href="colabora.html#empresas">Empresas</a></li>
+            <li><a href="colabora.html#niveles">Niveles de patrocinio</a></li>
+          </ul>
+        </div>
+      </nav>
+      </div>
+    </div>
+    <div class="footer__bottom">
+      <div>
+        <p>© <span data-year>2026</span> DAKARA Entertainment S.L. · Proyecto académico IPE II/Sostenibilidad · IES Infanta Elena</p>
+        <p class="credits">Fotografías: Wikimedia Commons (CC BY-SA / CC0).</p>
+      </div>
+      <ul class="footer__legal">
+        <li><a href="contacto.html#legal">Aviso legal</a></li>
+        <li><a href="contacto.html#legal">Privacidad</a></li>
+        <li><a href="contacto.html#legal">Cookies</a></li>
+      </ul>
+    </div>
+  </div>
+</footer>
+
+<script src="assets/js/main.js" defer></script>
+</body>
+</html>

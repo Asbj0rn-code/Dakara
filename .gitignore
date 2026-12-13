@@ -1,0 +1,15 @@
+# Agent / editor tooling (local only, not part of the site)
+.agents/
+.taste-skill/
+.atl/
+.codegraph/
+skills-lock.json
+
+# Private source documents (never published)
+PlanEmpresa_*.pdf
+*.pdf
+
+# OS noise
+.DS_Store
+Thumbs.db
+desktop.ini
