@@ -41,6 +41,7 @@ Comprobación: validador de enlaces internos + capturas headless (Chrome) a 1440
 - S31. Ajustes de Cierra el Grifo: sin mensajes de inclinación en la interfaz, la barra mide «Desperdicio de agua», la apertura acelera más rápido y un toque en un grifo cerrado lo abre (el siguiente toque lo cierra).
 - S32. Robustez de caché del arcade: CSS y JS versionados con `?v=...`, enlaces a Juegos/Inicio con versión y reintento automático si un asset llega vacío; `main.js` marca su carga para el reintento.
 - S33. Página de juegos sin duplicados: cada juego disponible aparece una sola vez como panel jugable, el hub queda solo para «Próximamente», el héroe es genérico y los enlaces se actualizan.
+- S34. Portada: lockup del logo y texto del héroe centrados en su columna, con marcador y botones centrados y la foto a la derecha en escritorio y centrada bajo el texto en tablet/móvil.
 
 ## Tasks
 
@@ -83,6 +84,7 @@ Comprobación: validador de enlaces internos + capturas headless (Chrome) a 1440
 - T34. Ajustes de Cierra el Grifo (avisos, etiqueta, dificultad y toque en cerrado) — inline — hecho
 - T35. Cache-busting y reintento de assets del arcade — inline — hecho
 - T36. Eliminar duplicados de juegos en `juegos.html` y mover el hub a «Próximamente» — inline — hecho
+- T37. Centrar el héroe de la portada para repartir el hueco con la foto — inline — hecho
 
 ## Log
 
@@ -168,3 +170,6 @@ Comprobación: validador de enlaces internos + capturas headless (Chrome) a 1440
 
 - L66 (petición del usuario, textual): «Ahora funciona perfecto. Lo único es que en el apartado de juegos los juegos aparecen varias veces en la página. Haz que aparezcan cada uno una sola vez»
 - L67: Eliminadas las tarjetas de Recicla Match y Cierra el Grifo del hub; cada juego queda solo en su panel jugable. El hub «Elige un juego» pasa a «Próximamente» con No Desperdicies y Reto Verde después de los paneles; el héroe usa CTA «Jugar ahora» y un teaser con ambos juegos; «Ver más juegos» del panel de fin apunta a Recicla Match y el pie enlaza «Próximamente»; retirado el ancla `#juegos`. Verificación local: secciones hero/recicla/cierra/próximamente/final, un panel por juego (1 y 1), 0 tarjetas de disponibles, 2 próximos, 8 grifos, 6 cartas, fondo oscuro, `main.js` listo y consola limpia. Riesgo: ninguno.
+
+- L68 (petición del usuario, textual): «Me gustaría que en la pagina principal, a la derecha del logo entre el logo y la imagen no quedase tanto hueco vacío. Ocupa ese espacio reorganizando el texto que hay debajo del logo haciendo que logo y ese parrafo este centrado en lugar de justificado a la izquierda, lo que mejor quede»
+- L69: Centrado el héroe de la portada: HUD, emblema/wordmark, claim, tagline, lead, marcador y botones quedan centrados en su columna; la foto sigue a la derecha en escritorio y se centra bajo el texto en tablet/móvil con ancho 100 % y máximo 560 px. Se corrigió el colapso del bloque de imagen en la media query. `styles.css` pasa a `?v=20261214a` en las diez páginas. Verificación con capturas a 1440, 768 y 390: copy centrado (h1 de 324 px centrado en 644), marcador a 644, botones centrados, foto de 644 en escritorio y 560/358 en tablet/móvil, sin errores. Riesgo: ninguno.

@@ -5943,3 +5943,51 @@ html[data-theme="dark"] .theme-toggle .icon-moon {
     width: min(34vw, 132px);
   }
 }
+
+/* Portada: lockup y texto centrados para equilibrar el hueco con la foto */
+.hero__copy {
+  align-items: center;
+  text-align: center;
+}
+
+.hero__hud {
+  align-self: center;
+}
+
+.hero h1.hero__h1 {
+  align-items: center;
+  text-align: center;
+}
+
+.hero__lockup-text {
+  text-align: center;
+}
+
+.hero__tagline {
+  text-align: center;
+}
+
+.hero .lead {
+  margin-inline: auto;
+  text-align: center;
+}
+
+.hero__scores {
+  width: 100%;
+}
+
+.hero__scores > div {
+  align-items: center;
+  text-align: center;
+}
+
+.hero .btn-row {
+  justify-content: center;
+}
+
+@media (max-width: 940px) {
+  .hero__media {
+    justify-self: center;
+    width: 100%;
+  }
+}
