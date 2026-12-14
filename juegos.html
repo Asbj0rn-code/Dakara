@@ -6,19 +6,19 @@
 
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Juegos · Arcade web de DAKARA Entertainment</title>
-<meta name="description" content="Arcade web de DAKARA Entertainment: juegos de navegador sobre reciclaje y ODS que se juegan sin instalar nada, también en el móvil. Dos juegos: Recicla Match, une cada residuo con su contenedor, y Cierra el Grifo, sobrevive a la inundación cerrando los grifos.">
+<meta name="description" content="Arcade web de DAKARA Entertainment: juegos de navegador sobre reciclaje y ODS que se juegan sin instalar nada, también en el móvil. Tres juegos: Recicla Match, Cierra el Grifo y Reto Verde, un cuestionario ODS con datos actualizados.">
 <meta name="theme-color" content="#0F0A1C">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Arcade web de DAKARA Entertainment">
-<meta property="og:description" content="Juegos de navegador sobre reciclaje y ODS. Recicla Match y Cierra el Grifo: une residuos o frena el agua antes de que inunde la pantalla.">
+<meta property="og:description" content="Juegos de navegador sobre reciclaje y ODS. Recicla Match, Cierra el Grifo y Reto Verde: une residuos, frena el agua o pon a prueba lo que sabes de la Agenda 2030.">
 <link rel="icon" type="image/png" sizes="32x32" href="assets/img/favicon-32.png">
 <link rel="icon" type="image/png" sizes="64x64" href="assets/img/favicon-64.png">
 <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bungee&family=Silkscreen:wght@400;700&family=Sora:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/css/styles.css?v=20261214a">
-<link rel="stylesheet" href="assets/css/arcade.css?v=20261213q">
+<link rel="stylesheet" href="assets/css/styles.css?v=20261214b">
+<link rel="stylesheet" href="assets/css/arcade.css?v=20261214b">
 </head>
 <body>
 <a class="skip-link" href="#contenido">Saltar al contenido</a>
@@ -80,7 +80,7 @@
             <span class="teaser-emoji" aria-hidden="true">💧</span>
           </div>
         </div>
-        <p class="teaser-note">2 juegos · 3 minutos</p>
+        <p class="teaser-note">3 juegos · 4 minutos</p>
       </figure>
     </div>
   </section>
@@ -300,15 +300,134 @@
     </div>
   </section>
 
+  <section class="section section--paper2" id="reto-verde">
+    <div class="wrap">
+      <div class="section-head">
+        <div class="section-head__text">
+          <h2>Reto Verde</h2>
+          <p class="lead">Doce preguntas sobre los Objetivos de Desarrollo Sostenible, con datos actualizados del último informe de la ONU. Cada respuesta trae una curiosidad para que te lleves algo más que un acierto.</p>
+        </div>
+        <div class="camp__tags">
+          <span class="ods-badge quiz-badge">Los 17 ODS</span>
+        </div>
+      </div>
+
+      <div class="arcade-stage">
+        <div class="game game--quiz" data-quiz-game aria-labelledby="reto-title">
+          <div class="game__rail">
+            <div class="game__bar">
+              <h3 class="game__title" id="reto-title">Reto Verde</h3>
+              <div class="game__stats">
+                <span class="stat-chip"><b data-quiz-progress>0/12</b><span>Pregunta</span></span>
+                <span class="stat-chip"><b data-quiz-score>0</b><span>Aciertos</span></span>
+                <span class="stat-chip"><b data-quiz-best>0/12</b><span>Récord</span></span>
+              </div>
+              <div class="game__actions">
+                <button class="btn btn--on-dark" type="button" data-quiz-restart>Reiniciar</button>
+                <button class="btn" type="button" data-quiz-fullscreen aria-pressed="false">
+                  <span data-quiz-fullscreen-label>Pantalla completa</span>
+                </button>
+              </div>
+            </div>
+            <div class="quiz-progress" data-quiz-track aria-hidden="true"></div>
+          </div>
+
+          <div class="game__board quiz-stage" data-quiz-stage>
+            <span class="quiz-orb quiz-orb--a" aria-hidden="true"></span>
+            <span class="quiz-orb quiz-orb--b" aria-hidden="true"></span>
+
+            <div class="win quiz-intro" data-quiz-start>
+              <div class="win__panel quiz-intro__panel" role="dialog" aria-labelledby="quiz-start-title">
+                <p class="win__kicker">Cuestionario ODS · 12 preguntas</p>
+                <h4 class="quiz-intro__title" id="quiz-start-title">¿Cuánto sabes de la Agenda 2030?</h4>
+                <p class="quiz-intro__lead">Elige una respuesta por pregunta. Antes de pasar a la siguiente verás una curiosidad sobre el dato correcto.</p>
+                <div class="quiz-palette" data-quiz-palette aria-hidden="true"></div>
+                <ul class="quiz-intro__list">
+                  <li><b>1</b><span>Lee la pregunta y toca una de las cuatro respuestas.</span></li>
+                  <li><b>2</b><span>Descubre la curiosidad y su fuente antes de continuar.</span></li>
+                  <li><b>3</b><span>Completa las 12 y guarda tu récord en este navegador.</span></li>
+                </ul>
+                <button class="btn" type="button" data-quiz-begin>Empezar</button>
+                <p class="quiz-intro__meta">Datos: Informe de los ODS 2026 · Naciones Unidas</p>
+              </div>
+            </div>
+
+            <div class="quiz-play" data-quiz-play hidden>
+              <div class="quiz-card">
+                <div class="quiz-card__head">
+                  <span class="ods-badge quiz-goal" data-quiz-goal></span>
+                  <span class="quiz-count" data-quiz-count>Pregunta 1 de 12</span>
+                </div>
+                <h4 class="quiz-question" id="quiz-question" data-quiz-question></h4>
+                <div class="quiz-options" data-quiz-options role="group" aria-labelledby="quiz-question"></div>
+              </div>
+
+              <div class="quiz-fact" data-quiz-fact aria-live="polite" hidden>
+                <p class="quiz-fact__kicker">¿Sabías que…?</p>
+                <p class="quiz-fact__text" data-quiz-fact-text></p>
+                <p class="quiz-fact__source" data-quiz-fact-source></p>
+                <div class="quiz-fact__foot">
+                  <button class="btn" type="button" data-quiz-next>Siguiente pregunta</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="win" data-quiz-end hidden>
+              <div class="win__panel quiz-end__panel" role="dialog" aria-modal="true" aria-labelledby="quiz-end-title">
+                <p class="win__kicker" data-quiz-end-kicker>Resultado final</p>
+                <h4 id="quiz-end-title" data-quiz-end-title></h4>
+                <p class="quiz-end__score"><b data-quiz-end-score>0</b><span>/ 12 aciertos</span></p>
+                <p class="win__stars" data-quiz-end-stars aria-hidden="true"></p>
+                <p class="quiz-end__msg" data-quiz-end-msg></p>
+                <p class="game__hint" data-quiz-end-best></p>
+                <div class="btn-row">
+                  <button class="btn" type="button" data-quiz-again>Jugar otra vez</button>
+                  <a class="btn btn--ghost" href="ods.html">Ver los ODS</a>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="game__foot">
+            <p class="game__hint">Toca una respuesta o usa las teclas A-D. Después de cada pregunta descubrirás una curiosidad.</p>
+            <p class="game__status" data-quiz-status role="status" aria-live="polite"></p>
+          </div>
+        </div>
+
+        <noscript>
+          <p class="arcade-noscript">El cuestionario necesita JavaScript. Mientras tanto, puedes leer los datos y las curiosidades en la página de ODS.</p>
+        </noscript>
+      </div>
+
+      <div class="grid grid--2" style="margin-top:32px">
+        <div>
+          <h3>Cómo se juega</h3>
+          <ol class="arcade-rules">
+            <li><b>Lee la pregunta</b> y elige una de las cuatro respuestas. No hay reloj: piensa antes de tocar.</li>
+            <li><b>Descubre la curiosidad</b>: cada respuesta viene con un dato clave y su fuente.</li>
+            <li><b>Sigue la tira de colores</b>: cada tramo es un ODS distinto y se colorea al responder.</li>
+            <li><b>Mejora tu récord</b>: tu mejor número de aciertos se guarda en este navegador.</li>
+          </ol>
+        </div>
+        <div>
+          <h3>Datos actualizados</h3>
+          <p><span class="chip chip--lime">Informe ODS 2026 · ONU</span></p>
+          <p>Las cifras del cuestionario salen del <em>Informe de los Objetivos de Desarrollo Sostenible 2026</em>, publicado por Naciones Unidas en julio de 2026, y del nuevo umbral de pobreza extrema fijado por el Banco Mundial en 2025.</p>
+          <p class="arcade-noscript" style="border-style:solid">Los datos globales son promedios: esconden avances y retrocesos muy distintos entre países. La curiosidad de cada pregunta te cuenta lo que hay detrás.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <section class="section section--paper2" id="proximamente">
     <div class="wrap">
       <div class="section-head">
         <div class="section-head__text">
           <h2>Próximamente</h2>
-          <p class="lead">Los siguientes juegos están en el taller.</p>
+          <p class="lead">El siguiente juego está en el taller.</p>
         </div>
       </div>
-      <ul class="arcade-hub">
+      <ul class="arcade-hub arcade-hub--single">
 <li class="hubcard hubcard--soon">
           <div class="hubcard__visual hubcard__visual--soon" aria-hidden="true">
             <div class="teaser-card teaser-card--back">?</div>
@@ -316,16 +435,6 @@
           <div class="hubcard__body">
             <h3>No Desperdicies</h3>
             <p>La nevera del juego: coloca, aprovecha y no tires comida. Versión corta de la campaña para ferias y aulas.</p>
-            <p class="chip chip--soon">Próximamente</p>
-          </div>
-        </li>
-<li class="hubcard hubcard--soon">
-          <div class="hubcard__visual hubcard__visual--soon" aria-hidden="true">
-            <div class="teaser-card teaser-card--back">?</div>
-          </div>
-          <div class="hubcard__body">
-            <h3>Reto Verde</h3>
-            <p>Preguntas rápidas por equipos sobre residuos, agua y energía. Pensado para proyectar en un aula o en una feria.</p>
             <p class="chip chip--soon">Próximamente</p>
           </div>
         </li>
@@ -363,7 +472,7 @@
         <div><h3>Empresa</h3><ul><li><a href="empresa.html">Quiénes somos</a></li><li><a href="empresa.html#equipo">Equipo</a></li><li><a href="noticias.html">Noticias</a></li><li><a href="contacto.html">Contacto</a></li></ul></div>
         <div><h3>Campañas</h3><ul><li><a href="gamejams.html">Game Jams</a></li>
             <li><a href="ediciones.html">Ediciones pasadas</a></li><li><a href="campanas.html#recicla">Recicla y Gana</a></li><li><a href="campanas.html#ecoarcade">Eco-Arcade</a></li><li><a href="campanas.html#desperdicio">No Desperdicies</a></li></ul></div>
-        <div><h3>Juega</h3><ul><li><a href="juegos.html?v=20261213q">Arcade web</a></li><li><a href="juegos.html?v=20261213q#recicla-match">Recicla Match</a></li><li><a href="juegos.html?v=20261213q#cierra-el-grifo">Cierra el Grifo</a></li><li><a href="juegos.html?v=20261213q#proximamente">Próximamente</a></li></ul></div>
+        <div><h3>Juega</h3><ul><li><a href="juegos.html?v=20261214b">Arcade web</a></li><li><a href="juegos.html?v=20261214b#recicla-match">Recicla Match</a></li><li><a href="juegos.html?v=20261214b#cierra-el-grifo">Cierra el Grifo</a></li><li><a href="juegos.html?v=20261214b#reto-verde">Reto Verde</a></li><li><a href="juegos.html?v=20261214b#proximamente">Próximamente</a></li></ul></div>
       </nav>
       </div>
     </div>
@@ -376,7 +485,8 @@
 
 <script src="assets/js/main.js?v=20261213q" defer></script>
 <script src="assets/js/arcade.js?v=20261213q" defer></script>
-<script src="assets/js/grifos.js?v=20261213q" defer></script>
+<script src="assets/js/grifos.js?v=20261214a" defer></script>
+<script src="assets/js/reto-verde.js?v=20261214b" defer></script>
 <script>
 window.addEventListener("load", function () {
   if (window.getComputedStyle(document.body).backgroundColor === "rgba(0, 0, 0, 0)") {
@@ -396,6 +506,12 @@ window.addEventListener("load", function () {
     var arcade = document.createElement("script");
     arcade.src = "assets/js/arcade.js?retry=" + Date.now();
     document.body.appendChild(arcade);
+  }
+  var quiz = document.querySelector("[data-quiz-game]");
+  if (quiz && !window.DAKARA_QUIZ_READY) {
+    var reto = document.createElement("script");
+    reto.src = "assets/js/reto-verde.js?retry=" + Date.now();
+    document.body.appendChild(reto);
   }
   var arcadeBtn = document.querySelector(".btn-arcade");
   if (arcadeBtn && window.getComputedStyle(arcadeBtn).backgroundColor === "rgba(0, 0, 0, 0)") {

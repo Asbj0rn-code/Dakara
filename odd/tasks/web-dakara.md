@@ -42,6 +42,9 @@ Comprobación: validador de enlaces internos + capturas headless (Chrome) a 1440
 - S32. Robustez de caché del arcade: CSS y JS versionados con `?v=...`, enlaces a Juegos/Inicio con versión y reintento automático si un asset llega vacío; `main.js` marca su carga para el reintento.
 - S33. Página de juegos sin duplicados: cada juego disponible aparece una sola vez como panel jugable, el hub queda solo para «Próximamente», el héroe es genérico y los enlaces se actualizan.
 - S34. Portada: lockup del logo y texto del héroe centrados en su columna, con marcador y botones centrados y la foto a la derecha en escritorio y centrada bajo el texto en tablet/móvil.
+- S37. Tercer juego «Reto Verde»: cuestionario de 12 preguntas sobre los ODS con cuatro respuestas, validación inmediata, curiosidad y fuente tras cada pregunta, marcador de pregunta/aciertos/récord en `localStorage` (`dakara-reto-verde-best-v1`), pantalla completa e interfaz táctil y de teclado (A-D o 1-4), con una sola tarjeta jugable en el hub.
+- S38. Datos actualizados de Reto Verde: cifras del Informe de los Objetivos de Desarrollo Sostenible 2026 (ONU, julio de 2026) y del umbral de pobreza extrema de 3 dólares al día (PPA 2021) fijado por el Banco Mundial en 2025, citadas en cada curiosidad; Reto Verde deja de aparecer en «Próximamente».
+- S35. Grifos más frecuentes: la apertura pasa a 1,35 s iniciales y mínimo 0,3 s con rampa 0,018 (antes 1,65/0,38 y 0,015).
 
 ## Tasks
 
@@ -79,12 +82,14 @@ Comprobación: validador de enlaces internos + capturas headless (Chrome) a 1440
 - T30. Privacidad de publicación: PDF del plan fuera del repositorio y nombres del equipo sustituidos por departamentos — inline — hecho (4733aac)
 - T31. Portada: emblema de marca (logo grande) sobre el titular, con asset recortado del original y reglas por altura de pantalla — inline — hecho
 - T31. Arcade web: `juegos.html`, `assets/css/arcade.css` y `assets/js/arcade.js`; banda «Arcade web» en la portada; enlace «Juegos» en las diez páginas — inline — hecho
+- T39. Tercer juego: Reto Verde (cuestionario ODS, datos 2026, curiosidades, récord y pantalla completa) - inline - hecho (`assets/js/reto-verde.js`, `assets/css/arcade.css`, `juegos.html`)
 - T32. Verificación del arcade: enlaces y anclas, nesting HTML, JS/CSS válidos y 22 comprobaciones de navegador (partida completa, victoria, reinicio, pantalla completa nativa y reserva inmersiva) — inline — hecho
 - T33. Cierra el Grifo: motor de agua, grifos, giroscopio, sección y tarjeta del hub — inline — hecho
 - T34. Ajustes de Cierra el Grifo (avisos, etiqueta, dificultad y toque en cerrado) — inline — hecho
 - T35. Cache-busting y reintento de assets del arcade — inline — hecho
 - T36. Eliminar duplicados de juegos en `juegos.html` y mover el hub a «Próximamente» — inline — hecho
 - T37. Centrar el héroe de la portada para repartir el hueco con la foto — inline — hecho
+- T38. Reducir el intervalo de apertura de los grifos — inline — hecho
 
 ## Log
 
@@ -173,3 +178,9 @@ Comprobación: validador de enlaces internos + capturas headless (Chrome) a 1440
 
 - L68 (petición del usuario, textual): «Me gustaría que en la pagina principal, a la derecha del logo entre el logo y la imagen no quedase tanto hueco vacío. Ocupa ese espacio reorganizando el texto que hay debajo del logo haciendo que logo y ese parrafo este centrado en lugar de justificado a la izquierda, lo que mejor quede»
 - L69: Centrado el héroe de la portada: HUD, emblema/wordmark, claim, tagline, lead, marcador y botones quedan centrados en su columna; la foto sigue a la derecha en escritorio y se centra bajo el texto en tablet/móvil con ancho 100 % y máximo 560 px. Se corrigió el colapso del bloque de imagen en la media query. `styles.css` pasa a `?v=20261214a` en las diez páginas. Verificación con capturas a 1440, 768 y 390: copy centrado (h1 de 324 px centrado en 644), marcador a 644, botones centrados, foto de 644 en escritorio y 560/358 en tablet/móvil, sin errores. Riesgo: ninguno.
+
+- L70 (petición del usuario, textual): «Haz que los grifos se enciendan cada menos tiempo»
+- L71: Cambiada `spawnDelay` de `max(0.38, 1.65 - 0.015·s)` a `max(0.3, 1.35 - 0.018·s)`: a 0 s 1,35 (antes 1,65), a 30 s 0,81 (antes 1,2), a 60 s 0,3 (antes 0,75). El jitter y el doble spawn se mantienen. `grifos.js` pasa a `?v=20261214a`. Verificación: valores del modelo y script publicado. Riesgo: ninguno.
+
+- L72 (petición del usuario, textual): «Añade otro juego dentro del hub que consista en un cuestionario relacionado con los ODS. En cada pregunta habrá una aclaración final sobre una curiosidad acerca de la respuesta correcta. El objetivo de este juego es educar y concienciar, asegurate de que sean datos actualizados. Hazlo visualmente llamativo»
+- L73: Añadido «Reto Verde» como tercer juego de `juegos.html`, después de Cierra el Grifo. Doce preguntas de cuatro opciones sobre ODS 1, 2, 4, 5, 6, 7, 11, 12 (residuos electrónicos y desperdicio alimentario), 13, 14 y 15; tras cada respuesta se muestra una curiosidad con su fuente (Informe ODS 2026 de la ONU, julio de 2026, y umbral de pobreza de 3 dólares/día del Banco Mundial, 2025). Interfaz arcade propia: tira de progreso con los 17 colores ODS, fondo con halos y orbes animados, tarjeta con acento del ODS, opciones con estados correcto/erróneo, panel de curiosidad y marcador pregunta/aciertos/récord (`localStorage`, `dakara-reto-verde-best-v1`). Añadidos inicio, resultado por tramos, reinicio, teclado A-D/1-4, `aria-live`, pantalla completa nativa con reserva inmersiva y borrado de Reto Verde de «Próximamente» (queda solo No Desperdicies). Actualizados metadatos, README, texto de la banda Arcade de la portada y el registro. Verificación: partida completa de 12 aciertos en escritorio y de 12 fallos en móvil, reinicio y récord persistido, teclado, pantalla completa inmersiva, sin errores de consola; anchos 320/390/768/1024/1280 y móvil apaisado sin desbordamiento horizontal ni tarjetas fuera del panel; `node --check` correcto y CSS 335/335 llaves. Riesgo: ninguno.

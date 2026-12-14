@@ -12,7 +12,7 @@ HTML, CSS y JavaScript sin compilación ni dependencias. Se puede abrir en un na
 ├── gamejams.html           Campaña principal (calendario, sede, puestos)
 ├── campanas.html           Resto de campañas + Eco-Arcade
 ├── ediciones.html          Archivo de ediciones pasadas (piloto 2026)
-├── juegos.html             Arcade web: hub, Recicla Match y Cierra el Grifo
+├── juegos.html             Arcade web: hub, Recicla Match, Cierra el Grifo y Reto Verde
 ├── ods.html                Objetivos de Desarrollo Sostenible
 ├── empresa.html            Empresa, equipo y modelo de negocio
 ├── colabora.html           Patrocinio y niveles de colaboración
@@ -24,6 +24,7 @@ HTML, CSS y JavaScript sin compilación ni dependencias. Se puede abrir en un na
 │   ├── js/main.js          Navegación, tema, formulario, interacciones
 │   ├── js/arcade.js        Recicla Match: tablero, marcador y pantalla completa
 │   ├── js/grifos.js        Cierra el Grifo: grifos, agua y giroscopio
+│   ├── js/reto-verde.js    Reto Verde: cuestionario ODS, curiosidades y récord
 │   └── img/                Logotipo, favicons y fotografía
 ├── .github/workflows/deploy-pages.yml   Publicación en GitHub Pages
 └── odd/tasks/web-dakara.md              Registro de construcción e intenciones
@@ -61,7 +62,7 @@ El plan de empresa original (`.pdf`) **no se versiona**: está excluido en `.git
 - **Textos y secciones**: editar el HTML de la página correspondiente.
 - **Colores, tipografía y espaciado**: tokens CSS al inicio de `assets/css/styles.css`.
 - **Comportamiento**: `assets/js/main.js` (sin dependencias).
-- **Juegos**: `assets/js/arcade.js` (niveles en `LEVELS`, residuos y destinos en `RESIDUES`/`STREAMS`), `assets/js/grifos.js` (grifos, agua e inclinación) y `assets/css/arcade.css` (hub, tablero y tanque).
+- **Juegos**: `assets/js/arcade.js` (niveles en `LEVELS`, residuos y destinos en `RESIDUES`/`STREAMS`), `assets/js/grifos.js` (grifos, agua e inclinación), `assets/js/reto-verde.js` (12 preguntas ODS con su curiosidad y fuente) y `assets/css/arcade.css` (hub, tablero, tanque y cuestionario).
 - **Tema**: oscuro por defecto; la elección del usuario se guarda en `localStorage` (`dakara-theme`).
 - **Caché**: las hojas de estilo y los scripts se referencian con `?v=YYYYMMDDx`; al publicar cambios de CSS o JS conviene subir ese sufijo para forzar la recarga.
 
