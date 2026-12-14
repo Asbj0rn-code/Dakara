@@ -25,7 +25,7 @@
   }
 
   function spawnDelay(seconds) {
-    return Math.max(0.38, 1.65 - Math.max(0, seconds) * 0.015);
+    return Math.max(0.3, 1.35 - Math.max(0, seconds) * 0.018);
   }
 
   function gridFor(width, height) {
