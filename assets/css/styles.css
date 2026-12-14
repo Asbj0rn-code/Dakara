@@ -5991,3 +5991,113 @@ html[data-theme="dark"] .theme-toggle .icon-moon {
     width: 100%;
   }
 }
+
+/* Portada: columna derecha con la foto y el código QR de la arcade web */
+
+.hero__side {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(14px, 2vh, 22px);
+  height: 100%;
+  min-height: 0;
+}
+
+.hero__side .hero__media {
+  flex: 1 1 auto;
+  min-height: 0;
+  height: auto;
+}
+
+.hero__scan {
+  flex: none;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(12px, 1.4vw, 18px);
+  padding: clamp(10px, 1.5vh, 16px);
+  border: 3px solid var(--line);
+  border-radius: 16px;
+  background: var(--surface);
+  box-shadow: 8px 8px 0 var(--shadow);
+}
+
+.hero__scan-code {
+  width: clamp(104px, 18vh, 168px);
+  aspect-ratio: 1;
+  padding: 7px;
+  border: 2px solid var(--line);
+  border-radius: 10px;
+  background: #ffffff;
+}
+
+.hero__scan-code img {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.hero__scan-tag {
+  display: inline-block;
+  margin: 0 0 7px;
+  padding: 2px 7px;
+  border-radius: 5px;
+  background: var(--violet);
+  color: #ffffff;
+  font-family: var(--font-pixel);
+  font-size: 0.48rem;
+  letter-spacing: 0.04em;
+  line-height: 1.6;
+  text-transform: uppercase;
+}
+
+.hero__scan-line {
+  margin: 0;
+  font-family: var(--font-body);
+  font-weight: 800;
+  font-size: clamp(0.92rem, 0.95vw, 1.02rem);
+  line-height: 1.32;
+  color: var(--ink);
+}
+
+.hero__scan-link {
+  display: inline-block;
+  margin-top: 9px;
+  font-family: var(--font-pixel);
+  font-size: 0.5rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--violet);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.hero__scan-link:hover {
+  color: var(--ink);
+}
+
+@media (max-width: 940px) {
+  .hero__side {
+    flex-direction: column;
+    height: auto;
+  }
+
+  .hero__side .hero__media {
+    flex: none;
+  }
+
+  .hero__scan {
+    order: -1;
+  }
+}
+
+@media (max-width: 680px) {
+  .hero__scan {
+    grid-template-columns: 1fr;
+    justify-items: start;
+    gap: 12px;
+  }
+
+  .hero__scan-code {
+    width: 132px;
+  }
+}

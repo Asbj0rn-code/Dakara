@@ -16,7 +16,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bungee&family=Silkscreen:wght@400;700&family=Sora:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/css/styles.css?v=20261214a">
+<link rel="stylesheet" href="assets/css/styles.css?v=20261214b">
 <link rel="stylesheet" href="assets/css/arcade.css?v=20261213q">
 </head>
 <body>
@@ -79,14 +79,26 @@
             <a class="btn btn--ghost" href="gamejams.html#calendario">Ver el calendario 2027</a>
           </div>
         </div>
-        <figure class="hero__media">
-          <picture>
-            <source media="(max-width: 940px)" srcset="assets/img/ediciones/madrid-sala-900.jpg">
-            <img src="assets/img/ediciones/madrid-sala-portrait.jpg" fetchpriority="high" alt="Pabellón con participantes durante una Game Jam de DAKARA" width="853" height="1067">
-          </picture>
-          <span class="hero__sticker" aria-hidden="true">48H</span>
-          <span class="hero__badge" aria-hidden="true">1 envase = 1 partida</span>
-        </figure>
+        <div class="hero__side">
+          <figure class="hero__media">
+            <picture>
+              <source media="(max-width: 940px)" srcset="assets/img/ediciones/madrid-sala-900.jpg">
+              <img src="assets/img/ediciones/madrid-sala.jpg" fetchpriority="high" alt="Pabellón con participantes durante una Game Jam de DAKARA" width="1600" height="1067">
+            </picture>
+            <span class="hero__sticker" aria-hidden="true">48H</span>
+            <span class="hero__badge" aria-hidden="true">1 envase = 1 partida</span>
+          </figure>
+          <aside class="hero__scan" aria-labelledby="scan-tag">
+            <div class="hero__scan-code">
+              <img src="assets/img/qr-juegos.svg" alt="Código QR para abrir la arcade web de DAKARA en el móvil" width="180" height="180">
+            </div>
+            <div class="hero__scan-body">
+              <p class="hero__scan-tag" id="scan-tag">Arcade web</p>
+              <p class="hero__scan-line">Escanea para probar algunos de los juegos de nuestros participantes y ponte a prueba.</p>
+              <a class="hero__scan-link" href="juegos.html">Jugar aquí</a>
+            </div>
+          </aside>
+        </div>
       </div>
     </div>
   </section>
@@ -185,7 +197,7 @@
     <div class="wrap band__grid">
       <div class="band__copy">
         <h2 id="arcade-title">Arcade web</h2>
-        <p class="lead">La versión de bolsillo de nuestros juegos: se abren en el navegador, se juegan con el dedo y no piden instalar nada. Un memory de residuos y un reto de grifos que no deja de subir.</p>
+        <p class="lead">La versión de bolsillo de nuestros juegos: se abren en el navegador, se juegan con el dedo y no piden instalar nada. Un memory de residuos, un reto de grifos que no deja de subir y un cuestionario sobre los ODS.</p>
         <div class="btn-row">
           <a class="btn-arcade" href="juegos.html?v=20261213q#recicla-match">
             <span class="btn-arcade__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor" focusable="false"><path d="M8.5 5.2v13.6L20 12Z"/></svg></span>
@@ -205,7 +217,7 @@
           </article>
           <article class="pillar">
             <h3>Con datos</h3>
-            <p>Cada partida deja una marca en tu navegador: intentos, tiempo o grifos cerrados.</p>
+            <p>Cada partida deja una marca en tu navegador: intentos, tiempo, grifos cerrados o aciertos.</p>
           </article>
         </div>
       </div>
