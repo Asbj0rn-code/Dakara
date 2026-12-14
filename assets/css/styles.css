@@ -5874,7 +5874,7 @@ html[data-theme="dark"] .theme-toggle .icon-moon {
   flex: none;
   display: grid;
   place-items: center;
-  width: clamp(112px, 26vh, 232px);
+  width: clamp(150px, 33vh, 300px);
   aspect-ratio: 528 / 633;
   padding: clamp(8px, 1.5vh, 15px);
   border: 2px solid var(--line);
@@ -5904,7 +5904,7 @@ html[data-theme="dark"] .theme-toggle .icon-moon {
   }
 
   .hero__emblem {
-    width: min(20vh, 176px);
+    width: min(25vh, 210px);
   }
 
   .hero h1.hero__h1 {
@@ -5928,7 +5928,7 @@ html[data-theme="dark"] .theme-toggle .icon-moon {
 
 @media (max-width: 940px) {
   .hero__emblem {
-    width: clamp(108px, 19vw, 168px);
+    width: clamp(130px, 24vw, 210px);
     box-shadow: 6px 6px 0 var(--shadow), inset 0 0 0 1px rgba(121, 226, 255, 0.18);
   }
 }
@@ -5940,7 +5940,7 @@ html[data-theme="dark"] .theme-toggle .icon-moon {
   }
 
   .hero__emblem {
-    width: min(34vw, 132px);
+    width: min(46vw, 185px);
   }
 }
 
@@ -6002,6 +6002,7 @@ html[data-theme="dark"] .theme-toggle .icon-moon {
   align-self: start;
   width: 100%;
   max-width: 100%;
+  margin-top: clamp(18px, 3.2vh, 42px);
 }
 
 .hero__scan-card {
