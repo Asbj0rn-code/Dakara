@@ -5992,112 +5992,195 @@ html[data-theme="dark"] .theme-toggle .icon-moon {
   }
 }
 
-/* Portada: columna derecha con la foto y el código QR de la arcade web */
-
-.hero__side {
-  display: flex;
-  flex-direction: column;
-  gap: clamp(14px, 2vh, 22px);
-  height: 100%;
-  min-height: 0;
-}
-
-.hero__side .hero__media {
-  flex: 1 1 auto;
-  min-height: 0;
-  height: auto;
-}
+/* Portada: tarjeta de escaneo de la arcade web */
 
 .hero__scan {
-  flex: none;
-  display: grid;
-  grid-template-columns: auto minmax(0, 1fr);
-  align-items: center;
-  gap: clamp(12px, 1.4vw, 18px);
-  padding: clamp(10px, 1.5vh, 16px);
+  position: relative;
+  align-self: stretch;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  padding: 0;
   border: 3px solid var(--line);
-  border-radius: 16px;
+  border-radius: 20px;
   background: var(--surface);
-  box-shadow: 8px 8px 0 var(--shadow);
+  box-shadow: 10px 10px 0 var(--shadow);
+}
+
+.hero__scan-head {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 14px;
+  padding: 10px 50px 10px clamp(14px, 1.6vw, 20px);
+  border-bottom: 3px solid #171029;
+  border-radius: 17px 17px 0 0;
+  background: #c8ff3e;
+  color: #171029;
+}
+
+.hero__scan-tag {
+  display: block;
+  margin: 0;
+  padding: 0;
+  border-radius: 0;
+  background: none;
+  color: #171029;
+  font-family: var(--font-pixel);
+  font-size: 0.62rem;
+  letter-spacing: 0.06em;
+  line-height: 1.6;
+  text-transform: uppercase;
+}
+
+.hero__scan-hours {
+  padding: 1px 9px 2px;
+  border-radius: 8px;
+  background: #171029;
+  color: #c8ff3e;
+  font-family: var(--font-display);
+  font-size: 0.95rem;
+  line-height: 1.25;
+}
+
+.hero__scan-bang {
+  position: absolute;
+  top: -18px;
+  right: 10px;
+  z-index: 2;
+  display: grid;
+  place-items: center;
+  width: 46px;
+  height: 46px;
+  border: 2px solid #171029;
+  border-radius: 12px;
+  background: #c8ff3e;
+  color: #171029;
+  box-shadow: 5px 5px 0 var(--violet);
+  font-family: var(--font-display);
+  font-size: 1.7rem;
+  line-height: 1;
+  transform: rotate(-6deg);
+}
+
+.hero__scan-body {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
+  gap: clamp(14px, 2vh, 22px);
+  padding: clamp(16px, 2.2vh, 22px) clamp(14px, 1.6vw, 20px);
 }
 
 .hero__scan-code {
-  width: clamp(104px, 18vh, 168px);
+  position: relative;
+  width: clamp(170px, 44vh, 430px);
   aspect-ratio: 1;
-  padding: 7px;
-  border: 2px solid var(--line);
-  border-radius: 10px;
-  background: #ffffff;
+  padding: 10px;
+  border: 3px solid #171029;
+  border-radius: 18px;
+  background: #c8ff3e;
+  box-shadow: 5px 5px 0 var(--shadow);
 }
 
 .hero__scan-code img {
   display: block;
   width: 100%;
   height: 100%;
+  border-radius: 9px;
+  background: #ffffff;
 }
 
-.hero__scan-tag {
-  display: inline-block;
-  margin: 0 0 7px;
-  padding: 2px 7px;
-  border-radius: 5px;
-  background: var(--violet);
-  color: #ffffff;
+.hero__scan-badge {
+  position: absolute;
+  left: -12px;
+  bottom: -14px;
+  padding: 5px 9px;
+  border: 2px solid #171029;
+  border-radius: 9px;
+  background: var(--surface);
+  color: var(--ink);
+  box-shadow: 3px 3px 0 var(--shadow);
   font-family: var(--font-pixel);
-  font-size: 0.48rem;
-  letter-spacing: 0.04em;
+  font-size: 0.46rem;
+  letter-spacing: 0.02em;
   line-height: 1.6;
   text-transform: uppercase;
+  white-space: nowrap;
 }
 
 .hero__scan-line {
   margin: 0;
   font-family: var(--font-body);
   font-weight: 800;
-  font-size: clamp(0.92rem, 0.95vw, 1.02rem);
-  line-height: 1.32;
+  font-size: clamp(1.02rem, 1.35vw, 1.3rem);
+  line-height: 1.3;
   color: var(--ink);
+  text-wrap: balance;
+}
+
+.hero__scan-line mark {
+  padding: 0 5px;
+  border-radius: 5px;
+  background: #c8ff3e;
+  color: #171029;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
 }
 
 .hero__scan-link {
-  display: inline-block;
-  margin-top: 9px;
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  margin-top: 8px;
+  padding: 0;
+  border-bottom: 3px solid #c8ff3e;
+  color: var(--ink);
   font-family: var(--font-pixel);
-  font-size: 0.5rem;
-  letter-spacing: 0.04em;
+  font-size: 0.55rem;
+  letter-spacing: 0.05em;
+  line-height: 1;
+  text-decoration: none;
   text-transform: uppercase;
-  color: var(--violet);
-  text-decoration: underline;
-  text-underline-offset: 3px;
 }
 
 .hero__scan-link:hover {
-  color: var(--ink);
+  color: var(--violet-2);
+}
+
+@media (max-width: 1080px) {
+  .hero__scan-body {
+    gap: 16px;
+  }
+
+  .hero__scan-line {
+    font-size: 1rem;
+  }
 }
 
 @media (max-width: 940px) {
-  .hero__side {
-    flex-direction: column;
-    height: auto;
-  }
-
-  .hero__side .hero__media {
-    flex: none;
-  }
-
   .hero__scan {
-    order: -1;
+    align-self: start;
   }
 }
 
 @media (max-width: 680px) {
-  .hero__scan {
+  .hero__scan-body {
     grid-template-columns: 1fr;
     justify-items: start;
-    gap: 12px;
+    gap: 16px;
   }
 
   .hero__scan-code {
-    width: 132px;
+    width: min(62vw, 240px);
+  }
+
+  .hero__scan-bang {
+    top: -14px;
+    right: -8px;
+    width: 40px;
+    height: 40px;
+    font-size: 1.45rem;
   }
 }
