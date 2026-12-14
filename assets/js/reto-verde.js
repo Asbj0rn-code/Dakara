@@ -285,7 +285,7 @@
     {
       id: "consumo",
       name: "Consumo y residuos",
-      meta: "6 preguntas · ODS 2 y 12",
+      meta: "6 preguntas · ODS 12",
       colors: ["#bf8b2e", "#dda63a", "#ff6b5e"],
       ids: [
         "material-footprint", "materials-inequality", "ewaste",
