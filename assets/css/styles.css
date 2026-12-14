@@ -5995,12 +5995,21 @@ html[data-theme="dark"] .theme-toggle .icon-moon {
 /* Portada: tarjeta de escaneo de la arcade web */
 
 .hero__scan {
+  --scan-pad: clamp(14px, 2vh, 20px);
+  --scan-qr: clamp(190px, 42vh, 400px);
+  display: flex;
+  justify-content: center;
+  align-self: start;
+  width: 100%;
+  max-width: 100%;
+}
+
+.hero__scan-card {
   position: relative;
-  align-self: stretch;
   display: flex;
   flex-direction: column;
-  width: 100%;
-  padding: 0;
+  width: calc(var(--scan-qr) + 2 * var(--scan-pad) + 6px);
+  max-width: 100%;
   border: 3px solid var(--line);
   border-radius: 20px;
   background: var(--surface);
@@ -6011,6 +6020,7 @@ html[data-theme="dark"] .theme-toggle .icon-moon {
   display: flex;
   align-items: center;
   justify-content: flex-start;
+  align-self: stretch;
   gap: 14px;
   padding: 10px 50px 10px clamp(14px, 1.6vw, 20px);
   border-bottom: 3px solid #171029;
@@ -6031,16 +6041,6 @@ html[data-theme="dark"] .theme-toggle .icon-moon {
   letter-spacing: 0.06em;
   line-height: 1.6;
   text-transform: uppercase;
-}
-
-.hero__scan-hours {
-  padding: 1px 9px 2px;
-  border-radius: 8px;
-  background: #171029;
-  color: #c8ff3e;
-  font-family: var(--font-display);
-  font-size: 0.95rem;
-  line-height: 1.25;
 }
 
 .hero__scan-bang {
@@ -6064,18 +6064,18 @@ html[data-theme="dark"] .theme-toggle .icon-moon {
 }
 
 .hero__scan-body {
-  flex: 1;
   display: flex;
   flex-direction: column;
-  justify-content: center;
-  align-items: flex-start;
-  gap: clamp(14px, 2vh, 22px);
-  padding: clamp(16px, 2.2vh, 22px) clamp(14px, 1.6vw, 20px);
+  justify-content: flex-start;
+  align-items: stretch;
+  gap: clamp(12px, 1.8vh, 18px);
+  padding: var(--scan-pad);
 }
 
 .hero__scan-code {
   position: relative;
-  width: clamp(170px, 44vh, 430px);
+  width: var(--scan-qr);
+  max-width: 100%;
   aspect-ratio: 1;
   padding: 10px;
   border: 3px solid #171029;
@@ -6090,24 +6090,6 @@ html[data-theme="dark"] .theme-toggle .icon-moon {
   height: 100%;
   border-radius: 9px;
   background: #ffffff;
-}
-
-.hero__scan-badge {
-  position: absolute;
-  left: -12px;
-  bottom: -14px;
-  padding: 5px 9px;
-  border: 2px solid #171029;
-  border-radius: 9px;
-  background: var(--surface);
-  color: var(--ink);
-  box-shadow: 3px 3px 0 var(--shadow);
-  font-family: var(--font-pixel);
-  font-size: 0.46rem;
-  letter-spacing: 0.02em;
-  line-height: 1.6;
-  text-transform: uppercase;
-  white-space: nowrap;
 }
 
 .hero__scan-line {
@@ -6166,14 +6148,13 @@ html[data-theme="dark"] .theme-toggle .icon-moon {
 }
 
 @media (max-width: 680px) {
-  .hero__scan-body {
-    grid-template-columns: 1fr;
-    justify-items: start;
-    gap: 16px;
+  .hero__scan {
+    --scan-qr: min(68vw, 280px);
+    --scan-pad: 14px;
   }
 
-  .hero__scan-code {
-    width: min(62vw, 240px);
+  .hero__scan-body {
+    gap: 14px;
   }
 
   .hero__scan-bang {
