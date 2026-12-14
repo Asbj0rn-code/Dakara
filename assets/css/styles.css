@@ -5868,13 +5868,14 @@ html[data-theme="dark"] .theme-toggle .icon-moon {
 .hero__lockup-text {
   display: block;
   min-width: 0;
+  margin-top: clamp(16px, 2.6vh, 30px);
 }
 
 .hero__emblem {
   flex: none;
   display: grid;
   place-items: center;
-  width: clamp(150px, 33vh, 300px);
+  width: clamp(170px, 36vh, 336px);
   aspect-ratio: 528 / 633;
   padding: clamp(8px, 1.5vh, 15px);
   border: 2px solid var(--line);
@@ -5904,7 +5905,7 @@ html[data-theme="dark"] .theme-toggle .icon-moon {
   }
 
   .hero__emblem {
-    width: min(25vh, 210px);
+    width: min(29vh, 236px);
   }
 
   .hero h1.hero__h1 {
@@ -5928,7 +5929,7 @@ html[data-theme="dark"] .theme-toggle .icon-moon {
 
 @media (max-width: 940px) {
   .hero__emblem {
-    width: clamp(130px, 24vw, 210px);
+    width: clamp(150px, 30vw, 240px);
     box-shadow: 6px 6px 0 var(--shadow), inset 0 0 0 1px rgba(121, 226, 255, 0.18);
   }
 }
@@ -5940,7 +5941,7 @@ html[data-theme="dark"] .theme-toggle .icon-moon {
   }
 
   .hero__emblem {
-    width: min(46vw, 185px);
+    width: min(56vw, 215px);
   }
 }
 
