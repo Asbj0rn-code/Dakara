@@ -1799,7 +1799,7 @@ body.is-locked {
 
 .game--quiz .quiz-stage {
   position: relative;
-  min-height: clamp(500px, 62vh, 680px);
+  min-height: clamp(560px, 64vh, 720px);
   padding: 0;
   background-color: #0d0820;
   background-image:
@@ -2113,7 +2113,7 @@ body.is-locked {
 }
 
 .quiz-intro__panel {
-  width: min(520px, 100%);
+  width: min(560px, 100%);
   max-height: 100%;
   overflow-y: auto;
   padding: 24px 22px 20px;
@@ -2136,51 +2136,111 @@ body.is-locked {
   line-height: 1.5;
 }
 
-.quiz-palette {
-  display: grid;
-  grid-template-columns: repeat(17, minmax(0, 1fr));
-  gap: 3px;
-  width: min(340px, 100%);
-  margin: 0 auto 15px;
-}
-
-.quiz-palette span {
-  aspect-ratio: 1;
-  border: 1px solid rgba(23, 16, 41, 0.4);
-  border-radius: 3px;
-  background: var(--seg, var(--lime));
-}
-
-.quiz-intro__list {
-  display: grid;
-  gap: 8px;
-  margin: 0 0 16px;
-  padding: 0;
-  list-style: none;
+.quiz-packs__label {
+  margin: 0 0 8px;
+  font-family: var(--font-pixel);
+  font-size: 0.52rem;
+  letter-spacing: 0.06em;
+  line-height: 1.5;
+  text-transform: uppercase;
+  color: var(--muted);
   text-align: left;
 }
 
-.quiz-intro__list li {
-  display: flex;
-  align-items: flex-start;
-  gap: 9px;
-  color: var(--muted);
-  font-size: 0.86rem;
-  line-height: 1.45;
+.quiz-packs {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+  margin: 0 0 14px;
+  text-align: left;
 }
 
-.quiz-intro__list b {
-  display: grid;
-  flex: 0 0 auto;
-  place-items: center;
-  width: 22px;
-  height: 22px;
+.quiz-pack {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 0;
+  width: 100%;
+  min-height: 58px;
+  padding: 0;
   border: 2px solid var(--line);
-  border-radius: 7px;
-  background: var(--lime);
-  color: #171029;
+  border-radius: 12px;
+  background: var(--surface);
+  color: var(--ink);
+  box-shadow: 3px 3px 0 var(--shadow);
+  font-family: var(--font-body);
+  text-align: left;
+  cursor: pointer;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+  overflow: hidden;
+  transition: transform 0.12s var(--ease), box-shadow 0.12s var(--ease),
+    background 0.12s var(--ease);
+}
+
+.quiz-pack--wide {
+  grid-column: 1 / -1;
+}
+
+.quiz-pack__bar {
+  display: block;
+  height: 7px;
+  background: var(--pack-gradient, var(--lime));
+}
+
+.quiz-pack__body {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 7px 10px 8px;
+}
+
+.quiz-pack__name {
+  font-family: var(--font-body);
+  font-size: 0.82rem;
+  font-weight: 800;
+  line-height: 1.15;
+  color: var(--ink);
+}
+
+.quiz-pack__meta {
   font-family: var(--font-pixel);
-  font-size: 0.5rem;
+  font-size: 0.42rem;
+  letter-spacing: 0.02em;
+  line-height: 1.5;
+  color: var(--muted);
+}
+
+.quiz-pack:focus-visible {
+  outline: 3px solid var(--quiz-accent, var(--lime));
+  outline-offset: 2px;
+}
+
+@media (hover: hover) {
+  .quiz-pack:hover {
+    transform: translate(-2px, -2px);
+    box-shadow: 5px 5px 0 var(--shadow);
+  }
+
+  .quiz-pack:active {
+    transform: translate(1px, 1px);
+    box-shadow: 1px 1px 0 var(--shadow);
+  }
+}
+
+.quiz-pack[aria-pressed="true"] {
+  background: var(--lime);
+  border-color: #171029;
+  box-shadow: 4px 4px 0 #171029;
+}
+
+.quiz-pack[aria-pressed="true"] .quiz-pack__name {
+  color: #171029;
+}
+
+.quiz-pack[aria-pressed="true"] .quiz-pack__meta {
+  color: #171029;
+  opacity: 0.8;
 }
 
 .quiz-intro__panel .btn {
@@ -2252,6 +2312,23 @@ body.is-locked {
     font-size: 0.88rem;
   }
 
+  .quiz-pack {
+    min-height: 54px;
+  }
+
+  .quiz-pack__body {
+    justify-content: center;
+    padding: 7px 9px;
+  }
+
+  .quiz-pack__name {
+    font-size: 0.84rem;
+  }
+
+  .quiz-pack__meta {
+    display: none;
+  }
+
   .quiz-card__head {
     align-items: flex-start;
   }
@@ -2266,6 +2343,24 @@ body.is-locked {
 
   .quiz-play {
     padding: 14px;
+  }
+}
+
+@media (max-width: 420px) {
+  .game--quiz .quiz-stage {
+    min-height: 640px;
+  }
+
+  .quiz-intro__panel {
+    padding: 20px 14px 16px;
+  }
+
+  .quiz-intro__lead {
+    font-size: 0.84rem;
+  }
+
+  .quiz-pack__name {
+    font-size: 0.78rem;
   }
 }
 
