@@ -243,18 +243,13 @@
 
   /* ---------------------------------------------------------------------
      Dibujo en canvas (coordenadas lógicas: ancho 480, alto variable)
+     Estilo inspirado en Moebius: línea fina de tinta, color plano luminoso
+     en tonos pastel (fucsia, turquesa, ocre) y sombras con tramado y
+     punteado en lugar de masas oscuras.
      --------------------------------------------------------------------- */
 
-  var SKY_TOP_SMOG = [44, 32, 50];
-  var SKY_TOP_CLEAN = [14, 10, 40];
-  var SKY_MID_SMOG = [90, 68, 70];
-  var SKY_MID_CLEAN = [28, 62, 98];
-  var SKY_LOW_SMOG = [142, 108, 78];
-  var SKY_LOW_CLEAN = [62, 128, 142];
-  var SUN_SMOG = [219, 160, 90];
-  var SUN_CLEAN = [200, 255, 62];
-  var FAR_SMOG = [52, 40, 72];
-  var FAR_CLEAN = [28, 66, 82];
+  var INK = "#2a1c52";
+  var PAPER = "#fff4e0";
 
   function hash(n) {
     var x = Math.sin(n * 127.1 + 311.7) * 43758.5453;
@@ -277,6 +272,13 @@
     return alpha == null ? "rgb(" + r + "," + g + "," + b + ")" : "rgba(" + r + "," + g + "," + b + "," + alpha + ")";
   }
 
+  function inkLine(ctx, width, alpha) {
+    ctx.strokeStyle = alpha == null ? INK : "rgba(42, 28, 82, " + alpha + ")";
+    ctx.lineWidth = width;
+    ctx.lineCap = "round";
+    ctx.lineJoin = "round";
+  }
+
   function roundRectPath(ctx, x, y, w, h, r) {
     r = Math.min(r, w / 2, h / 2);
     ctx.beginPath();
@@ -292,126 +294,230 @@
     ctx.closePath();
   }
 
+  /* Tramado (cross-hatching) de líneas diagonales dentro de un rectángulo */
+  function hatchRect(ctx, x, y, w, h, gap, alpha) {
+    ctx.save();
+    ctx.beginPath();
+    ctx.rect(x, y, w, h);
+    ctx.clip();
+    inkLine(ctx, 1, alpha);
+    var start = -h * 0.75;
+    for (var i = start; i < w + h * 0.75; i += gap) {
+      ctx.beginPath();
+      ctx.moveTo(x + i, y + h);
+      ctx.lineTo(x + i + h * 0.75, y);
+      ctx.stroke();
+    }
+    ctx.restore();
+  }
+
+  /* Punteado (stippling) determinista dentro de un rectángulo */
+  function stipple(ctx, x, y, w, h, count, seed, color, alpha) {
+    ctx.save();
+    ctx.fillStyle = color || INK;
+    if (alpha != null) ctx.globalAlpha = alpha;
+    for (var i = 0; i < count; i += 1) {
+      var px = x + hash(seed + i * 3.17) * w;
+      var py = y + hash(seed + i * 7.73 + 5.1) * h;
+      var sr = 0.55 + hash(seed + i * 1.31) * 0.65;
+      ctx.beginPath();
+      ctx.arc(px, py, sr, 0, TAU);
+      ctx.fill();
+    }
+    ctx.restore();
+  }
+
+  /* Sombra de suelo a base de rayitas inclinadas, sin masas oscuras */
+  function groundHatch(ctx, cx, gy, width, alpha) {
+    inkLine(ctx, 1.1, alpha == null ? 0.5 : alpha);
+    var half = width / 2;
+    var n = 4;
+    for (var i = 0; i < n; i += 1) {
+      var t = i / (n - 1);
+      var x = cx - half + t * (width - 8);
+      ctx.beginPath();
+      ctx.moveTo(x, gy + 9);
+      ctx.lineTo(x + 6, gy + 3);
+      ctx.stroke();
+    }
+  }
+
+  /* Copa de árbol estilo Moebius: nube lobulada de contorno limpio */
+  function canopyPath(ctx, cx, cy, r) {
+    ctx.beginPath();
+    ctx.moveTo(cx - r * 1.25, cy + r * 0.35);
+    ctx.quadraticCurveTo(cx - r * 1.5, cy - r * 0.15, cx - r * 0.95, cy - r * 0.3);
+    ctx.quadraticCurveTo(cx - r * 0.92, cy - r * 1.0, cx - r * 0.25, cy - r * 0.82);
+    ctx.quadraticCurveTo(cx + r * 0.15, cy - r * 1.4, cx + r * 0.72, cy - r * 0.78);
+    ctx.quadraticCurveTo(cx + r * 1.32, cy - r * 0.68, cx + r * 1.2, cy - r * 0.05);
+    ctx.quadraticCurveTo(cx + r * 1.06, cy + r * 0.48, cx + r * 0.5, cy + r * 0.4);
+    ctx.quadraticCurveTo(cx - r * 0.3, cy + r * 0.75, cx - r * 1.25, cy + r * 0.35);
+    ctx.closePath();
+  }
+
   function drawTree(ctx, x, gy, size) {
-    var trunkH = size * 0.42;
-    ctx.fillStyle = "#6b4a2b";
-    ctx.fillRect(x - 2.5, gy - trunkH + 2, 5, trunkH);
-    var cy = gy - trunkH - size * 0.18;
-    var r = size * 0.32;
-    ctx.fillStyle = "#2f7a43";
+    var trunkH = size * 0.44;
+    inkLine(ctx, 1.6);
+    ctx.fillStyle = "#e8b05a";
     ctx.beginPath();
-    ctx.arc(x - r * 0.55, cy + r * 0.25, r * 0.78, 0, TAU);
+    ctx.moveTo(x - 3, gy + 1);
+    ctx.quadraticCurveTo(x - 1.5, gy - trunkH * 0.5, x - 2.2, gy - trunkH);
+    ctx.lineTo(x + 2.2, gy - trunkH);
+    ctx.quadraticCurveTo(x + 1.5, gy - trunkH * 0.5, x + 3.2, gy + 1);
+    ctx.closePath();
     ctx.fill();
+    ctx.stroke();
+
+    var cy = gy - trunkH - size * 0.16;
+    var r = size * 0.34;
+    canopyPath(ctx, x, cy, r);
+    ctx.fillStyle = "#7fe3c0";
+    ctx.fill();
+    inkLine(ctx, 1.6);
+    ctx.stroke();
+
+    canopyPath(ctx, x - r * 0.2, cy - r * 0.16, r * 0.5);
+    ctx.fillStyle = "rgba(169, 242, 214, 0.9)";
+    ctx.fill();
+    inkLine(ctx, 1, 0.4);
     ctx.beginPath();
-    ctx.arc(x + r * 0.55, cy + r * 0.2, r * 0.74, 0, TAU);
-    ctx.fill();
-    ctx.fillStyle = "#4c9f38";
+    ctx.arc(x - r * 0.22, cy - r * 0.12, r * 0.52, Math.PI * 0.9, Math.PI * 1.72);
+    ctx.stroke();
     ctx.beginPath();
-    ctx.arc(x, cy - r * 0.28, r * 0.95, 0, TAU);
-    ctx.fill();
-    ctx.fillStyle = "#86dfa2";
-    ctx.beginPath();
-    ctx.arc(x - r * 0.25, cy - r * 0.5, r * 0.34, 0, TAU);
-    ctx.fill();
+    ctx.arc(x + r * 0.42, cy + r * 0.24, r * 0.42, Math.PI * 1.6, Math.PI * 2.3);
+    ctx.stroke();
+    stipple(ctx, x + r * 0.12, cy + r * 0.02, r * 0.62, r * 0.5, 5, x * 0.7 + 3, INK, 0.5);
   }
 
   function drawBush(ctx, x, gy, size, green) {
-    ctx.fillStyle = css(mixRgb([74, 116, 80], [47, 122, 67], green));
-    ctx.beginPath();
-    ctx.arc(x - size * 0.35, gy - size * 0.32, size * 0.55, 0, TAU);
+    var r = size * 0.55;
+    canopyPath(ctx, x, gy - r * 0.55, r);
+    ctx.fillStyle = css(mixRgb([128, 200, 172], [127, 227, 192], green));
     ctx.fill();
+    inkLine(ctx, 1.4);
+    ctx.stroke();
+    inkLine(ctx, 1, 0.42);
     ctx.beginPath();
-    ctx.arc(x + size * 0.3, gy - size * 0.28, size * 0.5, 0, TAU);
-    ctx.fill();
-    ctx.fillStyle = css(mixRgb([100, 150, 100], [76, 159, 56], green));
-    ctx.beginPath();
-    ctx.arc(x, gy - size * 0.55, size * 0.55, 0, TAU);
-    ctx.fill();
+    ctx.arc(x - r * 0.15, gy - r * 0.68, r * 0.45, Math.PI * 1.1, Math.PI * 1.75);
+    ctx.stroke();
+    stipple(ctx, x - r * 0.2, gy - r * 0.95, r * 0.95, r * 0.62, 4, x + 0.37, INK, 0.45);
   }
 
   function drawLamp(ctx, x, gy) {
-    ctx.strokeStyle = "#3b3058";
-    ctx.lineWidth = 3;
-    ctx.lineCap = "round";
+    inkLine(ctx, 2);
     ctx.beginPath();
-    ctx.moveTo(x, gy + 2);
+    ctx.moveTo(x, gy + 1);
     ctx.lineTo(x, gy - 46);
-    ctx.lineTo(x + 12, gy - 46);
+    ctx.quadraticCurveTo(x, gy - 52, x + 8, gy - 52);
+    ctx.lineTo(x + 13, gy - 52);
     ctx.stroke();
-    ctx.fillStyle = "rgba(255, 216, 77, 0.16)";
+    inkLine(ctx, 1, 0.32);
     ctx.beginPath();
-    ctx.arc(x + 13, gy - 44, 12, 0, TAU);
-    ctx.fill();
-    ctx.fillStyle = "rgba(255, 216, 77, 0.9)";
+    ctx.arc(x + 14, gy - 48, 8, 0, TAU);
+    ctx.stroke();
     ctx.beginPath();
-    ctx.arc(x + 13, gy - 44, 3.5, 0, TAU);
+    ctx.arc(x + 14, gy - 48, 4, 0, TAU);
+    ctx.fillStyle = "#ffe6a3";
     ctx.fill();
+    inkLine(ctx, 1.3);
+    ctx.stroke();
+  }
+
+  function drawLeaf(ctx, cx, cy, rot) {
+    ctx.save();
+    ctx.translate(cx, cy);
+    ctx.rotate(rot);
+    ctx.beginPath();
+    ctx.moveTo(-6.5, 0);
+    ctx.quadraticCurveTo(0, -4.6, 6.5, 0);
+    ctx.quadraticCurveTo(0, 4.6, -6.5, 0);
+    ctx.closePath();
+    ctx.fillStyle = "#d8ff6a";
+    ctx.fill();
+    inkLine(ctx, 1.4);
+    ctx.stroke();
+    inkLine(ctx, 0.9, 0.5);
+    ctx.beginPath();
+    ctx.moveTo(-4, 0);
+    ctx.lineTo(4, 0);
+    ctx.stroke();
+    ctx.restore();
   }
 
   function drawSeed(ctx, s, gy, ambient, reduce) {
     var bob = reduce ? 0 : Math.sin(ambient * 4 + s.phase) * 3;
     var y = gy - s.h + bob;
-    ctx.fillStyle = "rgba(200, 255, 62, 0.16)";
+    inkLine(ctx, 1, 0.32);
     ctx.beginPath();
     ctx.arc(s.x, y, 15, 0, TAU);
-    ctx.fill();
-    ctx.strokeStyle = "#4c9f38";
-    ctx.lineWidth = 2.4;
-    ctx.lineCap = "round";
+    ctx.stroke();
+    inkLine(ctx, 1, 0.18);
+    ctx.beginPath();
+    ctx.arc(s.x, y, 20, 0, TAU);
+    ctx.stroke();
+    inkLine(ctx, 1.8);
     ctx.beginPath();
     ctx.moveTo(s.x, y + 9);
-    ctx.lineTo(s.x, y - 2);
+    ctx.quadraticCurveTo(s.x - 1.5, y + 4, s.x, y - 2);
     ctx.stroke();
-    ctx.fillStyle = "#c8ff3e";
-    ctx.beginPath();
-    ctx.ellipse(s.x - 6, y - 3, 6.5, 3.4, -0.6, 0, TAU);
-    ctx.fill();
-    ctx.beginPath();
-    ctx.ellipse(s.x + 6, y - 5, 6.5, 3.4, 0.6, 0, TAU);
-    ctx.fill();
-    ctx.fillStyle = "#eaffb0";
-    ctx.beginPath();
-    ctx.ellipse(s.x - 7, y - 4, 2.6, 1.2, -0.6, 0, TAU);
-    ctx.fill();
+    drawLeaf(ctx, s.x - 6.5, y - 4, -0.55);
+    drawLeaf(ctx, s.x + 6.5, y - 6, 0.55);
   }
 
   function drawCone(ctx, o, gy) {
     var x = o.x;
     var baseY = gy + 2;
-    ctx.fillStyle = "rgba(5, 3, 12, 0.35)";
-    ctx.beginPath();
-    ctx.ellipse(x + o.w / 2, baseY, o.w / 2 + 4, 3, 0, 0, TAU);
-    ctx.fill();
-    ctx.fillStyle = "#ff6b5e";
+    groundHatch(ctx, x + o.w / 2, gy, o.w + 6, 0.5);
+    inkLine(ctx, 1.6);
     ctx.beginPath();
     ctx.moveTo(x + 1, baseY - 3);
-    ctx.lineTo(x + o.w / 2, baseY - o.h);
-    ctx.lineTo(x + o.w - 1, baseY - 3);
+    ctx.quadraticCurveTo(x + 6, baseY - 12, x + o.w / 2, baseY - o.h);
+    ctx.quadraticCurveTo(x + o.w - 6, baseY - 12, x + o.w - 1, baseY - 3);
     ctx.closePath();
+    ctx.fillStyle = "#ffd166";
     ctx.fill();
-    ctx.fillStyle = "#fff6e8";
+    ctx.stroke();
     ctx.beginPath();
-    ctx.moveTo(x + 4, baseY - 11);
-    ctx.lineTo(x + o.w - 4, baseY - 11);
+    ctx.moveTo(x + 4.2, baseY - 11);
+    ctx.lineTo(x + o.w - 4.2, baseY - 11);
     ctx.lineTo(x + o.w - 6, baseY - 16);
     ctx.lineTo(x + 6, baseY - 16);
     ctx.closePath();
+    ctx.fillStyle = "#ff6fd0";
     ctx.fill();
-    ctx.fillStyle = "#171029";
-    ctx.fillRect(x - 2, baseY - 4, o.w + 4, 4);
+    inkLine(ctx, 1.1);
+    ctx.stroke();
+    inkLine(ctx, 2);
+    ctx.beginPath();
+    ctx.moveTo(x - 2, baseY - 3);
+    ctx.lineTo(x + o.w + 2, baseY - 3);
+    ctx.stroke();
+    stipple(ctx, x + o.w * 0.6, baseY - 12, o.w * 0.3, 8, 4, x + 1, INK, 0.45);
   }
 
   function drawCharco(ctx, o, gy) {
     var cx = o.x + o.w / 2;
     var cy = gy + 5;
-    ctx.fillStyle = "#3a2c63";
     ctx.beginPath();
-    ctx.ellipse(cx, cy, o.w / 2, 5.5, 0, 0, TAU);
+    ctx.ellipse(cx, cy, o.w / 2, 5.6, 0, 0, TAU);
+    ctx.fillStyle = "rgba(95, 226, 214, 0.55)";
     ctx.fill();
-    ctx.strokeStyle = "rgba(121, 226, 255, 0.75)";
-    ctx.lineWidth = 1.6;
+    inkLine(ctx, 1.6);
+    ctx.stroke();
+    inkLine(ctx, 1.1, 0.7);
     ctx.beginPath();
-    ctx.ellipse(cx - 4, cy - 1.5, o.w / 3.4, 2, -0.08, Math.PI * 1.05, Math.PI * 1.75);
+    ctx.ellipse(cx - 5, cy - 1.4, o.w / 3.6, 2, -0.06, Math.PI * 1.05, Math.PI * 1.8);
+    ctx.stroke();
+    ctx.beginPath();
+    ctx.ellipse(cx + 6, cy + 1.2, o.w / 5, 1.6, 0.08, Math.PI * 1.1, Math.PI * 1.9);
+    ctx.stroke();
+    stipple(ctx, cx - o.w * 0.28, cy - 3, o.w * 0.56, 6, 5, cx, INK, 0.45);
+    ctx.strokeStyle = "#ff5fc8";
+    ctx.lineWidth = 1.5;
+    ctx.lineCap = "round";
+    ctx.beginPath();
+    ctx.moveTo(cx + 8, cy - 2.2);
+    ctx.lineTo(cx + 13, cy - 0.6);
     ctx.stroke();
   }
 
@@ -419,117 +525,176 @@
     var x = o.x;
     var baseY = gy + 2;
     var k;
-    if (green < 0.95) {
+    if (green < 0.96) {
+      var smokeA = 0.55 * (1 - green * 0.75);
       for (k = 0; k < 3; k += 1) {
-        var age = (ambient * 0.9 + k * 0.33 + o.x * 0.01) % 1;
+        var age = (ambient * 0.7 + k * 0.33 + o.x * 0.01) % 1;
         if (age < 0) age += 1;
-        ctx.fillStyle = "rgba(190, 170, 196, " + (0.34 * (1 - age) * (1 - green * 0.8)).toFixed(3) + ")";
+        var sx = x + o.w - 1 + age * 12;
+        var sy = baseY - 10 - age * 16;
+        var rr = 2.4 + age * 4.2;
+        inkLine(ctx, 1.2, smokeA * (1 - age));
         ctx.beginPath();
-        ctx.arc(x + o.w - 2 + age * 14, baseY - 12 - age * 16, 3 + age * 6, 0, TAU);
-        ctx.fill();
+        ctx.arc(sx, sy, rr, 0.4, Math.PI * 1.7);
+        ctx.stroke();
+        ctx.beginPath();
+        ctx.arc(sx + rr * 0.5, sy - rr * 0.4, rr * 0.55, Math.PI * 0.8, Math.PI * 2.1);
+        ctx.stroke();
       }
     }
-    ctx.fillStyle = "rgba(5, 3, 12, 0.35)";
+    groundHatch(ctx, x + o.w / 2, gy, o.w, 0.5);
+
+    inkLine(ctx, 1.8);
     ctx.beginPath();
-    ctx.ellipse(x + o.w / 2, baseY, o.w / 2 + 3, 4, 0, 0, TAU);
+    ctx.moveTo(x + 4, baseY - 5);
+    ctx.lineTo(x + 4, baseY - 11);
+    ctx.quadraticCurveTo(x + 6, baseY - 15, x + 14, baseY - 16);
+    ctx.quadraticCurveTo(x + 18, baseY - 29, x + 31, baseY - 29);
+    ctx.quadraticCurveTo(x + 43, baseY - 29, x + 47, baseY - 16);
+    ctx.quadraticCurveTo(x + 56, baseY - 15, x + 56, baseY - 10);
+    ctx.lineTo(x + 56, baseY - 5);
+    ctx.closePath();
+    ctx.fillStyle = "#b79bf0";
     ctx.fill();
-    ctx.fillStyle = "#5b4a8a";
-    roundRectPath(ctx, x, baseY - 15, o.w, 11, 4);
-    ctx.fill();
-    ctx.fillStyle = "#7a67b0";
-    roundRectPath(ctx, x + 12, baseY - 31, o.w - 26, 18, 5);
-    ctx.fill();
-    ctx.fillStyle = "#bff0ff";
-    roundRectPath(ctx, x + 15, baseY - 28, (o.w - 32) / 2, 10, 2);
-    ctx.fill();
-    roundRectPath(ctx, x + 15 + (o.w - 32) / 2 + 3, baseY - 28, (o.w - 32) / 2, 10, 2);
-    ctx.fill();
-    ctx.fillStyle = "#05030c";
+    ctx.stroke();
+
     ctx.beginPath();
-    ctx.arc(x + 14, baseY - 4, 6.5, 0, TAU);
+    ctx.moveTo(x + 18, baseY - 18);
+    ctx.quadraticCurveTo(x + 21, baseY - 25.5, x + 30, baseY - 25.5);
+    ctx.quadraticCurveTo(x + 39, baseY - 25.5, x + 42, baseY - 18);
+    ctx.closePath();
+    ctx.fillStyle = PAPER;
     ctx.fill();
+    inkLine(ctx, 1.2);
+    ctx.stroke();
     ctx.beginPath();
-    ctx.arc(x + o.w - 14, baseY - 4, 6.5, 0, TAU);
-    ctx.fill();
-    ctx.fillStyle = "#fff6e8";
+    ctx.moveTo(x + 30, baseY - 25.5);
+    ctx.lineTo(x + 30, baseY - 18);
+    ctx.stroke();
+
+    hatchRect(ctx, x + 6, baseY - 14, 12, 8, 3, 0.4);
+    stipple(ctx, x + 36, baseY - 14, 16, 7, 5, o.x, INK, 0.45);
+
+    var wheels = [14, 44];
+    for (k = 0; k < 2; k += 1) {
+      var wx = x + wheels[k];
+      var wy = baseY - 4.5;
+      ctx.beginPath();
+      ctx.arc(wx, wy, 6.2, 0, TAU);
+      ctx.fillStyle = PAPER;
+      ctx.fill();
+      inkLine(ctx, 2.2);
+      ctx.stroke();
+      ctx.fillStyle = INK;
+      ctx.beginPath();
+      ctx.arc(wx, wy, 2, 0, TAU);
+      ctx.fill();
+      inkLine(ctx, 1, 0.6);
+      ctx.beginPath();
+      ctx.moveTo(wx - 4.4, wy);
+      ctx.lineTo(wx + 4.4, wy);
+      ctx.stroke();
+    }
+
     ctx.beginPath();
-    ctx.arc(x + 14, baseY - 4, 2.2, 0, TAU);
+    ctx.arc(x + 4, baseY - 11, 2.4, 0, TAU);
+    ctx.fillStyle = "#ffd166";
     ctx.fill();
-    ctx.beginPath();
-    ctx.arc(x + o.w - 14, baseY - 4, 2.2, 0, TAU);
-    ctx.fill();
-    ctx.fillStyle = "#ffd84d";
-    ctx.beginPath();
-    ctx.arc(x + 3, baseY - 11, 2.4, 0, TAU);
-    ctx.fill();
+    inkLine(ctx, 1);
+    ctx.stroke();
   }
 
   function drawPaloma(ctx, o, gy, ambient, reduce) {
     var cx = o.x + o.w / 2;
     var cy = gy - o.fly - o.h / 2;
     var flap = reduce ? 0.4 : Math.sin(ambient * 15 + o.x * 0.08);
-    ctx.fillStyle = "#fff6e8";
-    ctx.beginPath();
-    ctx.ellipse(cx, cy, 11, 6, 0, 0, TAU);
-    ctx.fill();
-    ctx.strokeStyle = "#fff6e8";
-    ctx.lineWidth = 2.4;
-    ctx.lineCap = "round";
+    inkLine(ctx, 1.6);
     ctx.beginPath();
     ctx.moveTo(cx + 8, cy);
-    ctx.lineTo(cx + 16, cy - 3);
+    ctx.lineTo(cx + 17, cy - 3.4);
+    ctx.moveTo(cx + 8, cy + 1.2);
+    ctx.lineTo(cx + 16, cy + 3.4);
     ctx.stroke();
+
     ctx.beginPath();
-    ctx.moveTo(cx + 8, cy + 1);
-    ctx.lineTo(cx + 15, cy + 3);
+    ctx.ellipse(cx, cy, 11.5, 6.2, 0, 0, TAU);
+    ctx.fillStyle = PAPER;
+    ctx.fill();
+    inkLine(ctx, 1.6);
     ctx.stroke();
-    ctx.fillStyle = "#fff6e8";
+
     ctx.beginPath();
-    ctx.arc(cx - 10, cy - 2, 4.6, 0, TAU);
+    ctx.arc(cx - 10, cy - 2, 4.8, 0, TAU);
+    ctx.fillStyle = PAPER;
     ctx.fill();
-    ctx.fillStyle = "#ff6b5e";
+    inkLine(ctx, 1.6);
+    ctx.stroke();
+
     ctx.beginPath();
-    ctx.moveTo(cx - 14, cy - 2.5);
-    ctx.lineTo(cx - 19, cy - 1);
-    ctx.lineTo(cx - 14, cy + 0.4);
+    ctx.moveTo(cx - 14.2, cy - 2.6);
+    ctx.lineTo(cx - 19.5, cy - 1);
+    ctx.lineTo(cx - 14.2, cy + 0.6);
     ctx.closePath();
+    ctx.fillStyle = "#ff6fd0";
     ctx.fill();
-    ctx.fillStyle = "#171029";
+    inkLine(ctx, 1.1);
+    ctx.stroke();
+
+    ctx.fillStyle = INK;
     ctx.beginPath();
-    ctx.arc(cx - 11, cy - 3, 1.2, 0, TAU);
+    ctx.arc(cx - 11.2, cy - 3, 1.2, 0, TAU);
     ctx.fill();
-    ctx.fillStyle = "#79e2ff";
-    var tipY = cy - 4 - 11 - flap * 9;
+
+    var tipY = cy - 4 - 12 - flap * 9;
     ctx.beginPath();
-    ctx.moveTo(cx - 4, cy - 2);
-    ctx.quadraticCurveTo(cx + 2, tipY + 4, cx + 10, tipY);
-    ctx.quadraticCurveTo(cx + 6, cy - 2, cx + 2, cy + 2);
+    ctx.moveTo(cx - 4.5, cy - 1.5);
+    ctx.quadraticCurveTo(cx + 1, tipY + 4, cx + 11, tipY);
+    ctx.quadraticCurveTo(cx + 7, cy - 2, cx + 2.5, cy + 2.4);
     ctx.closePath();
+    ctx.fillStyle = "#5fe0d8";
     ctx.fill();
+    inkLine(ctx, 1.3);
+    ctx.stroke();
+    inkLine(ctx, 1, 0.55);
+    ctx.beginPath();
+    ctx.moveTo(cx + 0.5, cy - 0.5);
+    ctx.lineTo(cx + 6.5, tipY + 4.5);
+    ctx.stroke();
+    stipple(ctx, cx - 2, cy + 0.5, 4.5, 2.6, 3, o.x + 2, INK, 0.5);
   }
 
   function drawLeg(ctx, hipX, hipY, pedal, color) {
     var kneeX = (hipX + pedal.x) / 2 + 5;
     var kneeY = (hipY + pedal.y) / 2 - 1;
-    ctx.strokeStyle = color;
-    ctx.lineWidth = 4.2;
-    ctx.lineJoin = "round";
-    ctx.lineCap = "round";
-    ctx.beginPath();
-    ctx.moveTo(hipX, hipY);
-    ctx.lineTo(kneeX, kneeY);
-    ctx.lineTo(pedal.x, pedal.y);
+    function legPath() {
+      ctx.beginPath();
+      ctx.moveTo(hipX, hipY);
+      ctx.lineTo(kneeX, kneeY);
+      ctx.lineTo(pedal.x, pedal.y);
+    }
+    legPath();
+    inkLine(ctx, 6.4);
     ctx.stroke();
-    ctx.fillStyle = "#fff6e8";
+    legPath();
+    ctx.strokeStyle = color;
+    ctx.lineWidth = 3.4;
+    ctx.lineCap = "round";
+    ctx.lineJoin = "round";
+    ctx.stroke();
     ctx.beginPath();
-    ctx.arc(pedal.x, pedal.y, 2, 0, TAU);
+    ctx.arc(pedal.x, pedal.y, 2.3, 0, TAU);
+    ctx.fillStyle = PAPER;
     ctx.fill();
+    inkLine(ctx, 1.2);
+    ctx.stroke();
   }
 
   function drawRider(ctx, opts) {
     var ducking = opts.ducking;
     var wheelAngle = opts.wheelAngle || 0;
     var crashRot = opts.crashRot || 0;
+    var t = opts.t || 0;
+    var reduce = !!opts.reduce;
     ctx.save();
     ctx.translate(opts.x, opts.gy);
     if (crashRot) ctx.rotate(crashRot);
@@ -538,38 +703,48 @@
     for (i = 0; i < 2; i += 1) {
       var wx = i === 0 ? -18 : 18;
       var wy = -11;
-      ctx.strokeStyle = "#fff6e8";
-      ctx.lineWidth = 3;
       ctx.beginPath();
       ctx.arc(wx, wy, 11, 0, TAU);
+      ctx.fillStyle = "rgba(255, 244, 224, 0.55)";
+      ctx.fill();
+      inkLine(ctx, 2.2);
       ctx.stroke();
-      ctx.strokeStyle = "rgba(255, 246, 232, 0.45)";
-      ctx.lineWidth = 1.3;
+      inkLine(ctx, 1, 0.75);
+      ctx.beginPath();
+      ctx.arc(wx, wy, 8.4, 0, TAU);
+      ctx.stroke();
       for (var k = 0; k < 3; k += 1) {
         var a = wheelAngle + (k * Math.PI) / 3;
+        inkLine(ctx, 1.1, 0.9);
         ctx.beginPath();
-        ctx.moveTo(wx + Math.cos(a) * 7.5, wy + Math.sin(a) * 7.5);
-        ctx.lineTo(wx - Math.cos(a) * 7.5, wy - Math.sin(a) * 7.5);
+        ctx.moveTo(wx + Math.cos(a) * 8, wy + Math.sin(a) * 8);
+        ctx.lineTo(wx - Math.cos(a) * 8, wy - Math.sin(a) * 8);
         ctx.stroke();
       }
     }
 
-    ctx.strokeStyle = "#c8ff3e";
-    ctx.lineWidth = 3;
-    ctx.lineJoin = "round";
+    function frameStroke() {
+      ctx.beginPath();
+      ctx.moveTo(-18, -11);
+      ctx.lineTo(-2, -11);
+      ctx.lineTo(-9, -28);
+      ctx.lineTo(-18, -11);
+      ctx.moveTo(-9, -28);
+      ctx.lineTo(11, -30);
+      ctx.lineTo(-2, -11);
+      ctx.moveTo(11, -30);
+      ctx.lineTo(18, -11);
+      ctx.moveTo(11, -30);
+      ctx.lineTo(18, -32);
+    }
+    frameStroke();
+    inkLine(ctx, 5.6);
+    ctx.stroke();
+    frameStroke();
+    ctx.strokeStyle = "#f0b24a";
+    ctx.lineWidth = 2.8;
     ctx.lineCap = "round";
-    ctx.beginPath();
-    ctx.moveTo(-18, -11);
-    ctx.lineTo(-2, -11);
-    ctx.lineTo(-9, -28);
-    ctx.lineTo(-18, -11);
-    ctx.moveTo(-9, -28);
-    ctx.lineTo(11, -30);
-    ctx.lineTo(-2, -11);
-    ctx.moveTo(11, -30);
-    ctx.lineTo(18, -11);
-    ctx.moveTo(11, -30);
-    ctx.lineTo(18, -32);
+    ctx.lineJoin = "round";
     ctx.stroke();
 
     var crank = wheelAngle * 1.15;
@@ -580,42 +755,89 @@
     var pedA = { x: cx + Math.cos(crank) * 6, y: cy + Math.sin(crank) * 6 };
     var pedB = { x: cx - Math.cos(crank) * 6, y: cy - Math.sin(crank) * 6 };
 
-    drawLeg(ctx, hipX, hipY, pedB, "#1f1838");
+    drawLeg(ctx, hipX, hipY, pedB, "#3a2f7a");
 
     var shX = ducking ? 10 : 4;
     var shY = ducking ? -30 : -45;
-    ctx.strokeStyle = "#ff6b5e";
-    ctx.lineWidth = 7;
+
+    // bufanda turquesa ondeando hacia atrás
+    var scarfX = shX - 3;
+    var scarfY = shY - 3;
+    var wave = reduce ? 0 : Math.sin(t * 9) * 3.2;
+    var wave2 = reduce ? 0 : Math.sin(t * 9 + 1.2) * 3.2;
+    function scarfPath() {
+      ctx.beginPath();
+      ctx.moveTo(scarfX, scarfY);
+      ctx.quadraticCurveTo(scarfX - 9, scarfY - 5 + wave, scarfX - 17, scarfY - 1 + wave);
+      ctx.quadraticCurveTo(scarfX - 24, scarfY + 2 - wave2, scarfX - 30, scarfY - 3 + wave2);
+    }
+    scarfPath();
+    inkLine(ctx, 6.2);
+    ctx.stroke();
+    scarfPath();
+    ctx.strokeStyle = "#5fe0d8";
+    ctx.lineWidth = 3.2;
     ctx.lineCap = "round";
-    ctx.beginPath();
-    ctx.moveTo(hipX, hipY);
-    ctx.lineTo(shX, shY);
     ctx.stroke();
 
-    drawLeg(ctx, hipX, hipY, pedA, "#2b2148");
+    function torsoPath() {
+      ctx.beginPath();
+      ctx.moveTo(hipX, hipY);
+      ctx.lineTo(shX, shY);
+    }
+    torsoPath();
+    inkLine(ctx, 10.6);
+    ctx.stroke();
+    torsoPath();
+    ctx.strokeStyle = "#ff5fd2";
+    ctx.lineWidth = 7;
+    ctx.lineCap = "round";
+    ctx.stroke();
 
-    ctx.strokeStyle = "#ff6b5e";
-    ctx.lineWidth = 4;
+    drawLeg(ctx, hipX, hipY, pedA, "#4a3d9a");
+
+    function armPath() {
+      ctx.beginPath();
+      ctx.moveTo(shX, shY);
+      ctx.lineTo(14, ducking ? -32 : -35);
+      ctx.lineTo(17, -32);
+    }
+    armPath();
+    inkLine(ctx, 6.4);
+    ctx.stroke();
+    armPath();
+    ctx.strokeStyle = "#ff7ad9";
+    ctx.lineWidth = 3.6;
+    ctx.lineCap = "round";
     ctx.lineJoin = "round";
-    ctx.beginPath();
-    ctx.moveTo(shX, shY);
-    ctx.lineTo(ducking ? 14 : 14, ducking ? -32 : -35);
-    ctx.lineTo(17, -32);
     ctx.stroke();
 
     var hx = ducking ? 15 : 8;
     var hy = ducking ? -34 : -52;
-    ctx.fillStyle = "#ffe0bd";
     ctx.beginPath();
-    ctx.arc(hx, hy, 6.2, 0, TAU);
+    ctx.arc(hx, hy, 6.4, 0, TAU);
+    ctx.fillStyle = "#ffe0c2";
     ctx.fill();
-    ctx.fillStyle = "#c8ff3e";
+    inkLine(ctx, 1.6);
+    ctx.stroke();
     ctx.beginPath();
-    ctx.arc(hx, hy - 0.8, 6.8, Math.PI * 0.92, Math.PI * 2.08);
+    ctx.arc(hx, hy - 0.6, 7.2, Math.PI * 0.95, Math.PI * 2.05);
     ctx.closePath();
+    ctx.fillStyle = "#ffd166";
     ctx.fill();
-    ctx.fillStyle = "#171029";
-    ctx.fillRect(hx + 1.5, hy - 2, 5, 1.6);
+    inkLine(ctx, 1.5);
+    ctx.stroke();
+    inkLine(ctx, 1.4);
+    ctx.beginPath();
+    ctx.moveTo(hx + 2, hy - 1.6);
+    ctx.lineTo(hx + 6.8, hy - 1.8);
+    ctx.stroke();
+    var hairWave = reduce ? 0 : Math.sin(t * 8) * 1.4;
+    ctx.beginPath();
+    ctx.moveTo(hx - 4.6, hy - 4.2);
+    ctx.quadraticCurveTo(hx - 9, hy - 3 + hairWave, hx - 10.5, hy + 0.5 + hairWave);
+    inkLine(ctx, 1.5);
+    ctx.stroke();
     ctx.restore();
   }
 
@@ -634,82 +856,213 @@
     ctx.setTransform(view.dpr * view.scale, 0, 0, view.dpr * view.scale, 0, 0);
     ctx.clearRect(0, 0, w, h);
 
+    // Cielo: de ocre polvoriento a azul, turquesa y arena luminosa
     var sky = ctx.createLinearGradient(0, 0, 0, gy);
-    sky.addColorStop(0, css(mixRgb(SKY_TOP_SMOG, SKY_TOP_CLEAN, green)));
-    sky.addColorStop(0.6, css(mixRgb(SKY_MID_SMOG, SKY_MID_CLEAN, green)));
-    sky.addColorStop(1, css(mixRgb(SKY_LOW_SMOG, SKY_LOW_CLEAN, green)));
+    sky.addColorStop(0, css(mixRgb([116, 82, 132], [45, 92, 204], green)));
+    sky.addColorStop(0.4, css(mixRgb([199, 133, 118], [63, 183, 214], green)));
+    sky.addColorStop(0.78, css(mixRgb([243, 205, 148], [120, 232, 208], green)));
+    sky.addColorStop(1, css(mixRgb([250, 226, 178], [255, 228, 180], green)));
     ctx.fillStyle = sky;
     ctx.fillRect(0, 0, w, gy + 1);
 
-    var sunC = mixRgb(SUN_SMOG, SUN_CLEAN, green);
-    var sx = w - 78;
-    var sy = gy - 158;
-    ctx.fillStyle = css(sunC, 0.2);
-    ctx.beginPath();
-    ctx.arc(sx, sy, 42, 0, TAU);
-    ctx.fill();
-    ctx.fillStyle = css(sunC);
-    ctx.beginPath();
-    ctx.arc(sx, sy, 20, 0, TAU);
-    ctx.fill();
-
-    var cloudC = mixRgb([150, 124, 116], [255, 246, 232], green);
-    for (i = 0; i < 4; i += 1) {
-      var spanC = w + 140;
-      var drift = reduce ? 0 : ambient * (3 + i);
-      var cx = (((i * 131 + drift - scroll * 0.04) % spanC) + spanC) % spanC - 70;
-      var cy = gy - 150 + hash(i * 3.7) * 70 - 20;
-      ctx.fillStyle = css(cloudC, 0.14);
+    // Estratos finos de tinta en el cielo
+    inkLine(ctx, 1, 0.15);
+    for (var s = 0; s < 3; s += 1) {
+      var ly = gy - 72 - s * 48;
+      var lwave = reduce ? 0 : Math.sin(ambient * 0.3 + s * 1.7) * 4;
       ctx.beginPath();
-      ctx.ellipse(cx, cy, 34, 10, 0, 0, TAU);
-      ctx.fill();
-      ctx.beginPath();
-      ctx.ellipse(cx + 20, cy - 5, 22, 8, 0, 0, TAU);
-      ctx.fill();
+      ctx.moveTo(-10, ly + lwave);
+      ctx.bezierCurveTo(w * 0.3, ly - 10, w * 0.55, ly + 12, w + 10, ly - 2);
+      ctx.stroke();
     }
 
-    var slot = 54;
+    // Punteado de estrellas cuando la ciudad se vuelve luminosa
+    if (green > 0.35) {
+      ctx.save();
+      ctx.fillStyle = PAPER;
+      ctx.globalAlpha = (green - 0.35) * 0.7;
+      for (var st = 0; st < 16; st += 1) {
+        var stx = hash(st * 13.7) * w;
+        var sty = hash(st * 7.3 + 2) * Math.max(20, gy - 150);
+        ctx.beginPath();
+        ctx.arc(stx, sty, 0.9 + hash(st) * 0.8, 0, TAU);
+        ctx.fill();
+      }
+      ctx.restore();
+    }
+
+    // Planeta con anillo
+    var px0 = 56;
+    var py0 = gy - 188;
+    ctx.save();
+    ctx.translate(px0, py0);
+    ctx.rotate(-0.32);
+    inkLine(ctx, 1.2, 0.7);
+    ctx.beginPath();
+    ctx.ellipse(0, 0, 14, 4.4, 0, 0, TAU);
+    ctx.stroke();
+    ctx.restore();
+    ctx.beginPath();
+    ctx.arc(px0, py0, 7, 0, TAU);
+    ctx.fillStyle = css(mixRgb([240, 196, 120], [255, 160, 220], green));
+    ctx.fill();
+    inkLine(ctx, 1.4);
+    ctx.stroke();
+    stipple(ctx, px0 - 3.5, py0 - 3.5, 6, 6, 4, 7.7, INK, 0.5);
+
+    // Sol con anillos y rayitas
+    var sunC = mixRgb([232, 176, 75], [255, 111, 208], green);
+    var sx = w - 78;
+    var sy = gy - 158;
+    inkLine(ctx, 1.2, 0.38);
+    ctx.beginPath();
+    ctx.arc(sx, sy, 33, 0, TAU);
+    ctx.stroke();
+    inkLine(ctx, 1, 0.22);
+    ctx.beginPath();
+    ctx.arc(sx, sy, 47, 0, TAU);
+    ctx.stroke();
+    inkLine(ctx, 1.1, 0.35);
+    for (var sr = 0; sr < 10; sr += 1) {
+      var sa2 = (sr / 10) * TAU + 0.2;
+      ctx.beginPath();
+      ctx.moveTo(sx + Math.cos(sa2) * 25, sy + Math.sin(sa2) * 25);
+      ctx.lineTo(sx + Math.cos(sa2) * 30, sy + Math.sin(sa2) * 30);
+      ctx.stroke();
+    }
+    ctx.beginPath();
+    ctx.arc(sx, sy, 21, 0, TAU);
+    ctx.fillStyle = css(sunC);
+    ctx.fill();
+    inkLine(ctx, 1.8);
+    ctx.stroke();
+    inkLine(ctx, 1.2, 0.55);
+    ctx.beginPath();
+    ctx.arc(sx - 2, sy + 1, 13, Math.PI * 0.15, Math.PI * 0.95);
+    ctx.stroke();
+
+    // Nubes en banda, delineadas
+    var cloudFill = mixRgb([255, 236, 208], [255, 244, 224], green);
+    for (var ci = 0; ci < 3; ci += 1) {
+      var spanC = w + 180;
+      var drift = reduce ? 0 : ambient * (2.4 + ci * 1.3);
+      var ccx = (((ci * 150 + 40 + drift - scroll * 0.05) % spanC) + spanC) % spanC - 90;
+      var ccy = gy - 168 + ci * 34 + hash(ci * 4.1) * 10;
+      var cw = 44 + hash(ci * 2.3) * 26;
+      roundRectPath(ctx, ccx - cw / 2, ccy, cw, 9, 4.5);
+      ctx.fillStyle = css(cloudFill, 0.72);
+      ctx.fill();
+      inkLine(ctx, 1.2, 0.75);
+      ctx.stroke();
+      inkLine(ctx, 0.9, 0.35);
+      ctx.beginPath();
+      ctx.moveTo(ccx - cw * 0.28, ccy + 3.4);
+      ctx.lineTo(ccx + cw * 0.2, ccy + 3.4);
+      ctx.stroke();
+      for (var chh = 0; chh < 3; chh += 1) {
+        var hx0 = ccx - cw * 0.2 + chh * 7;
+        ctx.beginPath();
+        ctx.moveTo(hx0, ccy + 12);
+        ctx.lineTo(hx0 + 4, ccy + 9.6);
+        ctx.stroke();
+      }
+    }
+
+    // Skyline lejano: torres con cúpula, bloques y chimeneas de humo trazado
+    var slot = 58;
     var off = scroll * 0.12;
     var start = Math.floor(off / slot) - 1;
     var count = Math.ceil(w / slot) + 3;
-    var farFar = css(mixRgb(FAR_SMOG, FAR_CLEAN, green));
+    var farFill = css(mixRgb([132, 104, 158], [64, 108, 196], green));
+    var farFill2 = css(mixRgb([154, 124, 172], [84, 132, 214], green));
     for (i = 0; i < count; i += 1) {
       var idx = start + i;
       var bx = idx * slot - off;
-      var bw = slot * (0.62 + hash(idx * 5.1) * 0.3);
-      var bh = 32 + hash(idx * 3.3) * 62;
-      ctx.fillStyle = farFar;
-      ctx.fillRect(bx, gy - bh, bw, bh);
-      if (hash(idx * 7.7) > 0.5) {
-        var chx = bx + bw * 0.62;
-        var chw = 7;
-        var chh = 14 + hash(idx * 2.2) * 8;
-        ctx.fillRect(chx, gy - bh - chh, chw, chh);
-        if (green < 0.92) {
-          var smokeA = (1 - green) * 0.45;
-          for (var kk = 0; kk < 3; kk += 1) {
-            var age = (ambient * 0.35 + kk * 0.33 + hash(idx * 1.3)) % 1;
-            var px = chx + chw / 2 + age * 18 + Math.sin(age * 6 + idx) * 3;
-            var py = gy - bh - chh - age * 30;
-            ctx.fillStyle = "rgba(168, 156, 170, " + (smokeA * (1 - age)).toFixed(3) + ")";
-            ctx.beginPath();
-            ctx.arc(px, py, 3 + age * 5, 0, TAU);
-            ctx.fill();
+      var bw = slot * (0.56 + hash(idx * 5.1) * 0.3);
+      var bh = 34 + hash(idx * 3.3) * 56;
+      inkLine(ctx, 1.4, 0.85);
+      if (hash(idx * 8.9) < 0.5) {
+        var tw = bw * 0.62;
+        var tx = bx + (bw - tw) / 2;
+        ctx.beginPath();
+        ctx.moveTo(tx, gy);
+        ctx.lineTo(tx, gy - bh);
+        ctx.quadraticCurveTo(tx + tw / 2, gy - bh - tw * 0.8, tx + tw, gy - bh);
+        ctx.lineTo(tx + tw, gy);
+        ctx.closePath();
+        ctx.fillStyle = farFill;
+        ctx.fill();
+        ctx.stroke();
+        ctx.beginPath();
+        ctx.moveTo(tx + tw / 2, gy - bh - tw * 0.4);
+        ctx.lineTo(tx + tw / 2, gy - bh - tw * 0.4 - 13);
+        ctx.stroke();
+        ctx.beginPath();
+        ctx.arc(tx + tw / 2, gy - bh - tw * 0.4 - 15, 2.6, 0, TAU);
+        ctx.fillStyle = PAPER;
+        ctx.fill();
+        ctx.stroke();
+        inkLine(ctx, 1, 0.55);
+        for (var wv = 0; wv < Math.floor(bh / 16); wv += 1) {
+          var wy2 = gy - bh + 10 + wv * 15;
+          ctx.beginPath();
+          ctx.moveTo(tx + tw * 0.35, wy2 + 5);
+          ctx.lineTo(tx + tw * 0.35, wy2);
+          ctx.quadraticCurveTo(tx + tw * 0.5, wy2 - 4, tx + tw * 0.65, wy2);
+          ctx.lineTo(tx + tw * 0.65, wy2 + 5);
+          ctx.stroke();
+        }
+        stipple(ctx, tx + tw * 0.62, gy - bh + 4, tw * 0.3, bh - 8, 6, idx * 2.1, INK, 0.4);
+      } else {
+        roundRectPath(ctx, bx, gy - bh, bw, bh, bw * 0.16);
+        ctx.fillStyle = farFill2;
+        ctx.fill();
+        ctx.stroke();
+        inkLine(ctx, 1, 0.6);
+        ctx.beginPath();
+        ctx.moveTo(bx + 3, gy - bh + 5);
+        ctx.lineTo(bx + bw - 3, gy - bh + 5);
+        ctx.stroke();
+        inkLine(ctx, 0.9, 0.55);
+        var colsW = Math.max(1, Math.floor(bw / 13));
+        var rowsW = Math.floor((bh - 12) / 13);
+        for (var wx2 = 0; wx2 < colsW; wx2 += 1) {
+          for (var wy3 = 0; wy3 < rowsW; wy3 += 1) {
+            if (hash(idx * 13.1 + wx2 * 3.7 + wy3 * 7.9) > 0.45) {
+              ctx.strokeRect(bx + 5 + wx2 * 11, gy - bh + 11 + wy3 * 12, 4.4, 6);
+            }
           }
         }
+        hatchRect(ctx, bx + bw - 12, gy - bh + 8, 10, 22, 4, 0.35);
       }
-      ctx.fillStyle = "rgba(255, 216, 77, 0.5)";
-      var colsW = Math.max(1, Math.floor(bw / 12));
-      var rowsW = Math.floor(bh / 14);
-      for (var wx = 0; wx < colsW; wx += 1) {
-        for (var wy = 0; wy < rowsW; wy += 1) {
-          if (hash(idx * 13.1 + wx * 3.7 + wy * 7.9) > 0.62) {
-            ctx.fillRect(bx + 5 + wx * 11, gy - bh + 7 + wy * 13, 4, 5);
-          }
+      if (green < 0.9 && hash(idx * 7.7) > 0.45) {
+        var chx = bx + bw * 0.5;
+        var chh = 9 + hash(idx * 2.2) * 7;
+        var roofY = gy - bh;
+        inkLine(ctx, 1.4, 0.85);
+        ctx.beginPath();
+        ctx.moveTo(chx, roofY);
+        ctx.lineTo(chx, roofY - chh);
+        ctx.lineTo(chx + 6, roofY - chh);
+        ctx.lineTo(chx + 6, roofY);
+        ctx.stroke();
+        var smokeA = (1 - green) * 0.55;
+        for (var kk = 0; kk < 2; kk += 1) {
+          var age = (ambient * 0.3 + kk * 0.5 + hash(idx * 1.3)) % 1;
+          var spx = chx + 3 + age * 12 + Math.sin(age * 7 + idx) * 3;
+          var spy = roofY - chh - 4 - age * 26;
+          inkLine(ctx, 1.1, smokeA * (1 - age));
+          ctx.beginPath();
+          ctx.arc(spx, spy, 3 + age * 5, 0.3, Math.PI * 1.7);
+          ctx.stroke();
+          ctx.beginPath();
+          ctx.arc(spx + 2.5, spy - 3, 2.2 + age * 3, Math.PI * 0.7, Math.PI * 2.1);
+          ctx.stroke();
         }
       }
     }
 
+    // Vegetación al borde de la calzada
     var rslot = 108;
     var roff = scroll * 0.55;
     var rstart = Math.floor(roff / rslot) - 1;
@@ -718,27 +1071,61 @@
       var j = rstart + i;
       var rx = j * rslot - roff + 26;
       var r = hash(j * 9.7 + 4.2);
-      if (r < green * 0.95) drawTree(ctx, rx, gy, 40 + hash(j * 2.3) * 22);
+      if (r < green * 0.95) drawTree(ctx, rx, gy, 42 + hash(j * 2.3) * 22);
       else if (r < 0.7) drawBush(ctx, rx, gy, 14 + hash(j * 1.9) * 10, green);
       else if (r < 0.84) drawLamp(ctx, rx, gy);
     }
 
-    ctx.fillStyle = css(mixRgb([92, 76, 68], [110, 190, 130], green));
+    // Suelo: franja de césped, calzada de color plano y carril bici
+    var roadC = mixRgb([92, 74, 150], [58, 92, 180], green);
+    var laneC = mixRgb([244, 198, 126], [255, 118, 210], green);
+    ctx.fillStyle = css(mixRgb([233, 196, 130], [127, 227, 192], green));
     ctx.fillRect(0, gy - 1, w, 3);
-    ctx.fillStyle = "#171029";
+    ctx.fillStyle = css(roadC);
     ctx.fillRect(0, gy + 2, w, h - gy);
-    ctx.fillStyle = "rgba(200, 255, 62, 0.1)";
+    inkLine(ctx, 1.5, 0.9);
+    ctx.beginPath();
+    ctx.moveTo(0, gy + 2);
+    ctx.lineTo(w, gy + 2);
+    ctx.stroke();
+    ctx.fillStyle = "rgba(255, 244, 224, 0.14)";
     ctx.fillRect(0, gy + 8, w, 20);
+    inkLine(ctx, 1, 0.4);
+    ctx.beginPath();
+    ctx.moveTo(0, gy + 8);
+    ctx.lineTo(w, gy + 8);
+    ctx.moveTo(0, gy + 28);
+    ctx.lineTo(w, gy + 28);
+    ctx.stroke();
     var dash = 26;
     var gap = 20;
     var span = dash + gap;
     var doff = ((scroll % span) + span) % span;
-    ctx.fillStyle = "#c8ff3e";
-    for (var dx = -doff; dx < w; dx += span) ctx.fillRect(dx, gy + 16, dash, 3);
-    ctx.fillStyle = "rgba(255, 246, 232, 0.14)";
+    ctx.fillStyle = css(laneC);
+    for (var dx = -doff; dx < w; dx += span) {
+      roundRectPath(ctx, dx, gy + 16, dash, 3.2, 1.6);
+      ctx.fill();
+    }
+    ctx.fillStyle = "rgba(255, 244, 224, 0.28)";
     var span2 = 60;
     var doff2 = ((scroll % span2) + span2) % span2;
-    for (dx = -doff2; dx < w; dx += span2) ctx.fillRect(dx, gy + 42, 30, 2);
+    for (dx = -doff2; dx < w; dx += span2) {
+      roundRectPath(ctx, dx, gy + 41, 30, 2.4, 1.2);
+      ctx.fill();
+    }
+    var hgap = 18;
+    var hoff = ((scroll % hgap) + hgap) % hgap;
+    inkLine(ctx, 1, 0.28);
+    for (var hx2 = -hoff - hgap; hx2 < w + hgap; hx2 += hgap) {
+      ctx.beginPath();
+      ctx.moveTo(hx2, gy + 48);
+      ctx.lineTo(hx2 + 10, gy + 58);
+      ctx.stroke();
+      ctx.beginPath();
+      ctx.moveTo(hx2 + 10, gy + 48);
+      ctx.lineTo(hx2, gy + 58);
+      ctx.stroke();
+    }
 
     var si;
     for (si = 0; si < world.seeds.length; si += 1) drawSeed(ctx, world.seeds[si], gy, ambient, reduce);
@@ -754,16 +1141,15 @@
 
     var p = world.player;
     var bob = !reduce && p.grounded && crashT === 0 ? Math.sin(ambient * 16) * 0.5 : 0;
-    ctx.fillStyle = "rgba(5, 3, 12, 0.35)";
-    ctx.beginPath();
-    ctx.ellipse(p.x, gy + 6, 30, 5, 0, 0, TAU);
-    ctx.fill();
+    groundHatch(ctx, p.x, gy, 36, 0.5);
     drawRider(ctx, {
       x: p.x,
       gy: gy - p.y + bob,
       ducking: p.ducking,
       wheelAngle: world.dist / 11,
-      crashRot: crashT > 0 ? Math.min(0.9, crashT * 2.4) : 0
+      crashRot: crashT > 0 ? Math.min(0.9, crashT * 2.4) : 0,
+      t: ambient,
+      reduce: reduce
     });
   }
 

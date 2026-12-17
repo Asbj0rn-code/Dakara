@@ -4357,7 +4357,7 @@ html[data-theme="dark"] .level-chip .level-chip__stars {
   position: relative;
   min-height: clamp(270px, 38vh, 430px);
   padding: 0;
-  background: #0d0820;
+  background: linear-gradient(180deg, #2f58cc 0%, #3fb9d8 42%, #8fe4d2 70%, #f7d9a8 100%);
   overflow: hidden;
   touch-action: manipulation;
   user-select: none;
@@ -4546,12 +4546,11 @@ html[data-theme="dark"] .level-chip .level-chip__stars {
 /* Miniatura del hub */
 
 .hubcard__visual--rv {
-  background-color: #0d0820;
+  background-color: #2f58cc;
   background-image:
-    radial-gradient(220px 150px at 86% 4%, rgba(200, 255, 62, 0.24), transparent 70%),
-    radial-gradient(240px 180px at 6% 100%, rgba(121, 226, 255, 0.2), transparent 72%),
-    radial-gradient(rgba(255, 255, 255, 0.1) 1.2px, transparent 1.3px);
-  background-size: auto, auto, 16px 16px;
+    radial-gradient(190px 90px at 84% 20%, rgba(255, 255, 255, 0.2), transparent 70%),
+    linear-gradient(180deg, #2f58cc 0%, #3fb9d8 42%, #8fe4d2 70%, #f7d9a8 100%);
+  background-size: auto, auto;
 }
 
 .rv-mini {
