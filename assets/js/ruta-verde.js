@@ -1460,9 +1460,9 @@
     var seedDrive = clamp(world.seedCount / 14, 0, 1);
     var treeShare = clamp(green * 0.62 + seedDrive * 0.55, 0.04, 0.92);
     var bushChance = clamp(0.42 + green * 0.13 + seedDrive * 0.5, 0, 0.96);
-    var backChance = Math.min(0.85, seedDrive * 0.85);
+    var backChance = Math.min(0.75, seedDrive * 0.75);
     var roff = scroll * 0.55;
-    if (!world.roadSlots) world.roadSlots = { pos: [0], spots: {}, first: 0 };
+    if (!world.roadSlots) world.roadSlots = { pos: [0], spots: {}, first: 0, lastTreeX: -1000 };
     var roadSlots = world.roadSlots;
     while (roadSlots.pos[roadSlots.pos.length - 1] < roff + w + 240) {
       var lastJ = roadSlots.pos.length - 1;
@@ -1482,27 +1482,40 @@
       if (!roadSpot) {
         var isTree = hash(sj * 9.7 + 4.2) < treeShare;
         var isBush = hash(sj * 3.9 + 7.4) < bushChance;
-        var isLamp = !isTree && !isBush && hash(sj * 2.3 + 1.7) < 0.5;
+        var prevTreeX = roadSlots.lastTreeX;
+        var spotPos = roadSlots.pos[sj];
+        // Separación mínima entre árboles para que no se superpongan
+        var backDx = 46 + hash(sj * 2.9 + 5.5) * 26;
+        var backOk = hash(sj * 5.3 + 1.9) < backChance && spotPos - backDx - prevTreeX >= 44;
+        var treeGap = 64 + hash(sj * 3.3 + 2.8) * 18;
+        var treeOk = isTree && spotPos - prevTreeX >= treeGap;
+        if (isTree && !treeOk) {
+          // sin hueco: el árbol se cambia por arbusto si toca
+          isBush = true;
+        }
+        var isLamp = !treeOk && !isBush && hash(sj * 2.3 + 1.7) < 0.5;
         roadSpot = {
-          tree: isTree,
+          tree: treeOk,
           bush: isBush,
           lamp: isLamp,
           variant: 0,
-          back: false,
+          back: backOk,
+          backDx: backDx,
           backVariant: 0,
           bloom: seedDrive
         };
-        if (isTree) {
+        if (treeOk) {
           roadSpot.variant = Math.min(3, Math.floor(hash(sj * 6.1 + 8.4) * (2 + seedDrive * 2.99)));
         }
-        if (hash(sj * 5.3 + 1.9) < backChance) {
-          roadSpot.back = true;
+        if (backOk) {
           roadSpot.backVariant = Math.min(3, Math.floor(hash(sj * 7.1 + 3.3) * (2 + seedDrive * 2.99)));
         }
+        if (treeOk) roadSlots.lastTreeX = spotPos;
+        else if (backOk) roadSlots.lastTreeX = spotPos - backDx;
         roadSlots.spots[sj] = roadSpot;
       }
       if (roadSpot.back) {
-        drawTree(ctx, sxPos - 46 - hash(sj * 2.9 + 5.5) * 26, gy, 32 + hash(sj * 2.7) * 14, roadSpot.backVariant, roadSpot.bloom * 0.6, sj * 2.3 + 31);
+        drawTree(ctx, sxPos - roadSpot.backDx, gy, 30 + hash(sj * 2.7) * 12, roadSpot.backVariant, roadSpot.bloom * 0.6, sj * 2.3 + 31);
       }
     }
     for (sj = roadSlots.first; sj < roadSlots.pos.length; sj += 1) {
