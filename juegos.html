@@ -18,7 +18,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bungee&family=Silkscreen:wght@400;700&family=Sora:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/css/styles.css?v=20261214b">
-<link rel="stylesheet" href="assets/css/arcade.css?v=20261217a">
+<link rel="stylesheet" href="assets/css/arcade.css?v=20261217b">
 </head>
 <body>
 <a class="skip-link" href="#contenido">Saltar al contenido</a>
@@ -119,6 +119,7 @@
               </div>
               <h3>Recicla Match</h3>
               <p>Memoria de residuos: levanta dos cartas y empareja cada residuo con su contenedor. Cuatro niveles, del tablero corto al que se juega a ciegas.</p>
+              <p class="hubcard__best" data-hub-recicla-best>Sin récord todavía</p>
               <span class="btn-arcade btn-arcade--sm hubcard__cta">
                 <span class="btn-arcade__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor" focusable="false"><path d="M8.5 5.2v13.6L20 12Z"/></svg></span>
                 <span class="btn-arcade__label">Jugar ahora</span>
@@ -262,6 +263,7 @@
                 <span class="stat-chip"><b data-time>0:00</b><span>Tiempo</span></span>
               </div>
               <div class="game__actions">
+                <button class="btn btn--on-dark" type="button" data-hint aria-disabled="false">Pista</button>
                 <button class="btn btn--on-dark" type="button" data-restart>Barajar de nuevo</button>
                 <button class="btn" type="button" data-fullscreen aria-pressed="false">
                   <span data-fullscreen-label>Pantalla completa</span>
@@ -303,6 +305,7 @@
             <div class="win__panel" role="dialog" aria-modal="true" aria-labelledby="win-title">
               <p class="win__kicker" data-win-kicker>Nivel 1 de 4</p>
               <h3 id="win-title" data-win-title>Nivel superado</h3>
+              <p class="win__record" data-win-record hidden>Nuevo récord</p>
               <p class="win__stars" data-win-stars aria-hidden="true"></p>
               <ul class="win__stats">
                 <li><b data-win-moves>0</b><span>Intentos</span></li>
@@ -634,7 +637,7 @@
 
 <script src="assets/js/main.js?v=20261213q" defer></script>
 <script src="assets/js/arcade-fx.js?v=20261217b" defer></script>
-<script src="assets/js/arcade.js?v=20261213q" defer></script>
+<script src="assets/js/arcade.js?v=20261217b" defer></script>
 <script src="assets/js/grifos.js?v=20261214b" defer></script>
 <script src="assets/js/reto-verde.js?v=20261214c" defer></script>
 <script>

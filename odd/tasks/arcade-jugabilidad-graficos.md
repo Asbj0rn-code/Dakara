@@ -1,0 +1,35 @@
+# Arcade web DAKARA — mejora de jugabilidad y gráficos
+
+Objetivo: mejorar jugabilidad y gráficos de Recicla Match, Cierra el Grifo y Reto Verde manteniendo la idea de cada uno. Rama: `feat/arcade-jugabilidad-graficos`. Entrega: commits por unidad de trabajo en la rama; push a `main` solo con OK del usuario. Runner: sin test runner; verificación con `node --check`, HTTP local y navegador real (escritorio + viewport móvil/iPad) y capturas.
+
+## Specs
+
+- S1. Recicla Match — navegación y reloj: «Jugar de nuevo» en el nivel 4 reinicia desde el nivel 1 (no repite el nivel 4); «Siguiente nivel» y «Repetir nivel» conservan su comportamiento. El tiempo se pausa mientras la pestaña está oculta y se reanuda al volver.
+- S2. Recicla Match — Pista: botón «Pista» en los controles del juego que revela durante ~1,1 s un par válido aún oculto y suma 2 intentos como coste; se desactiva si no quedan pares ocultos o mientras se resuelve otra jugada; anuncia «Pista usada: +2 intentos».
+- S3. Recicla Match — racha y feedback: contador de aciertos consecutivos; con racha ≥ 2 muestra un aviso «¡Racha ×N!» (se reinicia al fallar o reiniciar nivel); el fallo muestra sacudida + destello y el bloqueo baja a ~650 ms; el acierto muestra pop, sello ✓ y chispas del color del contenedor. Las cartas emparejadas salen del orden de tabulación.
+- S4. Recicla Match — récords visibles y victoria: los chips de nivel muestran las estrellas de la mejor marca del nivel; la tarjeta del hub en `juegos.html` muestra la mejor marca (nivel, intentos y tiempo) o «Sin récord todavía»; el overlay de victoria muestra «Nuevo récord» cuando corresponde, estrellas animadas y confeti (respetando `prefers-reduced-motion`).
+- S5. Cierra el Grifo — aviso previo: cada grifo que va a abrirse muestra un aviso visual (brillo/gota) entre ~160 y 420 ms antes de abrirse según el ritmo, con aviso sonoro suave; tocar un grifo cerrado lo sigue abriendo (regla vigente) con reacción visual/sonora clara.
+- S6. Cierra el Grifo — ritmo, racha y final: indicador de ritmo en el HUD (multiplicador según el intervalo de apertura actual); «¡Rápido! ×N» visual encadenando cierres rápidos (cosmético, sin tocar el récord); el fin de partida coincide con lo que se ve (el agua no cruza el borde superior visible antes de terminar); récord guardado con el mismo esquema `dakara-grifos-best-v1`.
+- S7. Cierra el Grifo — pantalla completa horizontal: en pantalla completa nativa (escritorio/Android) bloquea horizontal como Recicla y muestra overlay «Gira el dispositivo» si está en vertical; en iOS/iPadOS mantiene el modo inmersivo (sin API nativa de fullscreen); sin regresiones de orientación.
+- S8. Cierra el Grifo — gráficos: agua con espuma/brillo/burbujas, onda y salpicadura al cerrar un grifo, splash final; grifos SVG rediseñados (cerrado claro + manija lima; abierto coral + chorro + anillo de pulso) con squash al tocar; viñeta roja de peligro cerca del 100 %; textura/fondo de azulejos; estrellas/confeti al superar el récord (respetando reduced motion).
+- S9. Reto Verde — barajado: preguntas y opciones se barajan en cada partida conservando la respuesta correcta y su curiosidad/fuente; el orden de teclas A–D/1–4 sigue al orden mostrado.
+- S10. Reto Verde — repaso: al terminar, botón «Repasar falladas» (si hay fallos) que muestra cada pregunta fallada con la respuesta correcta y su curiosidad; se puede volver al resultado o cambiar de pack.
+- S11. Reto Verde — estrellas y racha: estrellas 3★ = pleno (100 %), 2★ ≥ 75 %, 1★ ≥ 50 %, 0★ por debajo; racha de aciertos visibles «¡Racha ×N!»; el overlay de resultado muestra título/mensaje actuales, estrellas animadas, anillo de puntaje, confeti y «Nuevo récord».
+- S12. Reto Verde — acento y foco: al volver al inicio el acento de color no queda pegado del pack anterior; los overlays de inicio/resultado usan `aria-modal` y foco atrapado; el error resalta la opción correcta y sacude la elegida; el acierto suma check y partículas.
+- S13. Común — sonido: efectos sintetizados con Web Audio (sin archivos nuevos): clic, acierto, error, victoria/derrota, avisos; botón «Sonido» (con `aria-pressed`) en el HUD de los tres juegos, preferencia compartida en `localStorage` (`dakara-arcade-sound`, por defecto activado). Respeta silencio y reduced motion (sin animaciones de partículas).
+- S14. Común — accesibilidad y pausa: overlays de los tres juegos con `aria-modal="true"` y foco atrapado mientras están abiertos; timers/animaciones pausados con pestaña oculta; foco visible; objetivos táctiles ≥ 44 px; sin romper `prefers-reduced-motion`.
+- S15. Común — restricciones: sin librerías ni build; TODO en CSS/JS planos; se conservan claves y esquemas de `localStorage` (`dakara-recicla-best-v2`, `dakara-grifos-best-v1`, `dakara-reto-verde-best-v2` y legado v1), anclas `#juegos`, `#recicla-match`, `#cierra-el-grifo`, `#reto-verde`, `#proximamente`, panel único jugable por juego, copia en español, tokens de tema claro/oscuro, `dakara-theme`, hooks de reintento y versiones `?v=` actualizadas en todos los HTML que referencian los assets.
+- S16. Verificación: cada juego se prueba en local con partida real (acierto/fallo, victoria/derrota, récord persistido, reinicio, pista/barajado/repaso), en escritorio y viewport móvil/iPad UA, con capturas antes/después y cero errores de consola; `node --check` de los JS; enlaces/anclas; balance de llaves CSS.
+
+## Tasks
+- T1. Fundación compartida: `assets/js/arcade-fx.js` (sonido, confeti/chispas, preferencia) + botones de sonido + referencias y `?v=` — inline — hecho (`86b36da`).
+- T2. Recicla Match (S1–S4, S13–S16) — inline — hecho. Evidencia: `node --check` OK; prueba en navegador: Pista revela 2 cartas ~1,1 s y suma 2 intentos, fallo con `.is-wrong` y desbloqueo a 650 ms, nivel 1 y nivel 4 completados, récord persistido en `dakara-recicla-best-v2`, «Nuevo récord», estrellas por nivel en chips, mejor marca en la tarjeta del hub, cartas emparejadas con `tabIndex −1`, «Jugar de nuevo» del nivel 4 → `1/4`; sin errores de consola.
+- T3. Cierra el Grifo (S5–S8, S13–S16) — inline — pendiente.
+- T4. Reto Verde (S9–S12, S13–S16) — inline — pendiente.
+- T5. Verificación integral, capturas y cierre — inline — pendiente.
+
+## Log
+- L1 (petición original, textual): «Quiero que revises los 3 juegos integrados en la web y manteniendo la idea, mejores la jugabilidad y los gráficos. Antes de hacer los cambios dime lo que vas a ahcer»
+- L2 (respuesta al plan, textual): «Adelante»
+- L3 (nota): RDD activo (global); los commits van a la rama `feat/arcade-jugabilidad-graficos`; push a `main` queda pendiente de OK explícito. El plan aprobado en L2 es la fuente de S1–S16; los textos exactos de UI indicados aquí son los que se implementan.
+- L4 (implementación): T1 `86b36da` (arcade-fx.js: Web Audio sintetizado, partículas/confeti, avisos, foco atrapado; botón de sonido en los 3 HUD; `dakara-arcade-sound`). T2 Recicla Match en `assets/js/arcade.js`, `assets/css/arcade.css`, `juegos.html`; `?v=20261217b` en juegos.html para arcade.css/arcade.js. Bug previo encontrado: con caché vieja el HTML nuevo corría JS viejo; el bump de versión lo resuelve.

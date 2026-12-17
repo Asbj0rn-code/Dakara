@@ -5,6 +5,18 @@
   var board = document.querySelector("[data-board]");
   if (!board) return;
 
+  var fx = window.DAKARA_FX || {
+    play: function () {},
+    burst: function () {},
+    confetti: function () {},
+    callout: function () {},
+    trapFocus: function () {},
+    reducedMotion: function () {
+      return false;
+    }
+  };
+  var epoch = 0;
+
   /* ---------------------------------------------------------------------
      Iconos: emoji nativos para residuos y papelera SVG para contenedores
      --------------------------------------------------------------------- */
@@ -71,8 +83,11 @@
     winTime: document.querySelector("[data-win-time]"),
     winBest: document.querySelector("[data-win-best]"),
     restart: document.querySelector("[data-restart]"),
+    hint: document.querySelector("[data-hint]"),
     again: document.querySelector("[data-play-again]"),
     next: document.querySelector("[data-next-level]"),
+    winRecord: document.querySelector("[data-win-record]"),
+    hubBest: document.querySelector("[data-hub-recicla-best]"),
     rotate: document.querySelector("[data-rotate]"),
     exitRotate: document.querySelector("[data-exit-rotate]"),
     fullscreen: document.querySelector("[data-fullscreen]"),
@@ -87,7 +102,11 @@
     moves: 0,
     found: 0,
     startedAt: 0,
+    elapsedBefore: 0,
+    timing: false,
     timer: 0,
+    streak: 0,
+    hinting: false,
     won: false,
     gate: false
   };
@@ -146,14 +165,17 @@
     var all = readBest();
     var key = String(levelNumber);
     var current = all[key];
-    if (current && (current.moves < moves || (current.moves === moves && current.seconds <= seconds))) {
-      return current;
-    }
-    all[key] = { moves: moves, seconds: seconds };
+    var isNew =
+      !current ||
+      moves < current.moves ||
+      (current.moves === moves && seconds < current.seconds);
+    if (!isNew) return { entry: current, isNew: false };
+    var entry = { moves: moves, seconds: seconds };
+    all[key] = entry;
     try {
       window.localStorage.setItem(STORE_KEY, JSON.stringify(all));
     } catch (error) {}
-    return all[key];
+    return { entry: entry, isNew: true };
   }
 
   /* ---------------------------------------------------------------------
@@ -290,6 +312,34 @@
     if (el.level) el.level.textContent = lv.n + "/" + LEVELS.length;
   }
 
+  function starsForMoves(moves, pairs) {
+    return moves <= pairs + 2 ? 3 : moves <= pairs * 2 ? 2 : 1;
+  }
+
+  function paintLevelStars() {
+    if (!el.levels) return;
+    var all = readBest();
+    Array.prototype.forEach.call(el.levels.querySelectorAll("[data-level-index]"), function (chip) {
+      var index = Number(chip.getAttribute("data-level-index"));
+      var lv = LEVELS[index];
+      var best = all[String(lv.n)];
+      var stars = best ? starsForMoves(best.moves, lv.residues.length) : 0;
+      var row = chip.querySelector("[data-level-stars]");
+      if (row) {
+        var mark = "";
+        for (var i = 0; i < 3; i += 1) {
+          mark += i < stars ? "<i>★</i>" : '<i class="is-off">★</i>';
+        }
+        row.innerHTML = mark;
+      }
+      chip.setAttribute(
+        "aria-label",
+        "Nivel " + lv.n + ", " + lv.residues.length * 2 + " cartas" +
+          (best ? ", mejor marca: " + stars + " estrellas" : ", sin marca")
+      );
+    });
+  }
+
   function paintLevels() {
     if (!el.levels) return;
     Array.prototype.forEach.call(el.levels.querySelectorAll("[data-level-index]"), function (chip) {
@@ -298,6 +348,23 @@
       chip.setAttribute("aria-pressed", String(active));
       chip.classList.toggle("is-active", active);
     });
+    paintLevelStars();
+  }
+
+  function paintHubBest() {
+    if (!el.hubBest) return;
+    var all = readBest();
+    var found = null;
+    for (var i = LEVELS.length - 1; i >= 0; i -= 1) {
+      var entry = all[String(LEVELS[i].n)];
+      if (entry && isFinite(entry.moves) && isFinite(entry.seconds)) {
+        found = { lv: LEVELS[i], entry: entry };
+        break;
+      }
+    }
+    el.hubBest.textContent = found
+      ? "Mejor marca: nivel " + found.lv.n + " · " + found.entry.moves + " intentos · " + formatTime(found.entry.seconds)
+      : "Sin récord todavía";
   }
 
   function buildLevelPicker() {
@@ -310,7 +377,8 @@
       chip.setAttribute("data-level-index", String(index));
       chip.setAttribute("aria-pressed", "false");
       chip.innerHTML =
-        "<b>Nivel " + lv.n + "</b><span>" + lv.residues.length * 2 + " cartas</span>";
+        "<b>Nivel " + lv.n + "</b><span>" + lv.residues.length * 2 + " cartas</span>" +
+        '<span class="level-chip__stars" data-level-stars aria-hidden="true"></span>';
       chip.addEventListener("click", function () {
         startLevel(index, true);
       });
@@ -319,13 +387,24 @@
   }
 
   function elapsed() {
-    if (!state.startedAt) return 0;
-    return (Date.now() - state.startedAt) / 1000;
+    return state.elapsedBefore + (state.startedAt ? (Date.now() - state.startedAt) / 1000 : 0);
+  }
+
+  function pauseClock() {
+    if (!state.startedAt) return;
+    state.elapsedBefore += (Date.now() - state.startedAt) / 1000;
+    state.startedAt = 0;
+  }
+
+  function resumeClock() {
+    if (!state.timing || state.startedAt || state.won) return;
+    state.startedAt = Date.now();
   }
 
   function startTimer() {
     if (state.timer) return;
-    state.startedAt = Date.now();
+    state.timing = true;
+    if (!document.hidden) state.startedAt = Date.now();
     state.timer = window.setInterval(paintStats, 500);
   }
 
@@ -334,7 +413,18 @@
       window.clearInterval(state.timer);
       state.timer = 0;
     }
+    pauseClock();
+    state.timing = false;
   }
+
+  document.addEventListener("visibilitychange", function () {
+    if (document.hidden) {
+      pauseClock();
+    } else if (state.timing && !state.won) {
+      resumeClock();
+    }
+    paintStats();
+  });
 
   /* ---------------------------------------------------------------------
      Volteo de cartas
@@ -354,22 +444,92 @@
     state.first = null;
     state.second = null;
     state.locked = false;
+    paintHint();
+  }
+
+  function findHintPairs() {
+    var cards = board.querySelectorAll("[data-card]");
+    var pairs = [];
+    for (var i = 0; i < cards.length; i += 1) {
+      var a = cards[i];
+      if (a.classList.contains("is-matched") || a.classList.contains("is-flipped")) continue;
+      for (var j = i + 1; j < cards.length; j += 1) {
+        var b = cards[j];
+        if (b.classList.contains("is-matched") || b.classList.contains("is-flipped")) continue;
+        if (
+          a.getAttribute("data-stream") === b.getAttribute("data-stream") &&
+          a.getAttribute("data-kind") !== b.getAttribute("data-kind")
+        ) {
+          pairs.push([a, b]);
+        }
+      }
+    }
+    return pairs;
+  }
+
+  function paintHint() {
+    if (!el.hint) return;
+    var blocked =
+      state.won || state.locked || state.hinting || !!state.first || !findHintPairs().length;
+    el.hint.setAttribute("aria-disabled", String(blocked));
+  }
+
+  function popAt(card, color) {
+    var rect = card.getBoundingClientRect();
+    fx.burst(el.game, rect.left + rect.width / 2, rect.top + rect.height / 2, {
+      colors: [color, "#fff6e8", "#c8ff3e"],
+      count: 16
+    });
+  }
+
+  function useHint() {
+    if (state.won || state.locked || state.hinting || state.first) return;
+    var pairs = findHintPairs();
+    if (!pairs.length) {
+      announce("No quedan parejas ocultas para la pista.");
+      paintHint();
+      return;
+    }
+    if (!state.timing) startTimer();
+    var pair = pairs[Math.floor(Math.random() * pairs.length)];
+    state.hinting = true;
+    state.moves += 2;
+    paintStats();
+    paintHint();
+    fx.play("hint");
+    pair[0].classList.add("is-hint");
+    pair[1].classList.add("is-hint");
+    reveal(pair[0]);
+    reveal(pair[1]);
+    announce("Pista usada: +2 intentos.");
+    var my = epoch;
+    window.setTimeout(function () {
+      if (my !== epoch) return;
+      pair[0].classList.remove("is-hint");
+      pair[1].classList.remove("is-hint");
+      hide(pair[0]);
+      hide(pair[1]);
+      state.hinting = false;
+      resetSelection();
+    }, 1100);
   }
 
   function onBoardClick(event) {
     var card = event.target.closest ? event.target.closest("[data-card]") : null;
-    if (!card || state.locked || state.won) return;
+    if (!card || state.locked || state.won || state.hinting) return;
     if (card.classList.contains("is-flipped") || card.classList.contains("is-matched")) return;
 
-    if (!state.startedAt) {
+    if (!state.timing) {
       startTimer();
       announce("Cronómetro en marcha.");
     }
 
     reveal(card);
+    fx.play("flip");
 
     if (!state.first) {
       state.first = card;
+      paintHint();
       announce("Has descubierto: " + card.getAttribute("data-name") + ".");
       return;
     }
@@ -378,21 +538,42 @@
     state.moves += 1;
     state.locked = true;
     paintStats();
+    paintHint();
 
     var first = state.first;
     var second = state.second;
     var sameStream = first.getAttribute("data-stream") === second.getAttribute("data-stream");
     var differentKind = first.getAttribute("data-kind") !== second.getAttribute("data-kind");
+    var my = epoch;
 
     if (sameStream && differentKind) {
       window.setTimeout(function () {
+        if (my !== epoch) return;
         first.classList.add("is-matched");
         second.classList.add("is-matched");
         first.setAttribute("aria-disabled", "true");
         second.setAttribute("aria-disabled", "true");
+        first.tabIndex = -1;
+        second.tabIndex = -1;
         state.found += 1;
+        state.streak += 1;
         paintStats();
-        announce("¡Pareja! " + first.getAttribute("data-name") + " y " + second.getAttribute("data-name") + ".");
+        paintHint();
+        var color = (STREAMS[first.getAttribute("data-stream")] || {}).color || "#c8ff3e";
+        popAt(first, color);
+        popAt(second, color);
+        fx.play("match");
+        if (state.streak >= 2) {
+          fx.callout(el.game, "¡Racha ×" + state.streak + "!", { color: color, top: 32 });
+        }
+        announce(
+          "¡Pareja! " +
+            first.getAttribute("data-name") +
+            " y " +
+            second.getAttribute("data-name") +
+            "." +
+            (state.streak >= 2 ? " Racha de " + state.streak + "." : "")
+        );
         vibrate(35);
         resetSelection();
         if (state.found === level().residues.length) finish();
@@ -400,16 +581,23 @@
       return;
     }
 
+    state.streak = 0;
+    first.classList.add("is-wrong");
+    second.classList.add("is-wrong");
+    fx.play("miss");
     if (sameStream && !differentKind) {
       announce("Dos residuos no forman pareja: busca el contenedor.");
     } else {
       announce("No coinciden. Sigue recordando.");
     }
     window.setTimeout(function () {
+      if (my !== epoch) return;
+      first.classList.remove("is-wrong");
+      second.classList.remove("is-wrong");
       hide(first);
       hide(second);
       resetSelection();
-    }, 820);
+    }, 650);
   }
 
   /* ---------------------------------------------------------------------
@@ -418,16 +606,17 @@
 
   function finish() {
     var lv = level();
+    stopTimer();
     var seconds = Math.round(elapsed());
     var moves = state.moves;
     var isLast = state.levelIndex === LEVELS.length - 1;
-    stopTimer();
     paintStats();
 
     state.won = true;
 
-    var stars = moves <= lv.residues.length + 2 ? 3 : moves <= lv.residues.length * 2 ? 2 : 1;
-    var best = saveBest(lv.n, moves, seconds);
+    var stars = starsForMoves(moves, lv.residues.length);
+    var saved = saveBest(lv.n, moves, seconds);
+    var best = saved.entry;
 
     if (el.winStars) {
       var mark = "";
@@ -438,6 +627,7 @@
     }
     if (el.winKicker) el.winKicker.textContent = "Nivel " + lv.n + " de " + LEVELS.length;
     if (el.winTitle) el.winTitle.textContent = isLast ? "Arcade completado" : "Nivel superado";
+    if (el.winRecord) el.winRecord.hidden = !saved.isNew;
     if (el.winMoves) el.winMoves.textContent = String(moves);
     if (el.winTime) el.winTime.textContent = formatTime(seconds);
     if (el.winBest) {
@@ -458,6 +648,11 @@
       if (focusTarget) focusTarget.focus();
     }
 
+    paintLevels();
+    paintHubBest();
+    paintHint();
+    fx.play("win");
+    fx.confetti(el.game);
     announce(
       (isLast ? "¡Arcade completado! " : "") +
         "Nivel " + lv.n + ": " + moves + " intentos en " + formatTime(seconds) + "."
@@ -474,12 +669,23 @@
     state.levelIndex = next;
     var lv = LEVELS[next];
 
+    epoch += 1;
     stopTimer();
     resetSelection();
     state.moves = 0;
     state.found = 0;
     state.startedAt = 0;
+    state.elapsedBefore = 0;
+    state.timing = false;
+    state.streak = 0;
+    state.hinting = false;
     state.won = false;
+
+    if (el.game) {
+      Array.prototype.forEach.call(el.game.querySelectorAll(".fx-callout, .fx-layer"), function (node) {
+        if (node.parentNode) node.parentNode.removeChild(node);
+      });
+    }
 
     if (el.win) el.win.hidden = true;
     syncInert();
@@ -489,6 +695,7 @@
     sizeBoard();
     paintLevels();
     paintStats();
+    paintHint();
     announce("Nivel " + lv.n + ": " + lv.residues.length + " parejas, " + lv.residues.length * 2 + " cartas.");
 
     if (focus) {
@@ -673,9 +880,14 @@
     });
   }
 
+  if (el.hint) {
+    el.hint.addEventListener("click", useHint);
+  }
+
   if (el.again) {
     el.again.addEventListener("click", function () {
-      startLevel(state.levelIndex, true);
+      var fromStart = state.levelIndex === LEVELS.length - 1;
+      startLevel(fromStart ? 0 : state.levelIndex, true);
     });
   }
 
@@ -685,8 +897,15 @@
     });
   }
 
+  document.addEventListener("keydown", function (event) {
+    if (event.key !== "Tab" || !el.win || el.win.hidden) return;
+    var panel = el.win.querySelector('[role="dialog"]');
+    if (panel) fx.trapFocus(panel, event);
+  });
+
   buildLevelPicker();
   startLevel(0, false);
+  paintHubBest();
   syncFullscreen();
 
   /* Enlace directo desde el hub o desde la portada */
