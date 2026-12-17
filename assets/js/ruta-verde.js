@@ -301,13 +301,31 @@
     ctx.rect(x, y, w, h);
     ctx.clip();
     inkLine(ctx, 1, alpha);
+    ctx.beginPath();
     var start = -h * 0.75;
     for (var i = start; i < w + h * 0.75; i += gap) {
-      ctx.beginPath();
       ctx.moveTo(x + i, y + h);
       ctx.lineTo(x + i + h * 0.75, y);
-      ctx.stroke();
     }
+    ctx.stroke();
+    ctx.restore();
+  }
+
+  /* Tramado cruzado (dos direcciones) para más densidad en los edificios */
+  function crossHatchRect(ctx, x, y, w, h, gap, alpha) {
+    ctx.save();
+    ctx.beginPath();
+    ctx.rect(x, y, w, h);
+    ctx.clip();
+    inkLine(ctx, 1, alpha);
+    ctx.beginPath();
+    for (var i = -h * 0.75; i < w + h * 0.75; i += gap) {
+      ctx.moveTo(x + i, y + h);
+      ctx.lineTo(x + i + h * 0.75, y);
+      ctx.moveTo(x + i, y);
+      ctx.lineTo(x + i + h * 0.75, y + h);
+    }
+    ctx.stroke();
     ctx.restore();
   }
 
@@ -316,14 +334,15 @@
     ctx.save();
     ctx.fillStyle = color || INK;
     if (alpha != null) ctx.globalAlpha = alpha;
+    ctx.beginPath();
     for (var i = 0; i < count; i += 1) {
       var px = x + hash(seed + i * 3.17) * w;
       var py = y + hash(seed + i * 7.73 + 5.1) * h;
       var sr = 0.55 + hash(seed + i * 1.31) * 0.65;
-      ctx.beginPath();
+      ctx.moveTo(px + sr, py);
       ctx.arc(px, py, sr, 0, TAU);
-      ctx.fill();
     }
+    ctx.fill();
     ctx.restore();
   }
 
@@ -332,14 +351,26 @@
     inkLine(ctx, 1.1, alpha == null ? 0.5 : alpha);
     var half = width / 2;
     var n = 4;
+    ctx.beginPath();
     for (var i = 0; i < n; i += 1) {
       var t = i / (n - 1);
       var x = cx - half + t * (width - 8);
-      ctx.beginPath();
       ctx.moveTo(x, gy + 9);
       ctx.lineTo(x + 6, gy + 3);
-      ctx.stroke();
     }
+    ctx.stroke();
+  }
+
+  /* Halo claro detrás de los obstáculos para despegarlos del fondo */
+  function obstacleHalo(ctx, cx, cy, r) {
+    var g = ctx.createRadialGradient(cx, cy, r * 0.25, cx, cy, r);
+    g.addColorStop(0, "rgba(255, 248, 230, 0.6)");
+    g.addColorStop(0.68, "rgba(255, 248, 230, 0.34)");
+    g.addColorStop(1, "rgba(255, 248, 230, 0)");
+    ctx.fillStyle = g;
+    ctx.beginPath();
+    ctx.arc(cx, cy, r, 0, TAU);
+    ctx.fill();
   }
 
   /* Copa de árbol estilo Moebius: nube lobulada de contorno limpio */
@@ -467,57 +498,82 @@
   function drawCone(ctx, o, gy) {
     var x = o.x;
     var baseY = gy + 2;
-    groundHatch(ctx, x + o.w / 2, gy, o.w + 6, 0.5);
-    inkLine(ctx, 1.6);
+    var cx = x + o.w / 2;
+    obstacleHalo(ctx, cx, baseY - 13, 30);
+    groundHatch(ctx, cx, gy, o.w + 8, 0.7);
+    inkLine(ctx, 2.3);
     ctx.beginPath();
     ctx.moveTo(x + 1, baseY - 3);
-    ctx.quadraticCurveTo(x + 6, baseY - 12, x + o.w / 2, baseY - o.h);
+    ctx.quadraticCurveTo(x + 6, baseY - 12, cx, baseY - o.h);
     ctx.quadraticCurveTo(x + o.w - 6, baseY - 12, x + o.w - 1, baseY - 3);
     ctx.closePath();
-    ctx.fillStyle = "#ffd166";
+    ctx.fillStyle = "#ff9f43";
     ctx.fill();
     ctx.stroke();
     ctx.beginPath();
-    ctx.moveTo(x + 4.2, baseY - 11);
-    ctx.lineTo(x + o.w - 4.2, baseY - 11);
-    ctx.lineTo(x + o.w - 6, baseY - 16);
-    ctx.lineTo(x + 6, baseY - 16);
+    ctx.moveTo(cx - 3.4, baseY - 16.5);
+    ctx.lineTo(cx + 3.4, baseY - 16.5);
+    ctx.lineTo(cx + 2, baseY - 20.5);
+    ctx.lineTo(cx - 2, baseY - 20.5);
     ctx.closePath();
-    ctx.fillStyle = "#ff6fd0";
+    ctx.fillStyle = PAPER;
     ctx.fill();
-    inkLine(ctx, 1.1);
+    inkLine(ctx, 1.2);
     ctx.stroke();
-    inkLine(ctx, 2);
     ctx.beginPath();
-    ctx.moveTo(x - 2, baseY - 3);
-    ctx.lineTo(x + o.w + 2, baseY - 3);
+    ctx.moveTo(cx - 5.4, baseY - 10.5);
+    ctx.lineTo(cx + 5.4, baseY - 10.5);
+    ctx.lineTo(cx + 3.9, baseY - 15);
+    ctx.lineTo(cx - 3.9, baseY - 15);
+    ctx.closePath();
+    ctx.fillStyle = "#ff3fa8";
+    ctx.fill();
+    inkLine(ctx, 1.2);
     ctx.stroke();
-    stipple(ctx, x + o.w * 0.6, baseY - 12, o.w * 0.3, 8, 4, x + 1, INK, 0.45);
+    ctx.strokeStyle = "rgba(255, 244, 224, 0.95)";
+    ctx.lineWidth = 1.6;
+    ctx.lineCap = "round";
+    ctx.beginPath();
+    ctx.moveTo(cx - 5.6, baseY - 6.5);
+    ctx.lineTo(cx - 2.4, baseY - 18);
+    ctx.stroke();
+    inkLine(ctx, 2.6);
+    ctx.beginPath();
+    ctx.moveTo(x - 2.5, baseY - 3);
+    ctx.lineTo(x + o.w + 2.5, baseY - 3);
+    ctx.stroke();
+    stipple(ctx, x + o.w * 0.58, baseY - 12, o.w * 0.3, 8, 4, x + 1, INK, 0.5);
   }
 
   function drawCharco(ctx, o, gy) {
     var cx = o.x + o.w / 2;
     var cy = gy + 5;
+    obstacleHalo(ctx, cx, gy + 2, o.w * 0.8);
     ctx.beginPath();
-    ctx.ellipse(cx, cy, o.w / 2, 5.6, 0, 0, TAU);
-    ctx.fillStyle = "rgba(95, 226, 214, 0.55)";
+    ctx.ellipse(cx, cy, o.w / 2, 6, 0, 0, TAU);
+    ctx.fillStyle = "#2fe6d4";
     ctx.fill();
-    inkLine(ctx, 1.6);
+    inkLine(ctx, 2.3);
     ctx.stroke();
-    inkLine(ctx, 1.1, 0.7);
-    ctx.beginPath();
-    ctx.ellipse(cx - 5, cy - 1.4, o.w / 3.6, 2, -0.06, Math.PI * 1.05, Math.PI * 1.8);
-    ctx.stroke();
-    ctx.beginPath();
-    ctx.ellipse(cx + 6, cy + 1.2, o.w / 5, 1.6, 0.08, Math.PI * 1.1, Math.PI * 1.9);
-    ctx.stroke();
-    stipple(ctx, cx - o.w * 0.28, cy - 3, o.w * 0.56, 6, 5, cx, INK, 0.45);
-    ctx.strokeStyle = "#ff5fc8";
+    ctx.strokeStyle = "rgba(255, 244, 224, 0.9)";
     ctx.lineWidth = 1.5;
     ctx.lineCap = "round";
     ctx.beginPath();
-    ctx.moveTo(cx + 8, cy - 2.2);
-    ctx.lineTo(cx + 13, cy - 0.6);
+    ctx.ellipse(cx - 5, cy - 1.6, o.w / 3.6, 2, -0.06, Math.PI * 1.05, Math.PI * 1.75);
+    ctx.stroke();
+    inkLine(ctx, 1.3, 0.75);
+    ctx.beginPath();
+    ctx.ellipse(cx + 6, cy + 1.2, o.w / 5, 1.6, 0.08, Math.PI * 1.1, Math.PI * 1.9);
+    ctx.stroke();
+    stipple(ctx, cx - o.w * 0.28, cy - 3.4, o.w * 0.56, 6.4, 6, cx, INK, 0.55);
+    ctx.strokeStyle = "#ff3fa8";
+    ctx.lineWidth = 1.8;
+    ctx.lineCap = "round";
+    ctx.beginPath();
+    ctx.moveTo(cx + 8, cy - 2.6);
+    ctx.lineTo(cx + 13.5, cy - 0.6);
+    ctx.moveTo(cx + 10.8, cy - 3.8);
+    ctx.lineTo(cx + 11.4, cy + 0.4);
     ctx.stroke();
   }
 
@@ -525,15 +581,16 @@
     var x = o.x;
     var baseY = gy + 2;
     var k;
+    obstacleHalo(ctx, x + o.w / 2, baseY - 16, 48);
     if (green < 0.96) {
-      var smokeA = 0.55 * (1 - green * 0.75);
+      var smokeA = 0.7 * (1 - green * 0.6);
       for (k = 0; k < 3; k += 1) {
         var age = (ambient * 0.7 + k * 0.33 + o.x * 0.01) % 1;
         if (age < 0) age += 1;
         var sx = x + o.w - 1 + age * 12;
         var sy = baseY - 10 - age * 16;
         var rr = 2.4 + age * 4.2;
-        inkLine(ctx, 1.2, smokeA * (1 - age));
+        inkLine(ctx, 1.4, smokeA * (1 - age));
         ctx.beginPath();
         ctx.arc(sx, sy, rr, 0.4, Math.PI * 1.7);
         ctx.stroke();
@@ -542,9 +599,9 @@
         ctx.stroke();
       }
     }
-    groundHatch(ctx, x + o.w / 2, gy, o.w, 0.5);
+    groundHatch(ctx, x + o.w / 2, gy, o.w + 4, 0.7);
 
-    inkLine(ctx, 1.8);
+    inkLine(ctx, 2.3);
     ctx.beginPath();
     ctx.moveTo(x + 4, baseY - 5);
     ctx.lineTo(x + 4, baseY - 11);
@@ -554,8 +611,16 @@
     ctx.quadraticCurveTo(x + 56, baseY - 15, x + 56, baseY - 10);
     ctx.lineTo(x + 56, baseY - 5);
     ctx.closePath();
-    ctx.fillStyle = "#b79bf0";
+    ctx.fillStyle = "#ff4fa8";
     ctx.fill();
+    ctx.stroke();
+
+    ctx.strokeStyle = "rgba(255, 214, 240, 0.95)";
+    ctx.lineWidth = 2;
+    ctx.lineCap = "round";
+    ctx.beginPath();
+    ctx.moveTo(x + 21, baseY - 24.4);
+    ctx.quadraticCurveTo(x + 31, baseY - 27.6, x + 41, baseY - 23.6);
     ctx.stroke();
 
     ctx.beginPath();
@@ -565,15 +630,15 @@
     ctx.closePath();
     ctx.fillStyle = PAPER;
     ctx.fill();
-    inkLine(ctx, 1.2);
+    inkLine(ctx, 1.4);
     ctx.stroke();
     ctx.beginPath();
     ctx.moveTo(x + 30, baseY - 25.5);
     ctx.lineTo(x + 30, baseY - 18);
     ctx.stroke();
 
-    hatchRect(ctx, x + 6, baseY - 14, 12, 8, 3, 0.4);
-    stipple(ctx, x + 36, baseY - 14, 16, 7, 5, o.x, INK, 0.45);
+    hatchRect(ctx, x + 6, baseY - 14, 12, 8, 3, 0.5);
+    stipple(ctx, x + 36, baseY - 14, 16, 7, 5, o.x, INK, 0.5);
 
     var wheels = [14, 44];
     for (k = 0; k < 2; k += 1) {
@@ -583,7 +648,7 @@
       ctx.arc(wx, wy, 6.2, 0, TAU);
       ctx.fillStyle = PAPER;
       ctx.fill();
-      inkLine(ctx, 2.2);
+      inkLine(ctx, 2.4);
       ctx.stroke();
       ctx.fillStyle = INK;
       ctx.beginPath();
@@ -597,10 +662,17 @@
     }
 
     ctx.beginPath();
-    ctx.arc(x + 4, baseY - 11, 2.4, 0, TAU);
-    ctx.fillStyle = "#ffd166";
+    ctx.arc(x + 4, baseY - 11, 2.8, 0, TAU);
+    ctx.fillStyle = "#ffe06a";
     ctx.fill();
-    inkLine(ctx, 1);
+    inkLine(ctx, 1.2);
+    ctx.stroke();
+    inkLine(ctx, 1.2, 0.8);
+    ctx.beginPath();
+    ctx.moveTo(x - 2, baseY - 13.4);
+    ctx.lineTo(x - 0.4, baseY - 12.4);
+    ctx.moveTo(x - 2.4, baseY - 9);
+    ctx.lineTo(x - 0.4, baseY - 9.8);
     ctx.stroke();
   }
 
@@ -608,7 +680,8 @@
     var cx = o.x + o.w / 2;
     var cy = gy - o.fly - o.h / 2;
     var flap = reduce ? 0.4 : Math.sin(ambient * 15 + o.x * 0.08);
-    inkLine(ctx, 1.6);
+    obstacleHalo(ctx, cx, cy, 27);
+    inkLine(ctx, 2);
     ctx.beginPath();
     ctx.moveTo(cx + 8, cy);
     ctx.lineTo(cx + 17, cy - 3.4);
@@ -618,31 +691,31 @@
 
     ctx.beginPath();
     ctx.ellipse(cx, cy, 11.5, 6.2, 0, 0, TAU);
-    ctx.fillStyle = PAPER;
+    ctx.fillStyle = "#fffaf0";
     ctx.fill();
-    inkLine(ctx, 1.6);
+    inkLine(ctx, 2.3);
     ctx.stroke();
 
     ctx.beginPath();
     ctx.arc(cx - 10, cy - 2, 4.8, 0, TAU);
-    ctx.fillStyle = PAPER;
+    ctx.fillStyle = "#fffaf0";
     ctx.fill();
-    inkLine(ctx, 1.6);
+    inkLine(ctx, 2.3);
     ctx.stroke();
 
     ctx.beginPath();
     ctx.moveTo(cx - 14.2, cy - 2.6);
-    ctx.lineTo(cx - 19.5, cy - 1);
+    ctx.lineTo(cx - 19.8, cy - 1);
     ctx.lineTo(cx - 14.2, cy + 0.6);
     ctx.closePath();
-    ctx.fillStyle = "#ff6fd0";
+    ctx.fillStyle = "#ff3fa8";
     ctx.fill();
-    inkLine(ctx, 1.1);
+    inkLine(ctx, 1.2);
     ctx.stroke();
 
     ctx.fillStyle = INK;
     ctx.beginPath();
-    ctx.arc(cx - 11.2, cy - 3, 1.2, 0, TAU);
+    ctx.arc(cx - 11.2, cy - 3, 1.3, 0, TAU);
     ctx.fill();
 
     var tipY = cy - 4 - 12 - flap * 9;
@@ -651,16 +724,23 @@
     ctx.quadraticCurveTo(cx + 1, tipY + 4, cx + 11, tipY);
     ctx.quadraticCurveTo(cx + 7, cy - 2, cx + 2.5, cy + 2.4);
     ctx.closePath();
-    ctx.fillStyle = "#5fe0d8";
+    ctx.fillStyle = "#20e0d0";
     ctx.fill();
-    inkLine(ctx, 1.3);
+    inkLine(ctx, 1.9);
     ctx.stroke();
-    inkLine(ctx, 1, 0.55);
+    inkLine(ctx, 1.1, 0.6);
     ctx.beginPath();
     ctx.moveTo(cx + 0.5, cy - 0.5);
     ctx.lineTo(cx + 6.5, tipY + 4.5);
     ctx.stroke();
-    stipple(ctx, cx - 2, cy + 0.5, 4.5, 2.6, 3, o.x + 2, INK, 0.5);
+    ctx.strokeStyle = "#ff3fa8";
+    ctx.lineWidth = 1.7;
+    ctx.lineCap = "round";
+    ctx.beginPath();
+    ctx.moveTo(cx + 5.6, tipY + 5.4);
+    ctx.lineTo(cx + 9.6, tipY + 1.8);
+    ctx.stroke();
+    stipple(ctx, cx - 2, cy + 0.5, 4.5, 2.6, 3, o.x + 2, INK, 0.55);
   }
 
   function drawLeg(ctx, hipX, hipY, pedal, color) {
@@ -923,13 +1003,13 @@
     ctx.arc(sx, sy, 47, 0, TAU);
     ctx.stroke();
     inkLine(ctx, 1.1, 0.35);
+    ctx.beginPath();
     for (var sr = 0; sr < 10; sr += 1) {
       var sa2 = (sr / 10) * TAU + 0.2;
-      ctx.beginPath();
       ctx.moveTo(sx + Math.cos(sa2) * 25, sy + Math.sin(sa2) * 25);
       ctx.lineTo(sx + Math.cos(sa2) * 30, sy + Math.sin(sa2) * 30);
-      ctx.stroke();
     }
+    ctx.stroke();
     ctx.beginPath();
     ctx.arc(sx, sy, 21, 0, TAU);
     ctx.fillStyle = css(sunC);
@@ -941,8 +1021,10 @@
     ctx.arc(sx - 2, sy + 1, 13, Math.PI * 0.15, Math.PI * 0.95);
     ctx.stroke();
 
-    // Nubes en banda, delineadas
-    var cloudFill = mixRgb([255, 236, 208], [255, 244, 224], green);
+    // Nubes en banda: el fucsia del sol también las tiñe
+    var cloudFill = mixRgb([255, 234, 208], [255, 168, 231], green);
+    var cloudTint = mixRgb([255, 222, 196], [255, 111, 208], green);
+    var cloudAccent = mixRgb([42, 28, 82], [204, 44, 160], green);
     for (var ci = 0; ci < 3; ci += 1) {
       var spanC = w + 180;
       var drift = reduce ? 0 : ambient * (2.4 + ci * 1.3);
@@ -950,14 +1032,19 @@
       var ccy = gy - 168 + ci * 34 + hash(ci * 4.1) * 10;
       var cw = 44 + hash(ci * 2.3) * 26;
       roundRectPath(ctx, ccx - cw / 2, ccy, cw, 9, 4.5);
-      ctx.fillStyle = css(cloudFill, 0.72);
+      ctx.fillStyle = css(cloudFill, 0.88);
       ctx.fill();
-      inkLine(ctx, 1.2, 0.75);
+      inkLine(ctx, 1.3, 0.82);
       ctx.stroke();
-      inkLine(ctx, 0.9, 0.35);
+      roundRectPath(ctx, ccx - cw / 2 + 5, ccy + 4.4, cw - 12, 3.2, 1.6);
+      ctx.fillStyle = css(cloudTint, 0.6);
+      ctx.fill();
+      ctx.strokeStyle = css(cloudAccent, 0.55);
+      ctx.lineWidth = 0.9;
+      ctx.lineCap = "round";
       ctx.beginPath();
-      ctx.moveTo(ccx - cw * 0.28, ccy + 3.4);
-      ctx.lineTo(ccx + cw * 0.2, ccy + 3.4);
+      ctx.moveTo(ccx - cw * 0.26, ccy + 3);
+      ctx.lineTo(ccx + cw * 0.22, ccy + 3);
       ctx.stroke();
       for (var chh = 0; chh < 3; chh += 1) {
         var hx0 = ccx - cw * 0.2 + chh * 7;
@@ -1012,7 +1099,9 @@
           ctx.lineTo(tx + tw * 0.65, wy2 + 5);
           ctx.stroke();
         }
-        stipple(ctx, tx + tw * 0.62, gy - bh + 4, tw * 0.3, bh - 8, 6, idx * 2.1, INK, 0.4);
+        crossHatchRect(ctx, tx + tw * 0.58, gy - bh + 4, tw * 0.34, bh - 8, 3, 0.4);
+        hatchRect(ctx, tx + 1.5, gy - 6.5, tw - 3, 5, 3, 0.42);
+        stipple(ctx, tx + tw * 0.64, gy - bh + 7, tw * 0.24, bh - 15, 8, idx * 2.1, INK, 0.45);
       } else {
         roundRectPath(ctx, bx, gy - bh, bw, bh, bw * 0.16);
         ctx.fillStyle = farFill2;
@@ -1026,14 +1115,18 @@
         inkLine(ctx, 0.9, 0.55);
         var colsW = Math.max(1, Math.floor(bw / 13));
         var rowsW = Math.floor((bh - 12) / 13);
+        ctx.beginPath();
         for (var wx2 = 0; wx2 < colsW; wx2 += 1) {
           for (var wy3 = 0; wy3 < rowsW; wy3 += 1) {
             if (hash(idx * 13.1 + wx2 * 3.7 + wy3 * 7.9) > 0.45) {
-              ctx.strokeRect(bx + 5 + wx2 * 11, gy - bh + 11 + wy3 * 12, 4.4, 6);
+              ctx.rect(bx + 5 + wx2 * 11, gy - bh + 11 + wy3 * 12, 4.4, 6);
             }
           }
         }
-        hatchRect(ctx, bx + bw - 12, gy - bh + 8, 10, 22, 4, 0.35);
+        ctx.stroke();
+        crossHatchRect(ctx, bx + bw - 15, gy - bh + 8, 13, Math.min(38, bh - 12), 3, 0.42);
+        hatchRect(ctx, bx + 2, gy - 6.5, bw - 4, 5, 3.2, 0.4);
+        stipple(ctx, bx + 4, gy - bh + 12, bw * 0.32, Math.max(10, bh * 0.5), 7, idx * 1.7, INK, 0.42);
       }
       if (green < 0.9 && hash(idx * 7.7) > 0.45) {
         var chx = bx + bw * 0.5;
@@ -1088,7 +1181,7 @@
     ctx.moveTo(0, gy + 2);
     ctx.lineTo(w, gy + 2);
     ctx.stroke();
-    ctx.fillStyle = "rgba(255, 244, 224, 0.14)";
+    ctx.fillStyle = "rgba(255, 244, 224, 0.2)";
     ctx.fillRect(0, gy + 8, w, 20);
     inkLine(ctx, 1, 0.4);
     ctx.beginPath();
@@ -1116,16 +1209,14 @@
     var hgap = 18;
     var hoff = ((scroll % hgap) + hgap) % hgap;
     inkLine(ctx, 1, 0.28);
+    ctx.beginPath();
     for (var hx2 = -hoff - hgap; hx2 < w + hgap; hx2 += hgap) {
-      ctx.beginPath();
       ctx.moveTo(hx2, gy + 48);
       ctx.lineTo(hx2 + 10, gy + 58);
-      ctx.stroke();
-      ctx.beginPath();
       ctx.moveTo(hx2 + 10, gy + 48);
       ctx.lineTo(hx2, gy + 58);
-      ctx.stroke();
     }
+    ctx.stroke();
 
     var si;
     for (si = 0; si < world.seeds.length; si += 1) drawSeed(ctx, world.seeds[si], gy, ambient, reduce);
