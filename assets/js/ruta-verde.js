@@ -250,6 +250,14 @@
 
   var INK = "#2a1c52";
   var PAPER = "#fff4e0";
+  /* Tonos de verde para árboles y arbustos: [principal, claro, oscuro] */
+  var TREE_TONES = [
+    [[127, 227, 192], [169, 242, 214], [76, 199, 164]],
+    [[168, 228, 104], [208, 244, 154], [116, 186, 78]],
+    [[70, 196, 150], [124, 230, 188], [36, 150, 116]],
+    [[92, 206, 214], [150, 236, 238], [48, 164, 176]],
+    [[182, 226, 156], [214, 242, 190], [130, 190, 112]]
+  ];
 
   function hash(n) {
     var x = Math.sin(n * 127.1 + 311.7) * 43758.5453;
@@ -424,12 +432,14 @@
     bloom = bloom || 0;
     key = key || 1;
     var trunkH = size * 0.44;
+    var tone = TREE_TONES[Math.floor(hash(key * 2.37 + 5.1) * TREE_TONES.length) % TREE_TONES.length];
+    var trunkColor = css(mixRgb([232, 176, 90], [206, 150, 76], hash(key * 1.9 + 0.4)));
     if (variant === 2) {
       // ciprés alto y estrecho
       var hC = size * 1.28;
       ctx.beginPath();
       ctx.rect(x - 2.2, gy - 8, 4.4, 9);
-      ctx.fillStyle = "#e8b05a";
+      ctx.fillStyle = trunkColor;
       ctx.fill();
       inkLine(ctx, 1.6);
       ctx.stroke();
@@ -439,7 +449,7 @@
       ctx.lineTo(x - size * 0.17, gy - 8);
       ctx.quadraticCurveTo(x - size * 0.24, gy - hC * 0.62, x, gy - hC);
       ctx.closePath();
-      ctx.fillStyle = "#4cc7a4";
+      ctx.fillStyle = css(tone[2]);
       ctx.fill();
       inkLine(ctx, 1.6);
       ctx.stroke();
@@ -451,7 +461,7 @@
         ctx.quadraticCurveTo(x, cyy - 5, x + size * 0.09, cyy + 2);
         ctx.stroke();
       }
-      ctx.strokeStyle = "rgba(169, 242, 214, 0.85)";
+      ctx.strokeStyle = css(tone[1], 0.85);
       ctx.lineWidth = 1.4;
       ctx.lineCap = "round";
       ctx.beginPath();
@@ -472,7 +482,7 @@
       ctx.lineTo(topX + 2, topY);
       ctx.quadraticCurveTo(x + 3.4, gy - hP * 0.5, x + 3.4, gy + 1);
       ctx.closePath();
-      ctx.fillStyle = "#e8b05a";
+      ctx.fillStyle = trunkColor;
       ctx.fill();
       inkLine(ctx, 1.5);
       ctx.stroke();
@@ -499,7 +509,7 @@
         ctx.quadraticCurveTo(midX, midY - fl * 0.22, tipX, tipY);
         ctx.quadraticCurveTo(midX, midY + fl * 0.2, topX, topY + 1.5);
         ctx.closePath();
-        ctx.fillStyle = fI % 2 ? "#5fe0c4" : "#7fe3c0";
+        ctx.fillStyle = fI % 2 ? css(tone[2]) : css(tone[0]);
         ctx.fill();
         inkLine(ctx, 1.4);
         ctx.stroke();
@@ -529,7 +539,7 @@
     }
     // tronco común para el árbol frondoso (0) y el de copa redonda (1)
     inkLine(ctx, 1.6);
-    ctx.fillStyle = "#e8b05a";
+    ctx.fillStyle = trunkColor;
     ctx.beginPath();
     ctx.moveTo(x - 3, gy + 1);
     ctx.quadraticCurveTo(x - 1.5, gy - trunkH * 0.5, x - 2.2, gy - trunkH);
@@ -544,11 +554,11 @@
     if (variant === 1) {
       ctx.beginPath();
       ctx.arc(x, cy - r * 0.1, r, 0, TAU);
-      ctx.fillStyle = "#6fdcc0";
+      ctx.fillStyle = css(tone[0]);
       ctx.fill();
       inkLine(ctx, 1.6);
       ctx.stroke();
-      ctx.fillStyle = "rgba(169, 242, 214, 0.9)";
+      ctx.fillStyle = css(tone[1], 0.9);
       ctx.beginPath();
       ctx.arc(x - r * 0.24, cy - r * 0.32, r * 0.4, 0, TAU);
       ctx.fill();
@@ -564,12 +574,12 @@
       return;
     }
     canopyPath(ctx, x, cy, r);
-    ctx.fillStyle = "#7fe3c0";
+    ctx.fillStyle = css(tone[0]);
     ctx.fill();
     inkLine(ctx, 1.6);
     ctx.stroke();
     canopyPath(ctx, x - r * 0.2, cy - r * 0.16, r * 0.5);
-    ctx.fillStyle = "rgba(169, 242, 214, 0.9)";
+    ctx.fillStyle = css(tone[1], 0.9);
     ctx.fill();
     inkLine(ctx, 1, 0.4);
     ctx.beginPath();
@@ -586,8 +596,9 @@
     bloom = bloom || 0;
     key = key || 1;
     var r = size * 0.55;
+    var tone = TREE_TONES[Math.floor(hash(key * 2.37 + 5.1) * TREE_TONES.length) % TREE_TONES.length];
     canopyPath(ctx, x, gy - r * 0.55, r);
-    ctx.fillStyle = css(mixRgb([128, 200, 172], [127, 227, 192], green));
+    ctx.fillStyle = css(mixRgb([128, 200, 172], tone[0], 0.45 + green * 0.55));
     ctx.fill();
     inkLine(ctx, 1.4);
     ctx.stroke();
@@ -1444,10 +1455,12 @@
     }
 
     // Vegetación al borde de la calzada: posiciones irregulares y cada árbol
-    // decide especie, flores y si tiene copia trasera al entrar por la derecha,
-    // es decir, fuera de cámara.
+    // decide especie, tono, flores y si tiene copia trasera al entrar por la
+    // derecha, es decir, fuera de cámara. Las semillas suman árboles y arbustos.
     var seedDrive = clamp(world.seedCount / 14, 0, 1);
-    var treeChance = clamp(green * 0.78 + seedDrive * 0.45, 0, 0.98);
+    var treeShare = clamp(green * 0.62 + seedDrive * 0.55, 0.04, 0.92);
+    var bushChance = clamp(0.42 + green * 0.13 + seedDrive * 0.5, 0, 0.96);
+    var backChance = Math.min(0.85, seedDrive * 0.85);
     var roff = scroll * 0.55;
     if (!world.roadSlots) world.roadSlots = { pos: [0], spots: {}, first: 0 };
     var roadSlots = world.roadSlots;
@@ -1467,18 +1480,22 @@
       if (sxPos < -130) continue;
       var roadSpot = roadSlots.spots[sj];
       if (!roadSpot) {
-        var rr = hash(sj * 9.7 + 4.2);
+        var isTree = hash(sj * 9.7 + 4.2) < treeShare;
+        var isBush = hash(sj * 3.9 + 7.4) < bushChance;
+        var isLamp = !isTree && !isBush && hash(sj * 2.3 + 1.7) < 0.5;
         roadSpot = {
-          kind: rr < treeChance ? 1 : rr < 0.86 ? 2 : rr < 0.93 ? 3 : 0,
+          tree: isTree,
+          bush: isBush,
+          lamp: isLamp,
           variant: 0,
           back: false,
           backVariant: 0,
           bloom: seedDrive
         };
-        if (roadSpot.kind === 1) {
+        if (isTree) {
           roadSpot.variant = Math.min(3, Math.floor(hash(sj * 6.1 + 8.4) * (2 + seedDrive * 2.99)));
         }
-        if (hash(sj * 5.3 + 1.9) < seedDrive * 0.62) {
+        if (hash(sj * 5.3 + 1.9) < backChance) {
           roadSpot.back = true;
           roadSpot.backVariant = Math.min(3, Math.floor(hash(sj * 7.1 + 3.3) * (2 + seedDrive * 2.99)));
         }
@@ -1494,9 +1511,11 @@
       if (sxPos < -130) continue;
       var rs = roadSlots.spots[sj];
       if (!rs) continue;
-      if (rs.kind === 1) drawTree(ctx, sxPos, gy, 42 + hash(sj * 2.3) * 22, rs.variant, rs.bloom, sj * 1.7 + 3);
-      else if (rs.kind === 2) drawBush(ctx, sxPos, gy, 14 + hash(sj * 1.9) * 10, green, rs.bloom, sj * 1.3 + 7);
-      else if (rs.kind === 3) drawLamp(ctx, sxPos, gy);
+      if (rs.tree) drawTree(ctx, sxPos, gy, 42 + hash(sj * 2.3) * 22, rs.variant, rs.bloom, sj * 1.7 + 3);
+      else if (rs.lamp) drawLamp(ctx, sxPos, gy);
+      if (rs.bush) {
+        drawBush(ctx, sxPos + (rs.tree ? 16 + hash(sj * 2.2) * 16 : 0), gy, 14 + hash(sj * 1.9) * 10, green, rs.bloom, sj * 1.3 + 7);
+      }
     }    // Suelo: franja de césped, calzada de color plano y carril bici
     var roadC = mixRgb([92, 74, 150], [58, 92, 180], green);
     var laneC = mixRgb([244, 198, 126], [255, 118, 210], green);
