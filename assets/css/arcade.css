@@ -2402,7 +2402,7 @@ body.is-locked {
 }
 
 .quiz-intro__panel {
-  width: min(560px, 100%);
+  width: min(620px, 100%);
   max-height: 100%;
   overflow-y: auto;
   padding: 24px 22px 20px;
@@ -2469,6 +2469,16 @@ body.is-locked {
 
 .quiz-pack--wide {
   grid-column: 1 / -1;
+}
+
+@media (min-width: 641px) {
+  .quiz-packs {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .quiz-pack--wide {
+    grid-column: auto;
+  }
 }
 
 .quiz-pack__bar {
