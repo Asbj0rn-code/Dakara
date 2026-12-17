@@ -402,8 +402,130 @@
     ctx.closePath();
   }
 
-  function drawTree(ctx, x, gy, size) {
+  /* Flores fucsia sobre copas y arbustos cuando hay semillas recogidas */
+  function drawBlossoms(ctx, cx, cy, spread, count, seed, strength) {
+    ctx.fillStyle = "#ff6fd0";
+    for (var i = 0; i < count; i += 1) {
+      if (hash(seed + i * 2.3) > strength) continue;
+      var bx = cx + (hash(seed + i * 5.1) - 0.5) * spread;
+      var by = cy + (hash(seed + i * 8.7 + 2) - 0.5) * spread * 0.7;
+      var br = 1.7 + hash(seed + i) * 0.8;
+      ctx.beginPath();
+      ctx.arc(bx, by, br, 0, TAU);
+      ctx.fill();
+      inkLine(ctx, 0.9);
+      ctx.stroke();
+    }
+  }
+
+  function drawTree(ctx, x, gy, size, variant, bloom) {
+    variant = variant || 0;
+    bloom = bloom || 0;
     var trunkH = size * 0.44;
+    if (variant === 2) {
+      // ciprés alto y estrecho
+      var hC = size * 1.28;
+      ctx.beginPath();
+      ctx.rect(x - 2.2, gy - 8, 4.4, 9);
+      ctx.fillStyle = "#e8b05a";
+      ctx.fill();
+      inkLine(ctx, 1.6);
+      ctx.stroke();
+      ctx.beginPath();
+      ctx.moveTo(x, gy - hC);
+      ctx.quadraticCurveTo(x + size * 0.24, gy - hC * 0.62, x + size * 0.17, gy - 8);
+      ctx.lineTo(x - size * 0.17, gy - 8);
+      ctx.quadraticCurveTo(x - size * 0.24, gy - hC * 0.62, x, gy - hC);
+      ctx.closePath();
+      ctx.fillStyle = "#4cc7a4";
+      ctx.fill();
+      inkLine(ctx, 1.6);
+      ctx.stroke();
+      inkLine(ctx, 1, 0.45);
+      for (var cI = 0; cI < 4; cI += 1) {
+        var cyy = gy - hC * (0.78 - cI * 0.16);
+        ctx.beginPath();
+        ctx.moveTo(x - size * 0.09, cyy);
+        ctx.quadraticCurveTo(x, cyy - 5, x + size * 0.09, cyy + 2);
+        ctx.stroke();
+      }
+      ctx.strokeStyle = "rgba(169, 242, 214, 0.85)";
+      ctx.lineWidth = 1.4;
+      ctx.lineCap = "round";
+      ctx.beginPath();
+      ctx.moveTo(x - size * 0.06, gy - hC * 0.76);
+      ctx.quadraticCurveTo(x - size * 0.12, gy - hC * 0.5, x - size * 0.08, gy - hC * 0.22);
+      ctx.stroke();
+      stipple(ctx, x - size * 0.05, gy - hC * 0.58, size * 0.16, hC * 0.4, 5, x + 1.3, INK, 0.45);
+      return;
+    }
+    if (variant === 3) {
+      // palmera estilizada
+      var hP = size * 1.16;
+      var topX = x + size * 0.2;
+      var topY = gy - hP;
+      ctx.beginPath();
+      ctx.moveTo(x - 3.2, gy + 1);
+      ctx.quadraticCurveTo(x - 1, gy - hP * 0.5, topX - 2, topY);
+      ctx.lineTo(topX + 2, topY);
+      ctx.quadraticCurveTo(x + 3.4, gy - hP * 0.5, x + 3.4, gy + 1);
+      ctx.closePath();
+      ctx.fillStyle = "#e8b05a";
+      ctx.fill();
+      inkLine(ctx, 1.5);
+      ctx.stroke();
+      inkLine(ctx, 0.9, 0.45);
+      for (var pI = 1; pI <= 3; pI += 1) {
+        var pt = pI / 4;
+        var pxx = x + (topX - x) * Math.pow(pt, 1.6);
+        var pyy = gy - hP * pt;
+        ctx.beginPath();
+        ctx.moveTo(pxx - 2.2, pyy);
+        ctx.lineTo(pxx + 2.4, pyy);
+        ctx.stroke();
+      }
+      var fronds = [-2.7, -2.15, -1.57, -1.0, -0.45];
+      for (var fI = 0; fI < fronds.length; fI += 1) {
+        var fa = fronds[fI];
+        var fl = size * (fI === 2 ? 0.48 : 0.42);
+        var tipX = topX + Math.cos(fa) * fl;
+        var tipY = topY + Math.sin(fa) * fl + fl * 0.3;
+        var midX = topX + Math.cos(fa) * fl * 0.55;
+        var midY = topY + Math.sin(fa) * fl * 0.55;
+        ctx.beginPath();
+        ctx.moveTo(topX, topY);
+        ctx.quadraticCurveTo(midX, midY - fl * 0.22, tipX, tipY);
+        ctx.quadraticCurveTo(midX, midY + fl * 0.2, topX, topY + 1.5);
+        ctx.closePath();
+        ctx.fillStyle = fI % 2 ? "#5fe0c4" : "#7fe3c0";
+        ctx.fill();
+        inkLine(ctx, 1.4);
+        ctx.stroke();
+        inkLine(ctx, 0.9, 0.5);
+        ctx.beginPath();
+        ctx.moveTo(topX, topY);
+        ctx.quadraticCurveTo(midX, midY, tipX, tipY);
+        ctx.stroke();
+      }
+      if (bloom > 0.45) {
+        ctx.fillStyle = "#ff6fd0";
+        ctx.beginPath();
+        ctx.arc(topX - 2.6, topY + 2.8, 2, 0, TAU);
+        ctx.fill();
+        ctx.beginPath();
+        ctx.arc(topX + 2.6, topY + 2.6, 1.8, 0, TAU);
+        ctx.fill();
+        inkLine(ctx, 0.9);
+        ctx.beginPath();
+        ctx.arc(topX - 2.6, topY + 2.8, 2, 0, TAU);
+        ctx.stroke();
+        ctx.beginPath();
+        ctx.arc(topX + 2.6, topY + 2.6, 1.8, 0, TAU);
+        ctx.stroke();
+      }
+      return;
+    }
+    // tronco común para el árbol frondoso (0) y el de copa redonda (1)
     inkLine(ctx, 1.6);
     ctx.fillStyle = "#e8b05a";
     ctx.beginPath();
@@ -417,12 +539,33 @@
 
     var cy = gy - trunkH - size * 0.16;
     var r = size * 0.34;
+    if (variant === 1) {
+      ctx.beginPath();
+      ctx.arc(x, cy - r * 0.1, r, 0, TAU);
+      ctx.fillStyle = "#6fdcc0";
+      ctx.fill();
+      inkLine(ctx, 1.6);
+      ctx.stroke();
+      ctx.fillStyle = "rgba(169, 242, 214, 0.9)";
+      ctx.beginPath();
+      ctx.arc(x - r * 0.24, cy - r * 0.32, r * 0.4, 0, TAU);
+      ctx.fill();
+      inkLine(ctx, 1, 0.45);
+      ctx.beginPath();
+      ctx.arc(x, cy - r * 0.1, r * 0.7, Math.PI * 0.15, Math.PI * 0.78);
+      ctx.stroke();
+      ctx.beginPath();
+      ctx.arc(x, cy - r * 0.1, r * 0.7, Math.PI * 1.15, Math.PI * 1.6);
+      ctx.stroke();
+      stipple(ctx, x + r * 0.05, cy - r * 0.25, r * 0.7, r * 0.75, 6, x + 2.9, INK, 0.45);
+      if (bloom > 0.25) drawBlossoms(ctx, x, cy - r * 0.1, r * 1.35, 4, x * 0.9 + 7, bloom);
+      return;
+    }
     canopyPath(ctx, x, cy, r);
     ctx.fillStyle = "#7fe3c0";
     ctx.fill();
     inkLine(ctx, 1.6);
     ctx.stroke();
-
     canopyPath(ctx, x - r * 0.2, cy - r * 0.16, r * 0.5);
     ctx.fillStyle = "rgba(169, 242, 214, 0.9)";
     ctx.fill();
@@ -434,9 +577,10 @@
     ctx.arc(x + r * 0.42, cy + r * 0.24, r * 0.42, Math.PI * 1.6, Math.PI * 2.3);
     ctx.stroke();
     stipple(ctx, x + r * 0.12, cy + r * 0.02, r * 0.62, r * 0.5, 5, x * 0.7 + 3, INK, 0.5);
+    if (bloom > 0.25) drawBlossoms(ctx, x, cy, r * 1.5, 5, x * 0.8 + 3, bloom);
   }
 
-  function drawBush(ctx, x, gy, size, green) {
+  function drawBush(ctx, x, gy, size, green, bloom) {
     var r = size * 0.55;
     canopyPath(ctx, x, gy - r * 0.55, r);
     ctx.fillStyle = css(mixRgb([128, 200, 172], [127, 227, 192], green));
@@ -448,6 +592,7 @@
     ctx.arc(x - r * 0.15, gy - r * 0.68, r * 0.45, Math.PI * 1.1, Math.PI * 1.75);
     ctx.stroke();
     stipple(ctx, x - r * 0.2, gy - r * 0.95, r * 0.95, r * 0.62, 4, x + 0.37, INK, 0.45);
+    if (bloom > 0.3) drawBlossoms(ctx, x, gy - r * 0.65, r * 1.5, 3, x + 4.1, bloom);
   }
 
   function drawLamp(ctx, x, gy) {
@@ -1260,18 +1405,30 @@
       }
     }
 
-    // Vegetación al borde de la calzada
-    var rslot = 108;
+    // Vegetación al borde de la calzada: las semillas dan más densidad y variedad
+    var seedDrive = clamp(world.seedCount / 14, 0, 1);
+    var treeChance = clamp(green * 0.78 + seedDrive * 0.45, 0, 0.98);
+    var rslot = 104;
     var roff = scroll * 0.55;
     var rstart = Math.floor(roff / rslot) - 1;
     var rcount = Math.ceil(w / rslot) + 3;
     for (i = 0; i < rcount; i += 1) {
+      var jb = rstart + i;
+      var rxb = jb * rslot - roff + 26 - 50;
+      if (hash(jb * 5.3 + 1.9) < seedDrive * 0.62) {
+        var vb = Math.floor(hash(jb * 7.1 + 3.3) * 2);
+        drawTree(ctx, rxb, gy, 32 + hash(jb * 2.7) * 14, vb, seedDrive * 0.6);
+      }
+    }
+    for (i = 0; i < rcount; i += 1) {
       var j = rstart + i;
       var rx = j * rslot - roff + 26;
       var r = hash(j * 9.7 + 4.2);
-      if (r < green * 0.95) drawTree(ctx, rx, gy, 42 + hash(j * 2.3) * 22);
-      else if (r < 0.7) drawBush(ctx, rx, gy, 14 + hash(j * 1.9) * 10, green);
-      else if (r < 0.84) drawLamp(ctx, rx, gy);
+      if (r < treeChance) {
+        var vr = Math.min(3, Math.floor(hash(j * 6.1 + 8.4) * (2 + seedDrive * 2.99)));
+        drawTree(ctx, rx, gy, 42 + hash(j * 2.3) * 22, vr, seedDrive);
+      } else if (r < 0.86) drawBush(ctx, rx, gy, 14 + hash(j * 1.9) * 10, green, seedDrive);
+      else if (r < 0.93) drawLamp(ctx, rx, gy);
     }
 
     // Suelo: franja de césped, calzada de color plano y carril bici
