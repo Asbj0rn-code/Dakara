@@ -1347,8 +1347,18 @@
      Teclado
      --------------------------------------------------------------------- */
 
+  /* Solo responde al teclado cuando el panel está a la vista: así la barra
+     espaciadora no arranca Elige Verde mientras se juega a otro juego. */
+  function panelInView() {
+    if (root.contains(document.activeElement)) return true;
+    var rect = root.getBoundingClientRect();
+    var vh = window.innerHeight || document.documentElement.clientHeight;
+    return rect.top < vh * 0.6 && rect.bottom > vh * 0.4;
+  }
+
   function onKeyDown(event) {
     if (event.altKey || event.ctrlKey || event.metaKey) return;
+    if (!panelInView()) return;
     var tag = event.target && event.target.tagName ? event.target.tagName.toLowerCase() : "";
     if (tag === "input" || tag === "textarea" || tag === "select") return;
 
