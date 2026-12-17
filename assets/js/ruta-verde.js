@@ -610,23 +610,58 @@
     if (bloom > 0.3) drawBlossoms(ctx, x, gy - r * 0.65, r * 1.5, 3, key * 5.9 + 4.1, bloom);
   }
 
-  function drawLamp(ctx, x, gy) {
-    inkLine(ctx, 2);
+  /* Farola alta del plano cercano (entre los árboles y el ciclista) */
+  function drawLamp(ctx, x, gy, green) {
+    inkLine(ctx, 1.8, 0.95);
+    ctx.fillStyle = css(mixRgb([58, 46, 100], [30, 56, 112], green));
     ctx.beginPath();
-    ctx.moveTo(x, gy + 1);
-    ctx.lineTo(x, gy - 46);
-    ctx.quadraticCurveTo(x, gy - 52, x + 8, gy - 52);
-    ctx.lineTo(x + 13, gy - 52);
+    ctx.moveTo(x - 5.5, gy + 2);
+    ctx.lineTo(x - 3, gy - 8);
+    ctx.lineTo(x + 3, gy - 8);
+    ctx.lineTo(x + 5.5, gy + 2);
+    ctx.closePath();
+    ctx.fill();
     ctx.stroke();
-    inkLine(ctx, 1, 0.32);
+    inkLine(ctx, 3, 0.95);
     ctx.beginPath();
-    ctx.arc(x + 14, gy - 48, 8, 0, TAU);
+    ctx.moveTo(x, gy - 8);
+    ctx.lineTo(x, gy - 80);
+    ctx.stroke();
+    ctx.strokeStyle = "rgba(255, 244, 224, 0.35)";
+    ctx.lineWidth = 1;
+    ctx.beginPath();
+    ctx.moveTo(x - 1, gy - 12);
+    ctx.lineTo(x - 1, gy - 76);
+    ctx.stroke();
+    inkLine(ctx, 3, 0.95);
+    ctx.beginPath();
+    ctx.moveTo(x, gy - 80);
+    ctx.quadraticCurveTo(x + 1, gy - 88, x + 10, gy - 88);
+    ctx.lineTo(x + 17, gy - 88);
+    ctx.lineTo(x + 17, gy - 84);
+    ctx.stroke();
+    ctx.fillStyle = "rgba(255, 230, 163, 0.16)";
+    ctx.beginPath();
+    ctx.arc(x + 17, gy - 78, 15, 0, TAU);
+    ctx.fill();
+    inkLine(ctx, 1.1, 0.35);
+    ctx.beginPath();
+    ctx.arc(x + 17, gy - 78, 13, 0, TAU);
     ctx.stroke();
     ctx.beginPath();
-    ctx.arc(x + 14, gy - 48, 4, 0, TAU);
+    ctx.arc(x + 17, gy - 78, 6, 0, TAU);
     ctx.fillStyle = "#ffe6a3";
     ctx.fill();
-    inkLine(ctx, 1.3);
+    inkLine(ctx, 1.6, 0.95);
+    ctx.stroke();
+    inkLine(ctx, 1, 0.45);
+    ctx.beginPath();
+    ctx.moveTo(x + 17, gy - 95);
+    ctx.lineTo(x + 17, gy - 98);
+    ctx.moveTo(x + 28, gy - 88);
+    ctx.lineTo(x + 31, gy - 90);
+    ctx.moveTo(x + 6, gy - 88);
+    ctx.lineTo(x + 3, gy - 90);
     ctx.stroke();
   }
 
@@ -1545,11 +1580,9 @@
           // sin hueco: el árbol se cambia por arbusto si toca
           isBush = true;
         }
-        var isLamp = !treeOk && !isBush && hash(sj * 2.3 + 1.7) < 0.5;
         roadSpot = {
           tree: treeOk,
           bush: isBush,
-          lamp: isLamp,
           variant: 0,
           back: backOk,
           backDx: backDx,
@@ -1577,7 +1610,6 @@
       var rs = roadSlots.spots[sj];
       if (!rs) continue;
       if (rs.tree) drawTree(ctx, sxPos, gy, 42 + hash(sj * 2.3) * 22, rs.variant, rs.bloom, sj * 1.7 + 3);
-      else if (rs.lamp) drawLamp(ctx, sxPos, gy);
       if (rs.bush) {
         drawBush(ctx, sxPos + (rs.tree ? 16 + hash(sj * 2.2) * 16 : 0), gy, 14 + hash(sj * 1.9) * 10, green, rs.bloom, sj * 1.3 + 7);
       }
@@ -1629,6 +1661,25 @@
       ctx.lineTo(hx2, gy + 58);
     }
     ctx.stroke();
+
+    // Farolas en su propio plano: más cerca que los árboles (parallax 0.88)
+    // y un poco por detrás del ciclista; por eso son más altas y grandes.
+    var loff = scroll * 0.88;
+    if (!world.lampSlots) world.lampSlots = { pos: [60], first: 0 };
+    var lampSlots = world.lampSlots;
+    while (lampSlots.pos[lampSlots.pos.length - 1] < loff + w + 200) {
+      var lj = lampSlots.pos.length - 1;
+      lampSlots.pos.push(lampSlots.pos[lj] + 190 + hash(lj * 3.7 + 1.1) * 120);
+    }
+    while (lampSlots.first < lampSlots.pos.length - 1 && lampSlots.pos[lampSlots.first] < loff - 90) {
+      lampSlots.first += 1;
+    }
+    for (var li = lampSlots.first; li < lampSlots.pos.length; li += 1) {
+      var lx = lampSlots.pos[li] - loff;
+      if (lx > w + 40) break;
+      if (lx < -40) continue;
+      drawLamp(ctx, lx, gy, green);
+    }
 
     var si;
     for (si = 0; si < world.seeds.length; si += 1) drawSeed(ctx, world.seeds[si], gy, ambient, reduce);
