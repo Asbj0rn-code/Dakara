@@ -386,6 +386,22 @@
     ctx.closePath();
   }
 
+  /* Nube lobulada: base plana y tres bultos, estilo Moebius */
+  function cloudPath(ctx, cx, cy, w, h) {
+    var x0 = cx - w / 2;
+    var x1 = cx + w / 2;
+    var base = cy + h * 0.32;
+    ctx.beginPath();
+    ctx.moveTo(x0 + w * 0.14, base);
+    ctx.quadraticCurveTo(x0 - w * 0.03, base - h * 0.05, x0 + w * 0.06, base - h * 0.42);
+    ctx.quadraticCurveTo(x0 + w * 0.12, base - h * 0.78, x0 + w * 0.3, base - h * 0.62);
+    ctx.quadraticCurveTo(x0 + w * 0.36, base - h * 1.12, x0 + w * 0.55, base - h * 0.95);
+    ctx.quadraticCurveTo(x0 + w * 0.7, base - h * 1.25, x0 + w * 0.8, base - h * 0.7);
+    ctx.quadraticCurveTo(x0 + w * 1.0, base - h * 0.72, x1 - w * 0.05, base - h * 0.34);
+    ctx.quadraticCurveTo(x1 - w * 0.02, base, x0 + w * 0.78, base);
+    ctx.closePath();
+  }
+
   function drawTree(ctx, x, gy, size) {
     var trunkH = size * 0.44;
     inkLine(ctx, 1.6);
@@ -549,32 +565,41 @@
     var cx = o.x + o.w / 2;
     var cy = gy + 5;
     obstacleHalo(ctx, cx, gy + 2, o.w * 0.8);
+    // mancha de aceite: oscura con vetas iridiscentes, no parece agua
     ctx.beginPath();
     ctx.ellipse(cx, cy, o.w / 2, 6, 0, 0, TAU);
-    ctx.fillStyle = "#2fe6d4";
+    ctx.fillStyle = "#33235c";
     ctx.fill();
     inkLine(ctx, 2.3);
     ctx.stroke();
+    ctx.save();
+    ctx.beginPath();
+    ctx.ellipse(cx, cy, o.w / 2 - 1.6, 4.6, 0, 0, TAU);
+    ctx.clip();
+    ctx.lineCap = "round";
+    ctx.lineWidth = 1.9;
+    ctx.strokeStyle = "rgba(255, 95, 210, 0.95)";
+    ctx.beginPath();
+    ctx.ellipse(cx - 5, cy + 0.6, o.w / 5.2, 2.4, -0.1, Math.PI * 1.02, Math.PI * 1.72);
+    ctx.stroke();
+    ctx.strokeStyle = "rgba(47, 230, 212, 0.95)";
+    ctx.beginPath();
+    ctx.ellipse(cx + 6, cy - 0.4, o.w / 6, 2.2, 0.08, Math.PI * 1.25, Math.PI * 1.95);
+    ctx.stroke();
+    ctx.strokeStyle = "rgba(255, 209, 102, 0.95)";
+    ctx.beginPath();
+    ctx.ellipse(cx - 1, cy - 1.6, o.w / 9, 1.5, 0, Math.PI * 1.08, Math.PI * 1.6);
+    ctx.stroke();
+    ctx.restore();
+    // brillo crema y punteado claro
     ctx.strokeStyle = "rgba(255, 244, 224, 0.9)";
     ctx.lineWidth = 1.5;
     ctx.lineCap = "round";
     ctx.beginPath();
-    ctx.ellipse(cx - 5, cy - 1.6, o.w / 3.6, 2, -0.06, Math.PI * 1.05, Math.PI * 1.75);
+    ctx.moveTo(cx - o.w * 0.3, cy - 0.8);
+    ctx.lineTo(cx - o.w * 0.18, cy - 1.8);
     ctx.stroke();
-    inkLine(ctx, 1.3, 0.75);
-    ctx.beginPath();
-    ctx.ellipse(cx + 6, cy + 1.2, o.w / 5, 1.6, 0.08, Math.PI * 1.1, Math.PI * 1.9);
-    ctx.stroke();
-    stipple(ctx, cx - o.w * 0.28, cy - 3.4, o.w * 0.56, 6.4, 6, cx, INK, 0.55);
-    ctx.strokeStyle = "#ff3fa8";
-    ctx.lineWidth = 1.8;
-    ctx.lineCap = "round";
-    ctx.beginPath();
-    ctx.moveTo(cx + 8, cy - 2.6);
-    ctx.lineTo(cx + 13.5, cy - 0.6);
-    ctx.moveTo(cx + 10.8, cy - 3.8);
-    ctx.lineTo(cx + 11.4, cy + 0.4);
-    ctx.stroke();
+    stipple(ctx, cx - o.w * 0.3, cy - 2.6, o.w * 0.6, 5, 4, cx, PAPER, 0.5);
   }
 
   function drawAuto(ctx, o, gy, ambient, green, reduce) {
@@ -1021,7 +1046,7 @@
     ctx.arc(sx - 2, sy + 1, 13, Math.PI * 0.15, Math.PI * 0.95);
     ctx.stroke();
 
-    // Nubes en banda: el fucsia del sol también las tiñe
+    // Nubes lobuladas: el fucsia del sol también las tiñe
     var cloudFill = mixRgb([255, 234, 208], [255, 168, 231], green);
     var cloudTint = mixRgb([255, 222, 196], [255, 111, 208], green);
     var cloudAccent = mixRgb([42, 28, 82], [204, 44, 160], green);
@@ -1030,27 +1055,38 @@
       var drift = reduce ? 0 : ambient * (2.4 + ci * 1.3);
       var ccx = (((ci * 150 + 40 + drift - scroll * 0.05) % spanC) + spanC) % spanC - 90;
       var ccy = gy - 168 + ci * 34 + hash(ci * 4.1) * 10;
-      var cw = 44 + hash(ci * 2.3) * 26;
-      roundRectPath(ctx, ccx - cw / 2, ccy, cw, 9, 4.5);
-      ctx.fillStyle = css(cloudFill, 0.88);
+      var cw = 42 + hash(ci * 2.3) * 24;
+      var ch = 11 + hash(ci * 6.1) * 4;
+      var ccyMid = ccy + 6;
+      var cbase = ccyMid + ch * 0.32;
+      ctx.save();
+      cloudPath(ctx, ccx, ccyMid, cw, ch);
+      ctx.clip();
+      ctx.fillStyle = css(cloudFill, 0.9);
+      ctx.fillRect(ccx - cw, ccy - ch * 2, cw * 2, ch * 4);
+      ctx.fillStyle = css(cloudTint, 0.55);
+      ctx.beginPath();
+      ctx.ellipse(ccx + cw * 0.04, cbase - 1.4, cw * 0.42, ch * 0.34, 0, 0, TAU);
       ctx.fill();
-      inkLine(ctx, 1.3, 0.82);
+      ctx.restore();
+      cloudPath(ctx, ccx, ccyMid, cw, ch);
+      inkLine(ctx, 1.3, 0.85);
       ctx.stroke();
-      roundRectPath(ctx, ccx - cw / 2 + 5, ccy + 4.4, cw - 12, 3.2, 1.6);
-      ctx.fillStyle = css(cloudTint, 0.6);
-      ctx.fill();
+      // voluta interior y rayitas de sombra bajo la base
       ctx.strokeStyle = css(cloudAccent, 0.55);
       ctx.lineWidth = 0.9;
       ctx.lineCap = "round";
       ctx.beginPath();
-      ctx.moveTo(ccx - cw * 0.26, ccy + 3);
-      ctx.lineTo(ccx + cw * 0.22, ccy + 3);
+      ctx.arc(ccx - cw * 0.16, ccyMid - ch * 0.12, cw * 0.12, Math.PI * 0.15, Math.PI * 1.25);
+      ctx.stroke();
+      ctx.beginPath();
+      ctx.arc(ccx + cw * 0.13, ccyMid - ch * 0.28, cw * 0.1, Math.PI * 0.1, Math.PI * 1.15);
       ctx.stroke();
       for (var chh = 0; chh < 3; chh += 1) {
-        var hx0 = ccx - cw * 0.2 + chh * 7;
+        var hx0 = ccx - cw * 0.18 + chh * 7;
         ctx.beginPath();
-        ctx.moveTo(hx0, ccy + 12);
-        ctx.lineTo(hx0 + 4, ccy + 9.6);
+        ctx.moveTo(hx0, cbase + 5.4);
+        ctx.lineTo(hx0 + 4, cbase + 3);
         ctx.stroke();
       }
     }
