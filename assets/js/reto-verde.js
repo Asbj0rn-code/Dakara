@@ -265,6 +265,246 @@
       correct: 2,
       fact: "Una de cada cinco personas jóvenes está fuera del empleo, la educación y la formación, y los jóvenes tienen casi cuatro veces más probabilidades de estar desempleados que los adultos. El desempleo global, en cambio, estaba en un mínimo histórico del 4,9 % en 2025.",
       source: "Informe ODS 2026 · Naciones Unidas"
+    },
+    "health-maternal": {
+      ods: 3,
+      name: "Salud y bienestar",
+      color: "#4c9f38",
+      question: "¿Cuántas mujeres murieron por causas relacionadas con el embarazo en 2023?",
+      options: ["Unas 26.000", "Unas 260.000", "Unas 2,6 millones", "Unas 520.000"],
+      correct: 1,
+      fact: "En 2023 murieron unas 260.000 mujeres por causas relacionadas con el embarazo, una cada dos minutos. La razón mundial bajó de 228 muertes por cada 100.000 nacidos vivos en 2015 a 197 en 2023, pero casi triplica la meta de 70: en los países de renta baja fue de 346 frente a 10 en los de renta alta. África Subsahariana y Asia meridional concentraron el 87 % de esas muertes.",
+      source: "Informe ODS 2026 · Naciones Unidas"
+    },
+    "health-under5": {
+      ods: 3,
+      name: "Salud y bienestar",
+      color: "#4c9f38",
+      question: "¿Cuántos niños y niñas murieron antes de cumplir cinco años en 2024?",
+      options: ["4,9 millones", "1,9 millones", "9,4 millones", "14,9 millones"],
+      correct: 0,
+      fact: "La tasa de mortalidad en menores de 5 años cayó un 51 % desde 2000, hasta 37,4 muertes por cada 1.000 nacidos vivos en 2024, y 134 países ya cumplían la meta de los ODS. Aun así, casi la mitad de las muertes infantiles ocurrió en países frágiles o afectados por conflictos, donde el riesgo es casi tres veces mayor.",
+      source: "Informe ODS 2026 · Naciones Unidas"
+    },
+    "health-hiv": {
+      ods: 3,
+      name: "Salud y bienestar",
+      color: "#4c9f38",
+      question: "¿Cuánto cayeron las nuevas infecciones por VIH entre 2015 y 2024?",
+      options: ["5 %", "15 %", "30 %", "60 %"],
+      correct: 2,
+      fact: "Las muertes relacionadas con el sida bajaron un 35 % en el mismo periodo, pero en 2024 se registraron 1,3 millones de nuevas infecciones, casi las mismas que el año anterior, y más de 9 millones de personas con VIH seguían sin tratamiento. Los recortes en la ayuda internacional ya están reduciendo programas de prevención.",
+      source: "Informe ODS 2026 · Naciones Unidas"
+    },
+    "health-tb": {
+      ods: 3,
+      name: "Salud y bienestar",
+      color: "#4c9f38",
+      question: "¿Cuántas personas enfermaron de tuberculosis en el mundo en 2024?",
+      options: ["1,07 millones", "3,7 millones", "10,7 millones", "21,4 millones"],
+      correct: 2,
+      fact: "Se diagnosticaron y notificaron 8,3 millones de casos, así que persisten lagunas importantes en la detección. La tuberculosis causó 1,23 millones de muertes en 2024, frente a 1,27 millones en 2023, pero la incidencia solo ha bajado un 12 % desde 2015, muy lejos del recorte del 50 % fijado para 2025 y del 80 % para 2030.",
+      source: "Informe ODS 2026 · Naciones Unidas"
+    },
+    "health-malaria": {
+      ods: 3,
+      name: "Salud y bienestar",
+      color: "#4c9f38",
+      question: "¿Cuántos casos de malaria se estimaron en el mundo en 2024?",
+      options: ["28,2 millones", "282 millones", "582 millones", "82 millones"],
+      correct: 1,
+      fact: "Desde 2000 se evitaron unos 2.300 millones de casos de malaria y 14 millones de muertes, y 47 países y un territorio ya están certificados como libres de la enfermedad. Aun así, la incidencia repuntó de 59 casos por 1.000 habitantes en 2015 a 64 en 2024, y el 75 % de las muertes fueron de niños menores de cinco años.",
+      source: "Informe ODS 2026 · Naciones Unidas"
+    },
+    "health-uhc": {
+      ods: 3,
+      name: "Salud y bienestar",
+      color: "#4c9f38",
+      question: "¿Cuántas personas carecían de acceso a servicios de salud esenciales en 2023?",
+      options: ["460 millones", "1.600 millones", "4.600 millones", "2.100 millones"],
+      correct: 2,
+      fact: "El índice de cobertura de servicios de salud universal solo subió tres puntos entre 2015 y 2023, de 68 a 71, y 2.100 millones de personas sufrieron dificultades económicas por gastos sanitarios de su bolsillo en 2022. Al ritmo actual, casi una de cada cuatro personas enfrentará penurias financieras por atención médica en 2030.",
+      source: "Informe ODS 2026 · Naciones Unidas"
+    },
+    "city-transport": {
+      ods: 11,
+      name: "Ciudades y comunidades sostenibles",
+      color: "#fd9d24",
+      question: "¿Qué porcentaje de la población urbana tenía acceso conveniente al transporte público en 2025?",
+      options: ["41,5 %", "51,5 %", "61,5 %", "81,5 %"],
+      correct: 2,
+      fact: "El acceso subió desde el 53,2 % en 2020, pero el avance fue desigual: África Subsahariana sigue a la cola. Además, los autobuses representan el 78 % de las opciones de transporte público y los sistemas de mayor capacidad, como el metro o el tren, solo el 22 %, una brecha que limita cuántas personas pueden moverse de forma eficiente.",
+      source: "Informe ODS 2026 · Naciones Unidas"
+    },
+    "city-public-space": {
+      ods: 11,
+      name: "Ciudades y comunidades sostenibles",
+      color: "#fd9d24",
+      question: "¿Qué porcentaje del suelo urbano se destina a calles y espacios públicos abiertos?",
+      options: ["17 %", "7 %", "27 %", "37 %"],
+      correct: 0,
+      fact: "La meta recomendada es del 30 al 45 %, así que las ciudades están muy lejos. Las calles ocupan el 15 % del suelo urbano y los espacios públicos abiertos apenas el 2 %. Como consecuencia, la proporción de vecinos con acceso a un espacio abierto a menos de 400 metros bajó del 48 % al 45,9 % entre 2020 y 2025.",
+      source: "Informe ODS 2026 · Naciones Unidas"
+    },
+    "city-sprawl": {
+      ods: 11,
+      name: "Ciudades y comunidades sostenibles",
+      color: "#fd9d24",
+      question: "¿Qué tasa anual de crecimiento del suelo urbano se registró en 2020-2025?",
+      options: ["0,83 %", "1,83 %", "2,83 %", "8,3 %"],
+      correct: 0,
+      fact: "Por primera vez en 25 años, el consumo de suelo (0,83 % anual) y el crecimiento de la población urbana (0,81 %) avanzan casi al mismo ritmo. Entre 2015 y 2020 el suelo crecía al 1,24 % anual y la población al 1,07 %, así que las ciudades están ganando algo de eficiencia, aunque el suelo sigue expandiéndose más rápido que la gente.",
+      source: "Informe ODS 2026 · Naciones Unidas"
+    },
+    "city-air": {
+      ods: 11,
+      name: "Ciudades y comunidades sostenibles",
+      color: "#fd9d24",
+      question: "¿Qué concentración media mundial de partículas finas PM2.5 se registró en 2023?",
+      options: ["12,6 µg/m³", "26,1 µg/m³", "52,2 µg/m³", "6,1 µg/m³"],
+      correct: 1,
+      fact: "La contaminación por PM2.5 bajó de 34,4 µg/m³ en 2010 a 25,4 µg/m³ en 2020, pero se estancó en 26,1 µg/m³ en 2023. Asia central, meridional, oriental y sudoriental logró descensos con planes nacionales coordinados; en África Subsahariana y África del Norte y Asia occidental casi no hubo mejora. En 2025 más de 100 países se comprometieron a reforzar sus estándares de calidad del aire.",
+      source: "Informe ODS 2026 · Naciones Unidas"
+    },
+    "city-rail": {
+      ods: 11,
+      name: "Ciudades y comunidades sostenibles",
+      color: "#fd9d24",
+      question: "¿Qué porcentaje de las opciones de transporte público de las ciudades corresponde a sistemas de alta capacidad como el metro o el tren?",
+      options: ["22 %", "38 %", "52 %", "78 %"],
+      correct: 0,
+      fact: "Los autobuses concentran el 78 % de los sistemas disponibles y, aunque el acceso al transporte público creció, la mayoría de las ciudades depende de opciones de baja capacidad. Cerrar esa brecha exige más inversión en sistemas de alta capacidad y bajas emisiones, regulación de los sistemas informales y mejor uso de los datos.",
+      source: "Informe ODS 2026 · Naciones Unidas"
+    },
+    "city-slums-share": {
+      ods: 11,
+      name: "Ciudades y comunidades sostenibles",
+      color: "#fd9d24",
+      question: "¿Qué porcentaje de la población urbana mundial vivía en barrios marginales o asentamientos informales en 2024?",
+      options: ["12,4 %", "24,8 %", "34,8 %", "49,8 %"],
+      correct: 1,
+      fact: "Es casi una de cada cuatro personas urbanas: 1.160 millones de personas sin acceso garantizado a agua segura, saneamiento, vivienda estable o espacio adecuado. Aunque la proporción bajó en algunas regiones, el rápido crecimiento de las ciudades elevó el total; sin más inversión, la población en barrios marginales superaría los 1.200 millones en 2030. Programas de mejora de barrios en Asia central y meridional muestran que el avance es posible.",
+      source: "Informe ODS 2026 · Naciones Unidas"
+    },
+    "inequality-growth": {
+      ods: 10,
+      name: "Reducción de las desigualdades",
+      color: "#dd1367",
+      question: "¿En qué proporción de países los ingresos del 40 % más pobre crecieron más que el promedio nacional desde 2015?",
+      options: ["Casi 20 %", "Casi 40 %", "Casi 60 %", "Casi 80 %"],
+      correct: 2,
+      fact: "De 112 países con al menos dos encuestas comparables desde 2015, cerca del 60 % logró un crecimiento inclusivo. El mayor avance estuvo en Asia oriental y sudoriental, con el 73 % de los países, mientras Asia central y meridional se quedó en el 38 % y las regiones con más pobreza extrema registraron porcentajes más bajos.",
+      source: "Informe ODS 2026 · Naciones Unidas"
+    },
+    "inequality-relative": {
+      ods: 10,
+      name: "Reducción de las desigualdades",
+      color: "#dd1367",
+      question: "¿A qué porcentaje bajó la población que vivía por debajo de la mitad del ingreso mediano tras la pandemia?",
+      options: ["13 %", "23 %", "33 %", "43 %"],
+      correct: 0,
+      fact: "La cifra bajó 1,4 puntos porcentuales en una muestra de 93 países, y seis de cada diez países redujeron la pobreza relativa desde 2015. Sin embargo, América Latina y el Caribe registró un 19 % de su población en esa situación, y en Asia central y meridional el indicador subió dos puntos.",
+      source: "Informe ODS 2026 · Naciones Unidas"
+    },
+    "inequality-labour": {
+      ods: 10,
+      name: "Reducción de las desigualdades",
+      color: "#dd1367",
+      question: "¿A cuánto equivale la caída de la participación de los salarios en el PIB mundial entre 2015 y 2025, por trabajador al año?",
+      options: ["19,6 dólares", "196 dólares", "1.960 dólares", "9.600 dólares"],
+      correct: 1,
+      fact: "La participación del trabajo en el PIB pasó del 53,0 % en 2015 al 52,6 % en 2025, unos 196 dólares (PPA) por trabajador y año. Cuando esa cuota baja, las ganancias de productividad van a parar sobre todo al capital, que suele estar en manos de quienes ya tienen más ingresos. El empleo, eso sí, alcanzaba al 57,9 % de la población en edad de trabajar.",
+      source: "Informe ODS 2026 · Naciones Unidas"
+    },
+    "inequality-discrimination": {
+      ods: 10,
+      name: "Reducción de las desigualdades",
+      color: "#dd1367",
+      question: "¿Cuántas personas en el mundo dicen haber sufrido discriminación en los últimos 12 meses?",
+      options: ["1 de cada 5", "1 de cada 10", "1 de cada 3", "1 de cada 20"],
+      correct: 0,
+      fact: "El racismo, el color de piel, la etnia y el nivel socioeconómico son los motivos más citados. Las personas con discapacidad sufren tasas de discriminación de dos a tres veces superiores, y las mujeres y las personas pobres o con menos estudios también quedan más expuestas. Aun así, menos de la mitad de los países ofrecen datos desglosados por ingresos, educación o situación migratoria, así que la cifra real podría ser mayor.",
+      source: "Informe ODS 2026 · Naciones Unidas"
+    },
+    "inequality-refugees": {
+      ods: 10,
+      name: "Reducción de las desigualdades",
+      color: "#dd1367",
+      question: "¿Cuántas personas vivían como refugiadas bajo el mandato de ACNUR a mediados de 2025?",
+      options: ["6,6 millones", "16,6 millones", "36,6 millones", "76,6 millones"],
+      correct: 2,
+      fact: "La proporción mundial de personas en condición de refugiado alcanzó 444 por cada 100.000 habitantes a mediados de 2025, más del doble que en 2015 (214). A las cifras de ACNUR se suman otros 5,9 millones de refugiados palestinos bajo el mandato de UNRWA. Venezuela, Siria y Sudán del Sur tienen las mayores proporciones de su población desplazada fuera de sus fronteras.",
+      source: "Informe ODS 2026 · Naciones Unidas"
+    },
+    "inequality-migrants": {
+      ods: 10,
+      name: "Reducción de las desigualdades",
+      color: "#dd1367",
+      question: "¿Cuántas personas murieron o desaparecieron en el mundo durante su migración en 2025?",
+      options: ["Al menos 790", "Al menos 3.900", "Al menos 7.900", "Al menos 79.000"],
+      correct: 2,
+      fact: "Fueron al menos 7.900, por debajo del récord de 9.197 de 2024, aunque la restricción de accesos y la falta de fondos para organizaciones humanitarias hacen temer que muchas muertes no se cuenten. Asia fue la región más letal, con más de 3.300 fallecimientos registrados, y la ruta hacia las Islas Canarias sumó 3.404 víctimas confirmadas.",
+      source: "Informe ODS 2026 · Naciones Unidas"
+    },
+    "peace-homicide": {
+      ods: 16,
+      name: "Paz, justicia e instituciones sólidas",
+      color: "#00689d",
+      question: "¿Cuánto bajó la tasa mundial de homicidios entre 2015 y 2024?",
+      options: ["4 %", "14 %", "24 %", "44 %"],
+      correct: 1,
+      fact: "Pasó de 5,9 víctimas por cada 100.000 habitantes en 2015 a 5,1 en 2024, pero la tasa de homicidios de mujeres bajó solo la mitad de rápido que la de los hombres. América Latina y el Caribe registró la tasa más alta (19,3), seguida de África Subsahariana (11,7); en el extremo opuesto quedaron Asia oriental y sudoriental (0,9). A este ritmo, en 2030 la tasa será solo una cuarta parte menor que en 2015, lejos de la meta de reducirla al menos a la mitad.",
+      source: "Informe ODS 2026 · Naciones Unidas"
+    },
+    "peace-defenders": {
+      ods: 16,
+      name: "Paz, justicia e instituciones sólidas",
+      color: "#00689d",
+      question: "Según los datos de 2024, ¿cada cuánto tiempo fue asesinado o desaparecido un defensor de derechos humanos, periodista o sindicalista?",
+      options: ["Cada 10 horas", "Cada 24 horas", "Cada semana", "Cada mes"],
+      correct: 0,
+      fact: "Entre 2015 y 2024 fueron asesinados al menos 5.307 defensores de derechos humanos, periodistas y sindicalistas. En 2024, la violencia se cobró una víctima o desaparición cada 10 horas, y las previsiones para 2025 hablan de unas 740 muertes y 190 desapariciones. Tres de cada diez víctimas trabajaban en temas ambientales o de tierra y tres de cada diez pertenecían a pueblos indígenas o minorías.",
+      source: "Informe ODS 2026 · Naciones Unidas"
+    },
+    "peace-bribery": {
+      ods: 16,
+      name: "Paz, justicia e instituciones sólidas",
+      color: "#00689d",
+      question: "En los países de renta baja, ¿qué porcentaje de quienes trataron con funcionarios públicos pagó o les pidieron un soborno en el último año?",
+      options: ["9 %", "17 %", "27 %", "47 %"],
+      correct: 2,
+      fact: "El 27 % triplica el 9 % de los países de renta alta. En 139 países con datos recientes, el 17 % de las personas declaró haber vivido esa situación con un funcionario en el último año. África Subsahariana (24 %) y Asia central y meridional (22,5 %) registran las tasas medianas más altas, aunque dentro de una misma región las diferencias van del 5 % al 80 %.",
+      source: "Informe ODS 2026 · Naciones Unidas"
+    },
+    "partnership-aid": {
+      ods: 17,
+      name: "Alianzas para lograr los objetivos",
+      color: "#19486a",
+      question: "¿A cuánto bajó la ayuda oficial al desarrollo mundial en 2025?",
+      options: ["74.300 millones de dólares", "174.300 millones de dólares", "374.300 millones de dólares", "1,74 billones de dólares"],
+      correct: 1,
+      fact: "La ayuda oficial al desarrollo de los países del Comité de Ayuda al Desarrollo de la OCDE cayó un 23,1 % en 2025, el mayor descenso anual registrado, hasta 174.300 millones de dólares, apenas el 0,26 % de su renta nacional bruta combinada. Volvió a niveles de 2015 y se prevé otro recorte del 6,9 % en 2026. Estados Unidos fue responsable de tres cuartas partes de la caída, al recortar su ayuda un 56,9 %.",
+      source: "Informe ODS 2026 · Naciones Unidas"
+    },
+    "partnership-debt": {
+      ods: 17,
+      name: "Alianzas para lograr los objetivos",
+      color: "#19486a",
+      question: "¿A cuánto ascendió la deuda externa de los países de renta baja y media en 2024?",
+      options: ["890.000 millones de dólares", "1,9 billones de dólares", "8,9 billones de dólares", "89 billones de dólares"],
+      correct: 2,
+      fact: "La deuda externa alcanzó un récord de 8,9 billones de dólares y los pagos de intereses subieron un 2,2 %, hasta 415.400 millones. Por tercer año consecutivo, esos países pagaron más en servicio de deuda de lo que recibieron en financiación nueva. La inversión extranjera directa mundial subió un 14 % en 2025, hasta 1,6 billones, pero casi la mitad fue a economías desarrolladas y tres cuartas partes de los países menos adelantados vieron estancarse o caer sus flujos.",
+      source: "Informe ODS 2026 · Naciones Unidas"
+    },
+    "partnership-internet": {
+      ods: 17,
+      name: "Alianzas para lograr los objetivos",
+      color: "#19486a",
+      question: "¿Qué porcentaje de la población mundial usaba Internet en 2025?",
+      options: ["54 %", "64 %", "74 %", "84 %"],
+      correct: 2,
+      fact: "Casi tres de cada cuatro personas estaban conectadas en 2025, frente al 40 % en 2015, pero la brecha persiste: solo el 34 % de la población de los países menos adelantados tenía acceso. Además, el 77 % de los hombres usaba Internet frente al 71 % de las mujeres, lo que deja 280 millones más de hombres conectados. Esos países también concentran menos del 2 % de las exportaciones mundiales de mercancías.",
+      source: "Informe ODS 2026 · Naciones Unidas"
     }
   };
 
@@ -318,6 +558,46 @@
       ids: [
         "poverty", "food-insecurity", "education", "gender",
         "slums", "youth-neet"
+      ]
+    },
+    {
+      id: "salud",
+      name: "Salud y bienestar",
+      meta: "6 preguntas · ODS 3",
+      colors: ["#4c9f38", "#26bde2", "#c5192d", "#ff3a21"],
+      ids: [
+        "health-maternal", "health-under5", "health-hiv",
+        "health-tb", "health-malaria", "health-uhc"
+      ]
+    },
+    {
+      id: "ciudades",
+      name: "Ciudades sostenibles",
+      meta: "6 preguntas · ODS 11",
+      colors: ["#fd9d24", "#fcc30b", "#e5243b", "#26bde2"],
+      ids: [
+        "city-transport", "city-public-space", "city-sprawl",
+        "city-air", "city-rail", "city-slums-share"
+      ]
+    },
+    {
+      id: "desigualdad",
+      name: "Menos desigualdad",
+      meta: "6 preguntas · ODS 10",
+      colors: ["#dd1367", "#e5243b", "#fd6925", "#a21942"],
+      ids: [
+        "inequality-growth", "inequality-relative", "inequality-labour",
+        "inequality-discrimination", "inequality-refugees", "inequality-migrants"
+      ]
+    },
+    {
+      id: "paz",
+      name: "Paz y alianzas",
+      meta: "6 preguntas · ODS 16 y 17",
+      colors: ["#00689d", "#19486a", "#0a97d9", "#bf8b2e"],
+      ids: [
+        "peace-homicide", "peace-defenders", "peace-bribery",
+        "partnership-aid", "partnership-debt", "partnership-internet"
       ]
     }
   ];
