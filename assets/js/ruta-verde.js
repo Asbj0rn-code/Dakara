@@ -622,46 +622,46 @@
     ctx.closePath();
     ctx.fill();
     ctx.stroke();
-    inkLine(ctx, 3, 0.95);
+    inkLine(ctx, 3.2, 0.95);
     ctx.beginPath();
     ctx.moveTo(x, gy - 8);
-    ctx.lineTo(x, gy - 80);
+    ctx.lineTo(x, gy - 112);
     ctx.stroke();
     ctx.strokeStyle = "rgba(255, 244, 224, 0.35)";
     ctx.lineWidth = 1;
     ctx.beginPath();
-    ctx.moveTo(x - 1, gy - 12);
-    ctx.lineTo(x - 1, gy - 76);
+    ctx.moveTo(x - 1.1, gy - 12);
+    ctx.lineTo(x - 1.1, gy - 108);
     ctx.stroke();
-    inkLine(ctx, 3, 0.95);
+    inkLine(ctx, 3.2, 0.95);
     ctx.beginPath();
-    ctx.moveTo(x, gy - 80);
-    ctx.quadraticCurveTo(x + 1, gy - 88, x + 10, gy - 88);
-    ctx.lineTo(x + 17, gy - 88);
-    ctx.lineTo(x + 17, gy - 84);
+    ctx.moveTo(x, gy - 112);
+    ctx.quadraticCurveTo(x + 1, gy - 120, x + 10, gy - 120);
+    ctx.lineTo(x + 20, gy - 120);
+    ctx.lineTo(x + 20, gy - 116);
     ctx.stroke();
     ctx.fillStyle = "rgba(255, 230, 163, 0.16)";
     ctx.beginPath();
-    ctx.arc(x + 17, gy - 78, 15, 0, TAU);
+    ctx.arc(x + 20, gy - 110, 17, 0, TAU);
     ctx.fill();
     inkLine(ctx, 1.1, 0.35);
     ctx.beginPath();
-    ctx.arc(x + 17, gy - 78, 13, 0, TAU);
+    ctx.arc(x + 20, gy - 110, 15, 0, TAU);
     ctx.stroke();
     ctx.beginPath();
-    ctx.arc(x + 17, gy - 78, 6, 0, TAU);
+    ctx.arc(x + 20, gy - 110, 6.5, 0, TAU);
     ctx.fillStyle = "#ffe6a3";
     ctx.fill();
     inkLine(ctx, 1.6, 0.95);
     ctx.stroke();
     inkLine(ctx, 1, 0.45);
     ctx.beginPath();
-    ctx.moveTo(x + 17, gy - 95);
-    ctx.lineTo(x + 17, gy - 98);
-    ctx.moveTo(x + 28, gy - 88);
-    ctx.lineTo(x + 31, gy - 90);
-    ctx.moveTo(x + 6, gy - 88);
-    ctx.lineTo(x + 3, gy - 90);
+    ctx.moveTo(x + 20, gy - 129);
+    ctx.lineTo(x + 20, gy - 133);
+    ctx.moveTo(x + 33, gy - 121);
+    ctx.lineTo(x + 36, gy - 123);
+    ctx.moveTo(x + 7, gy - 121);
+    ctx.lineTo(x + 4, gy - 123);
     ctx.stroke();
   }
 
@@ -1681,24 +1681,26 @@
       drawLamp(ctx, lx, gy, green);
     }
 
+    // Ciclista, obstáculos, semillas y chispas unos píxeles más abajo
+    var eg = gy + 4;
     var si;
-    for (si = 0; si < world.seeds.length; si += 1) drawSeed(ctx, world.seeds[si], gy, ambient, reduce);
+    for (si = 0; si < world.seeds.length; si += 1) drawSeed(ctx, world.seeds[si], eg, ambient, reduce);
 
     var oi;
     for (oi = 0; oi < world.obstacles.length; oi += 1) {
       var o = world.obstacles[oi];
-      if (o.type === "cono") drawCone(ctx, o, gy);
-      else if (o.type === "charco") drawCharco(ctx, o, gy);
-      else if (o.type === "auto") drawAuto(ctx, o, gy, ambient, green, reduce);
-      else if (o.type === "paloma") drawPaloma(ctx, o, gy, ambient, reduce);
+      if (o.type === "cono") drawCone(ctx, o, eg);
+      else if (o.type === "charco") drawCharco(ctx, o, eg);
+      else if (o.type === "auto") drawAuto(ctx, o, eg, ambient, green, reduce);
+      else if (o.type === "paloma") drawPaloma(ctx, o, eg, ambient, reduce);
     }
 
     var p = world.player;
     var bob = !reduce && p.grounded && crashT === 0 ? Math.sin(ambient * 16) * 0.5 : 0;
-    groundHatch(ctx, p.x, gy, 36, 0.5);
+    groundHatch(ctx, p.x, eg, 36, 0.5);
     drawRider(ctx, {
       x: p.x,
-      gy: gy - p.y + bob,
+      gy: eg - p.y + bob,
       ducking: p.ducking,
       wheelAngle: world.dist / 11,
       crashRot: crashT > 0 ? Math.min(0.9, crashT * 2.4) : 0,
@@ -1718,7 +1720,7 @@
       for (var fli = 0; fli < floaterList.length; fli += 1) {
         var fl = floaterList[fli];
         ctx.globalAlpha = Math.max(0, Math.min(1, fl.life / (fl.max * 0.35)));
-        var fly = gy - fl.h;
+        var fly = eg - fl.h;
         ctx.lineWidth = 5.5;
         ctx.strokeStyle = INK;
         ctx.strokeText(fl.text, fl.x, fly);
@@ -1736,7 +1738,7 @@
         ctx.save();
         ctx.globalAlpha = Math.max(0, Math.min(1, spk.life / spk.max));
         ctx.fillStyle = spk.color;
-        ctx.translate(spk.x, gy - spk.h);
+        ctx.translate(spk.x, eg - spk.h);
         ctx.rotate(spk.rot);
         if (spk.rect) ctx.fillRect(-spk.size, -spk.size * 0.5, spk.size * 2, spk.size);
         else {
