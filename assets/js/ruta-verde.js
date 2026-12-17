@@ -402,7 +402,8 @@
     ctx.closePath();
   }
 
-  /* Flores fucsia sobre copas y arbustos cuando hay semillas recogidas */
+  /* Flores fucsia sobre copas y arbustos cuando hay semillas recogidas.
+     La semilla (seed) es estable por árbol para que no se muevan al rodar. */
   function drawBlossoms(ctx, cx, cy, spread, count, seed, strength) {
     ctx.fillStyle = "#ff6fd0";
     for (var i = 0; i < count; i += 1) {
@@ -418,9 +419,10 @@
     }
   }
 
-  function drawTree(ctx, x, gy, size, variant, bloom) {
+  function drawTree(ctx, x, gy, size, variant, bloom, key) {
     variant = variant || 0;
     bloom = bloom || 0;
+    key = key || 1;
     var trunkH = size * 0.44;
     if (variant === 2) {
       // ciprés alto y estrecho
@@ -456,7 +458,7 @@
       ctx.moveTo(x - size * 0.06, gy - hC * 0.76);
       ctx.quadraticCurveTo(x - size * 0.12, gy - hC * 0.5, x - size * 0.08, gy - hC * 0.22);
       ctx.stroke();
-      stipple(ctx, x - size * 0.05, gy - hC * 0.58, size * 0.16, hC * 0.4, 5, x + 1.3, INK, 0.45);
+      stipple(ctx, x - size * 0.05, gy - hC * 0.58, size * 0.16, hC * 0.4, 5, key * 1.7 + 1.3, INK, 0.45);
       return;
     }
     if (variant === 3) {
@@ -507,7 +509,7 @@
         ctx.quadraticCurveTo(midX, midY, tipX, tipY);
         ctx.stroke();
       }
-      if (bloom > 0.45) {
+      if (bloom > 0.45 && hash(key * 3.7 + 0.5) < bloom) {
         ctx.fillStyle = "#ff6fd0";
         ctx.beginPath();
         ctx.arc(topX - 2.6, topY + 2.8, 2, 0, TAU);
@@ -557,8 +559,8 @@
       ctx.beginPath();
       ctx.arc(x, cy - r * 0.1, r * 0.7, Math.PI * 1.15, Math.PI * 1.6);
       ctx.stroke();
-      stipple(ctx, x + r * 0.05, cy - r * 0.25, r * 0.7, r * 0.75, 6, x + 2.9, INK, 0.45);
-      if (bloom > 0.25) drawBlossoms(ctx, x, cy - r * 0.1, r * 1.35, 4, x * 0.9 + 7, bloom);
+      stipple(ctx, x + r * 0.05, cy - r * 0.25, r * 0.7, r * 0.75, 6, key * 2.9 + 2.9, INK, 0.45);
+      if (bloom > 0.25) drawBlossoms(ctx, x, cy - r * 0.1, r * 1.35, 4, key * 5.9 + 7, bloom);
       return;
     }
     canopyPath(ctx, x, cy, r);
@@ -576,11 +578,13 @@
     ctx.beginPath();
     ctx.arc(x + r * 0.42, cy + r * 0.24, r * 0.42, Math.PI * 1.6, Math.PI * 2.3);
     ctx.stroke();
-    stipple(ctx, x + r * 0.12, cy + r * 0.02, r * 0.62, r * 0.5, 5, x * 0.7 + 3, INK, 0.5);
-    if (bloom > 0.25) drawBlossoms(ctx, x, cy, r * 1.5, 5, x * 0.8 + 3, bloom);
+    stipple(ctx, x + r * 0.12, cy + r * 0.02, r * 0.62, r * 0.5, 5, key * 7.3 + 3, INK, 0.5);
+    if (bloom > 0.25) drawBlossoms(ctx, x, cy, r * 1.5, 5, key * 5.9 + 3, bloom);
   }
 
-  function drawBush(ctx, x, gy, size, green, bloom) {
+  function drawBush(ctx, x, gy, size, green, bloom, key) {
+    bloom = bloom || 0;
+    key = key || 1;
     var r = size * 0.55;
     canopyPath(ctx, x, gy - r * 0.55, r);
     ctx.fillStyle = css(mixRgb([128, 200, 172], [127, 227, 192], green));
@@ -591,8 +595,8 @@
     ctx.beginPath();
     ctx.arc(x - r * 0.15, gy - r * 0.68, r * 0.45, Math.PI * 1.1, Math.PI * 1.75);
     ctx.stroke();
-    stipple(ctx, x - r * 0.2, gy - r * 0.95, r * 0.95, r * 0.62, 4, x + 0.37, INK, 0.45);
-    if (bloom > 0.3) drawBlossoms(ctx, x, gy - r * 0.65, r * 1.5, 3, x + 4.1, bloom);
+    stipple(ctx, x - r * 0.2, gy - r * 0.95, r * 0.95, r * 0.62, 4, key * 4.1 + 0.37, INK, 0.45);
+    if (bloom > 0.3) drawBlossoms(ctx, x, gy - r * 0.65, r * 1.5, 3, key * 5.9 + 4.1, bloom);
   }
 
   function drawLamp(ctx, x, gy) {
@@ -703,7 +707,7 @@
     ctx.moveTo(x - 2.5, baseY - 3);
     ctx.lineTo(x + o.w + 2.5, baseY - 3);
     ctx.stroke();
-    stipple(ctx, x + o.w * 0.58, baseY - 12, o.w * 0.3, 8, 4, x + 1, INK, 0.5);
+    stipple(ctx, x + o.w * 0.58, baseY - 12, o.w * 0.3, 8, 4, 4.2, INK, 0.5);
   }
 
   function drawCharco(ctx, o, gy) {
@@ -743,7 +747,7 @@
     ctx.moveTo(cx - o.w * 0.3, cy - 0.8);
     ctx.lineTo(cx - o.w * 0.18, cy - 1.8);
     ctx.stroke();
-    stipple(ctx, cx - o.w * 0.3, cy - 2.6, o.w * 0.6, 5, 4, cx, PAPER, 0.5);
+    stipple(ctx, cx - o.w * 0.3, cy - 2.6, o.w * 0.6, 5, 4, 6.1, PAPER, 0.5);
   }
 
   function drawAuto(ctx, o, gy, ambient, green, reduce) {
@@ -807,7 +811,7 @@
     ctx.stroke();
 
     hatchRect(ctx, x + 6, baseY - 14, 12, 8, 3, 0.5);
-    stipple(ctx, x + 36, baseY - 14, 16, 7, 5, o.x, INK, 0.5);
+    stipple(ctx, x + 36, baseY - 14, 16, 7, 5, 8.3, INK, 0.5);
 
     var wheels = [14, 44];
     for (k = 0; k < 2; k += 1) {
@@ -909,7 +913,7 @@
     ctx.moveTo(cx + 5.6, tipY + 5.4);
     ctx.lineTo(cx + 9.6, tipY + 1.8);
     ctx.stroke();
-    stipple(ctx, cx - 2, cy + 0.5, 4.5, 2.6, 3, o.x + 2, INK, 0.55);
+    stipple(ctx, cx - 2, cy + 0.5, 4.5, 2.6, 3, 9.7, INK, 0.55);
   }
 
   function drawLeg(ctx, hipX, hipY, pedal, color) {
@@ -1405,33 +1409,61 @@
       }
     }
 
-    // Vegetación al borde de la calzada: las semillas dan más densidad y variedad
+    // Vegetación al borde de la calzada: posiciones irregulares y cada árbol
+    // decide especie, flores y si tiene copia trasera al entrar por la derecha,
+    // es decir, fuera de cámara.
     var seedDrive = clamp(world.seedCount / 14, 0, 1);
     var treeChance = clamp(green * 0.78 + seedDrive * 0.45, 0, 0.98);
-    var rslot = 104;
     var roff = scroll * 0.55;
-    var rstart = Math.floor(roff / rslot) - 1;
-    var rcount = Math.ceil(w / rslot) + 3;
-    for (i = 0; i < rcount; i += 1) {
-      var jb = rstart + i;
-      var rxb = jb * rslot - roff + 26 - 50;
-      if (hash(jb * 5.3 + 1.9) < seedDrive * 0.62) {
-        var vb = Math.floor(hash(jb * 7.1 + 3.3) * 2);
-        drawTree(ctx, rxb, gy, 32 + hash(jb * 2.7) * 14, vb, seedDrive * 0.6);
+    if (!world.roadSlots) world.roadSlots = { pos: [0], spots: {}, first: 0 };
+    var roadSlots = world.roadSlots;
+    while (roadSlots.pos[roadSlots.pos.length - 1] < roff + w + 240) {
+      var lastJ = roadSlots.pos.length - 1;
+      roadSlots.pos.push(roadSlots.pos[lastJ] + 50 + hash(lastJ * 4.3 + 2.1) * 104);
+    }
+    while (roadSlots.first < roadSlots.pos.length - 1 && roadSlots.pos[roadSlots.first] < roff - 160) {
+      delete roadSlots.spots[roadSlots.first];
+      roadSlots.first += 1;
+    }
+    var sj;
+    var sxPos;
+    for (sj = roadSlots.first; sj < roadSlots.pos.length; sj += 1) {
+      sxPos = roadSlots.pos[sj] - roff;
+      if (sxPos > w + 150) break;
+      if (sxPos < -130) continue;
+      var roadSpot = roadSlots.spots[sj];
+      if (!roadSpot) {
+        var rr = hash(sj * 9.7 + 4.2);
+        roadSpot = {
+          kind: rr < treeChance ? 1 : rr < 0.86 ? 2 : rr < 0.93 ? 3 : 0,
+          variant: 0,
+          back: false,
+          backVariant: 0,
+          bloom: seedDrive
+        };
+        if (roadSpot.kind === 1) {
+          roadSpot.variant = Math.min(3, Math.floor(hash(sj * 6.1 + 8.4) * (2 + seedDrive * 2.99)));
+        }
+        if (hash(sj * 5.3 + 1.9) < seedDrive * 0.62) {
+          roadSpot.back = true;
+          roadSpot.backVariant = Math.min(3, Math.floor(hash(sj * 7.1 + 3.3) * (2 + seedDrive * 2.99)));
+        }
+        roadSlots.spots[sj] = roadSpot;
+      }
+      if (roadSpot.back) {
+        drawTree(ctx, sxPos - 46 - hash(sj * 2.9 + 5.5) * 26, gy, 32 + hash(sj * 2.7) * 14, roadSpot.backVariant, roadSpot.bloom * 0.6, sj * 2.3 + 31);
       }
     }
-    for (i = 0; i < rcount; i += 1) {
-      var j = rstart + i;
-      var rx = j * rslot - roff + 26;
-      var r = hash(j * 9.7 + 4.2);
-      if (r < treeChance) {
-        var vr = Math.min(3, Math.floor(hash(j * 6.1 + 8.4) * (2 + seedDrive * 2.99)));
-        drawTree(ctx, rx, gy, 42 + hash(j * 2.3) * 22, vr, seedDrive);
-      } else if (r < 0.86) drawBush(ctx, rx, gy, 14 + hash(j * 1.9) * 10, green, seedDrive);
-      else if (r < 0.93) drawLamp(ctx, rx, gy);
-    }
-
-    // Suelo: franja de césped, calzada de color plano y carril bici
+    for (sj = roadSlots.first; sj < roadSlots.pos.length; sj += 1) {
+      sxPos = roadSlots.pos[sj] - roff;
+      if (sxPos > w + 150) break;
+      if (sxPos < -130) continue;
+      var rs = roadSlots.spots[sj];
+      if (!rs) continue;
+      if (rs.kind === 1) drawTree(ctx, sxPos, gy, 42 + hash(sj * 2.3) * 22, rs.variant, rs.bloom, sj * 1.7 + 3);
+      else if (rs.kind === 2) drawBush(ctx, sxPos, gy, 14 + hash(sj * 1.9) * 10, green, rs.bloom, sj * 1.3 + 7);
+      else if (rs.kind === 3) drawLamp(ctx, sxPos, gy);
+    }    // Suelo: franja de césped, calzada de color plano y carril bici
     var roadC = mixRgb([92, 74, 150], [58, 92, 180], green);
     var laneC = mixRgb([244, 198, 126], [255, 118, 210], green);
     ctx.fillStyle = css(mixRgb([233, 196, 130], [127, 227, 192], green));
