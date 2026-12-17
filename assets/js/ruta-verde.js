@@ -1035,10 +1035,18 @@
     var ducking = opts.ducking;
     var wheelAngle = opts.wheelAngle || 0;
     var crashRot = opts.crashRot || 0;
+    var tilt = opts.tilt || 0;
     var t = opts.t || 0;
     var reduce = !!opts.reduce;
     ctx.save();
-    ctx.translate(opts.x, opts.gy);
+    if (tilt) {
+      // inclinación de salto: gira sobre la rueda trasera (levanta la delantera)
+      ctx.translate(opts.x - 18, opts.gy);
+      ctx.rotate(tilt);
+      ctx.translate(18, 0);
+    } else {
+      ctx.translate(opts.x, opts.gy);
+    }
     if (crashRot) ctx.rotate(crashRot);
 
     var i;
@@ -1643,6 +1651,7 @@
       ducking: p.ducking,
       wheelAngle: world.dist / 11,
       crashRot: crashT > 0 ? Math.min(0.9, crashT * 2.4) : 0,
+      tilt: crashT > 0 ? 0 : opts.tilt || 0,
       t: ambient,
       reduce: reduce
     });
@@ -1792,6 +1801,7 @@
     var endTimeout = 0;
     var sparks = [];
     var floaters = [];
+    var jumpTilt = 0;
     var best = readBest();
 
     function readBest() {
@@ -1881,7 +1891,7 @@
       if (canvas.width !== pw) canvas.width = pw;
       if (canvas.height !== ph) canvas.height = ph;
       world.width = view.w;
-      if (state !== "playing") render(world, view, ambient, { crashT: crashT, reduceMotion: reduceMotion, sparks: sparks, floaters: floaters });
+      if (state !== "playing") render(world, view, ambient, { crashT: crashT, reduceMotion: reduceMotion, sparks: sparks, floaters: floaters, tilt: 0 });
     }
 
     /* Chispas del propio lienzo del juego: evita crear un canvas extra de
@@ -1942,6 +1952,10 @@
         var events = stepWorld(world, dt, input);
         input.jump = false;
         if (events.length) handleEvents(events);
+        var targetTilt = world.player.grounded
+          ? 0
+          : -(0.14 + 0.24 * clamp(world.player.vy / CFG.JUMP_V, -1, 1));
+        jumpTilt += (targetTilt - jumpTilt) * Math.min(1, dt * 16);
         var fi;
         for (fi = floaters.length - 1; fi >= 0; fi -= 1) {
           floaters[fi].life -= dt;
@@ -1966,7 +1980,7 @@
       } else if (state === "over" && crashAt) {
         crashT = Math.min(0.6, (now - crashAt) / 1000);
       }
-      render(world, view, ambient, { crashT: crashT, reduceMotion: reduceMotion, sparks: sparks, floaters: floaters });
+      render(world, view, ambient, { crashT: crashT, reduceMotion: reduceMotion, sparks: sparks, floaters: floaters, tilt: jumpTilt });
     }
 
     function startLoop() {
@@ -2002,6 +2016,7 @@
       clearInput();
       sparks.length = 0;
       floaters.length = 0;
+      jumpTilt = 0;
       crashAt = 0;
       crashT = 0;
       state = "playing";
