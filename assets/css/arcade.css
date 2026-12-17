@@ -266,7 +266,7 @@
 
 .arcade-hub {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(268px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr));
   gap: 20px;
   margin: 0;
   padding: 0;
@@ -287,9 +287,32 @@
   overflow: hidden;
 }
 
-.hubcard--play:hover {
+.hubcard--play {
+  position: relative;
+  transition: transform 0.16s var(--ease), box-shadow 0.16s var(--ease);
+}
+
+.hubcard--play:hover,
+.hubcard--play:focus-within {
   transform: translate(-3px, -3px);
   box-shadow: 9px 9px 0 var(--shadow);
+}
+
+.hubcard--play:focus-within {
+  outline: 3px solid var(--focus);
+  outline-offset: 3px;
+}
+
+.hubcard__link {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  color: inherit;
+  text-decoration: none;
+}
+
+.hubcard__link:focus-visible {
+  outline: none;
 }
 
 .hubcard__visual {
@@ -304,6 +327,14 @@
   background-size: 16px 16px;
 }
 
+.hubcard--play .hubcard__visual {
+  aspect-ratio: 16 / 10;
+  min-height: 0;
+  padding: 16px;
+  container-type: inline-size;
+  overflow: hidden;
+}
+
 .hubcard__visual--soon {
   background: var(--ink-2);
   background-image: none;
@@ -313,12 +344,247 @@
   width: 92px;
 }
 
+.hubcard__visual--quiz {
+  background-color: #0d0820;
+  background-image:
+    radial-gradient(220px 150px at 88% 0%, rgba(200, 255, 62, 0.22), transparent 70%),
+    radial-gradient(240px 180px at 4% 104%, rgba(91, 61, 255, 0.55), transparent 72%),
+    radial-gradient(rgba(255, 255, 255, 0.1) 1.2px, transparent 1.3px);
+  background-size: auto, auto, 16px 16px;
+}
+
+/* Miniatura · Recicla Match */
+
 .hubcard__mini {
   display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.4cqw;
+  width: 54cqw;
+  transform: rotate(-2.5deg);
+  transition: transform 0.2s var(--ease);
+}
+
+.mini-card {
+  position: relative;
+  display: grid;
+  place-items: center;
+  aspect-ratio: 4 / 5;
+  border: 2px solid #171029;
+  border-radius: 8px;
+  background: #fffdf6;
+  box-shadow: 0.7cqw 0.7cqw 0 #05030c;
+  color: #171029;
+}
+
+.mini-card--bin svg {
+  width: 52%;
+  height: auto;
+}
+
+.mini-card--yellow {
+  background: #ffd84d;
+  color: #a97b00;
+}
+
+.mini-card--blue {
+  background: #8fb6ff;
+  color: #2f6fdb;
+}
+
+.mini-card--back {
+  border-color: #4a3d6b;
+  background-color: #241a3d;
+  background-image: radial-gradient(rgba(200, 255, 62, 0.3) 1px, transparent 1.2px);
+  background-size: 7px 7px;
+  color: #c8ff3e;
+  font-family: var(--font-pixel);
+  font-size: 1.9cqw;
+  letter-spacing: 0.02em;
+}
+
+.mini-card--matched {
+  outline: 2px solid #c8ff3e;
+  outline-offset: 1px;
+}
+
+.mini-card--matched::after {
+  content: "✓";
+  position: absolute;
+  top: 2px;
+  right: 4px;
+  font-family: var(--font-body);
+  font-size: max(0.55rem, 2cqw);
+  font-weight: 800;
+  line-height: 1;
+  color: #171029;
+}
+
+.mini-card__emoji {
+  font-family: "Apple Color Emoji", "Segoe UI Emoji", "Noto Color Emoji", "Twemoji Mozilla", sans-serif;
+  font-size: clamp(0.9rem, 5cqw, 1.5rem);
+  line-height: 1;
+}
+
+/* Miniatura · Reto Verde */
+
+.quiz-mini {
+  width: 68cqw;
+  padding: 0.95em 1.05em 0.9em;
+  border: 2px solid #171029;
+  border-top: 0.55em solid #c8ff3e;
+  border-radius: 12px;
+  background: #fffdf6;
+  color: #171029;
+  box-shadow: 4px 4px 0 #05030c;
+  font-size: 2.9cqw;
+  text-align: left;
+  transform: rotate(2deg);
+  transition: transform 0.2s var(--ease);
+}
+
+.quiz-mini__segments {
+  display: flex;
+  gap: 0.2em;
+  margin-bottom: 0.65em;
+}
+
+.quiz-mini__segments span {
+  flex: 1;
+  height: 0.42em;
+  border-radius: 999px;
+  background: var(--seg, #c8ff3e);
+}
+
+.quiz-mini__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.6em;
+  margin-bottom: 0.6em;
+}
+
+.quiz-mini__badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35em;
+  padding: 0.22em 0.55em 0.22em 0.35em;
+  border: 1.5px solid #171029;
+  border-radius: 999px;
+  background: #fff6e8;
+  font-family: var(--font-pixel);
+  font-size: 0.58em;
+  letter-spacing: 0.03em;
+  line-height: 1.2;
+  text-transform: uppercase;
+}
+
+.quiz-mini__badge::before {
+  content: "";
+  width: 0.8em;
+  height: 0.8em;
+  border: 1px solid #171029;
+  border-radius: 0.25em;
+  background: #26bde2;
+}
+
+.quiz-mini__count {
+  font-family: var(--font-pixel);
+  font-size: 0.58em;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: #564e6b;
+}
+
+.quiz-mini__question {
+  margin: 0 0 0.65em;
+  font-family: var(--font-body);
+  font-size: 1em;
+  font-weight: 700;
+  line-height: 1.25;
+  color: #171029;
+}
+
+.quiz-mini__options {
+  display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 10px;
-  width: min(190px, 100%);
-  transform: rotate(-3deg);
+  gap: 0.45em;
+}
+
+.quiz-mini__option {
+  display: flex;
+  align-items: center;
+  gap: 0.4em;
+  min-width: 0;
+  padding: 0.28em 0.45em;
+  border: 1.5px solid #171029;
+  border-radius: 6px;
+  background: #fff6e8;
+  box-shadow: 2px 2px 0 #171029;
+  font-family: var(--font-body);
+  font-size: 0.82em;
+  font-weight: 600;
+  line-height: 1.15;
+  white-space: nowrap;
+}
+
+.quiz-mini__option b {
+  display: grid;
+  place-items: center;
+  flex: 0 0 auto;
+  width: 2.2em;
+  height: 2.2em;
+  border-radius: 4px;
+  background: #171029;
+  color: #c8ff3e;
+  font-family: var(--font-pixel);
+  font-size: 0.72em;
+}
+
+.quiz-mini__option--ok {
+  background: #c8ff3e;
+}
+
+.quiz-mini__option--ok b {
+  color: #fff6e8;
+}
+
+.quiz-mini__option--ok i {
+  margin-left: auto;
+  font-style: normal;
+  font-size: 0.95em;
+  font-weight: 800;
+  line-height: 1;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .hubcard--play:hover .hubcard__mini,
+  .hubcard--play:focus-within .hubcard__mini {
+    transform: rotate(-1deg) scale(1.025);
+  }
+
+  .hubcard--play:hover .quiz-mini,
+  .hubcard--play:focus-within .quiz-mini {
+    transform: rotate(0.5deg) scale(1.025);
+  }
+
+  .hubcard--play:hover .faucet-mini,
+  .hubcard--play:focus-within .faucet-mini {
+    transform: scale(1.03);
+  }
+
+  .hubcard--play:hover .btn-arcade,
+  .hubcard--play:focus-within .btn-arcade {
+    background: var(--violet);
+    color: #fff6e8;
+    transform: translate(-3px, -3px);
+    box-shadow: 10px 10px 0 var(--arcade-shadow);
+  }
+
+  .hubcard--play:hover .btn-arcade .btn-arcade__icon,
+  .hubcard--play:focus-within .btn-arcade .btn-arcade__icon {
+    background: var(--lime);
+    color: #171029;
+  }
 }
 
 .hubcard__body {
@@ -346,8 +612,12 @@
 .hubcard__meta {
   display: flex;
   flex-wrap: wrap;
-  gap: 6px;
+  gap: 5px;
   margin-bottom: 4px;
+}
+
+.hubcard__meta .chip {
+  padding: 4px 8px;
 }
 
 .chip {
@@ -376,9 +646,19 @@
   color: var(--muted);
 }
 
-.hubcard__body .btn {
+.hubcard__body .btn,
+.hubcard__body .btn-arcade {
   margin-top: auto;
   align-self: flex-start;
+}
+
+.section--hub {
+  min-height: 0;
+  padding: clamp(32px, 4vw, 52px) 0 clamp(44px, 5vw, 64px);
+}
+
+.section--hub .section-head {
+  margin-bottom: clamp(24px, 3vw, 40px);
 }
 
 .hubcard--soon .hubcard__body p {
@@ -1383,8 +1663,16 @@ body.is-locked {
 @media (prefers-reduced-motion: reduce) {
   .flip__inner,
   .hubcard--play,
+  .hubcard__mini,
+  .quiz-mini,
+  .faucet-mini,
   .flip:not(.is-flipped):not(.is-matched):hover .flip__face--back {
     transition: none;
+    transform: none;
+  }
+
+  .hubcard--play:hover,
+  .hubcard--play:focus-within {
     transform: none;
   }
 
@@ -1412,8 +1700,9 @@ body.is-locked {
 
 .faucet-mini {
   display: block;
-  width: min(280px, 100%);
+  width: 76cqw;
   height: auto;
+  transition: transform 0.2s var(--ease);
 }
 
 .faucet-stage {

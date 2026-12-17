@@ -18,7 +18,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bungee&family=Silkscreen:wght@400;700&family=Sora:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/css/styles.css?v=20261214b">
-<link rel="stylesheet" href="assets/css/arcade.css?v=20261214c">
+<link rel="stylesheet" href="assets/css/arcade.css?v=20261217a">
 </head>
 <body>
 <a class="skip-link" href="#contenido">Saltar al contenido</a>
@@ -39,7 +39,7 @@
       <a href="colabora.html">Colabora</a>
       <a href="noticias.html">Noticias</a>
       <a href="contacto.html">Contacto</a>
-      <a class="nav-play" href="juegos.html?v=20261213q" aria-current="page"><svg class="nav-play__icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M8.5 5.2v13.6L20 12Z"/></svg>Juegos</a>
+      <a class="nav-play" href="juegos.html?v=20261217a" aria-current="page"><svg class="nav-play__icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M8.5 5.2v13.6L20 12Z"/></svg>Juegos</a>
     </nav>
     <a class="btn site-header__cta" href="colabora.html">Contratar</a>
     <button class="theme-toggle" type="button" aria-label="Activar modo claro" aria-pressed="true" data-theme-toggle>
@@ -58,7 +58,7 @@
         <h1>Arcade web</h1>
         <p class="lead">Juegos de navegador sobre reciclaje y ODS que se abren sin instalar nada. Se juegan con el dedo o con el teclado, en cualquier pantalla, y se pueden poner a pantalla completa.</p>
         <div class="btn-row">
-          <a class="btn-arcade" href="#recicla-match">
+          <a class="btn-arcade" href="#juegos">
             <span class="btn-arcade__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor" focusable="false"><path d="M8.5 5.2v13.6L20 12Z"/></svg></span>
             <span class="btn-arcade__label">Jugar ahora</span>
           </a>
@@ -85,7 +85,157 @@
     </div>
   </section>
 
+  <section class="section section--hub" id="juegos">
+    <div class="wrap">
+      <div class="section-head">
+        <div class="section-head__text">
+          <h2>Elige un juego</h2>
+          <p class="lead">Tres juegos de navegador sobre reciclaje, agua y ODS. Toca una tarjeta para ir directo a ese juego: se abren sin instalar nada y se juegan en menos de dos minutos.</p>
+        </div>
+      </div>
 
+      <ul class="arcade-hub">
+        <li class="hubcard hubcard--play">
+          <a class="hubcard__link" href="#recicla-match">
+            <div class="hubcard__visual" aria-hidden="true">
+              <div class="hubcard__mini">
+                <div class="mini-card mini-card--matched"><span class="mini-card__emoji">🧴</span></div>
+                <div class="mini-card mini-card--bin mini-card--yellow mini-card--matched">
+                  <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M11 15h26l-2.4 22.2a4 4 0 0 1-4 3.6h-13.2a4 4 0 0 1-4-3.6Z"/><path d="M8 15h32"/><path d="M20 15V10a3 3 0 0 1 3-3h2a3 3 0 0 1 3 3v5"/><path d="M20 22v11"/><path d="M28 22v11"/></svg>
+                </div>
+                <div class="mini-card mini-card--back">DAKARA</div>
+                <div class="mini-card mini-card--matched"><span class="mini-card__emoji">📰</span></div>
+                <div class="mini-card mini-card--bin mini-card--blue mini-card--matched">
+                  <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M11 15h26l-2.4 22.2a4 4 0 0 1-4 3.6h-13.2a4 4 0 0 1-4-3.6Z"/><path d="M8 15h32"/><path d="M20 15V10a3 3 0 0 1 3-3h2a3 3 0 0 1 3 3v5"/><path d="M20 22v11"/><path d="M28 22v11"/></svg>
+                </div>
+                <div class="mini-card mini-card--back">DAKARA</div>
+              </div>
+            </div>
+            <div class="hubcard__body">
+              <div class="hubcard__meta">
+                <span class="chip chip--lime">Disponible</span>
+                <span class="chip">4 niveles</span>
+                <span class="chip">Memoria</span>
+              </div>
+              <h3>Recicla Match</h3>
+              <p>Memoria de residuos: levanta dos cartas y empareja cada residuo con su contenedor. Cuatro niveles, del tablero corto al que se juega a ciegas.</p>
+              <span class="btn-arcade btn-arcade--sm hubcard__cta">
+                <span class="btn-arcade__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor" focusable="false"><path d="M8.5 5.2v13.6L20 12Z"/></svg></span>
+                <span class="btn-arcade__label">Jugar ahora</span>
+              </span>
+            </div>
+          </a>
+        </li>
+
+        <li class="hubcard hubcard--play">
+          <a class="hubcard__link" href="#cierra-el-grifo">
+            <div class="hubcard__visual hubcard__visual--water" aria-hidden="true">
+              <svg class="faucet-mini" viewBox="0 0 240 140" fill="none" role="presentation">
+                <g stroke="#f7f3e6" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+                  <g transform="translate(30 16)">
+                    <path d="M0 4h18v10H0z" fill="#f7f3e6" fill-opacity=".12"/>
+                    <path d="M5 14h8v16H5z"/>
+                    <path d="M0 30h18l-2 9H2z" fill="#f7f3e6" fill-opacity=".16"/>
+                    <path d="M5 39h8v8H5z"/>
+                    <path d="M2 47h14"/>
+                    <path d="M9 30h15" stroke="#c8ff3e" stroke-width="5"/>
+                  </g>
+                  <g transform="translate(90 16)">
+                    <path d="M0 4h18v10H0z" fill="#f7f3e6" fill-opacity=".12"/>
+                    <path d="M5 14h8v16H5z"/>
+                    <path d="M0 30h18l-2 9H2z" fill="#f7f3e6" fill-opacity=".16"/>
+                    <path d="M5 39h8v8H5z"/>
+                    <path d="M2 47h14"/>
+                    <path d="M9 30l10-12" stroke="#ff6b5e" stroke-width="5"/>
+                  </g>
+                  <g transform="translate(150 16)">
+                    <path d="M0 4h18v10H0z" fill="#f7f3e6" fill-opacity=".12"/>
+                    <path d="M5 14h8v16H5z"/>
+                    <path d="M0 30h18l-2 9H2z" fill="#f7f3e6" fill-opacity=".16"/>
+                    <path d="M5 39h8v8H5z"/>
+                    <path d="M2 47h14"/>
+                    <path d="M9 30h15" stroke="#c8ff3e" stroke-width="5"/>
+                  </g>
+                  <g transform="translate(195 16)">
+                    <path d="M0 4h18v10H0z" fill="#f7f3e6" fill-opacity=".12"/>
+                    <path d="M5 14h8v16H5z"/>
+                    <path d="M0 30h18l-2 9H2z" fill="#f7f3e6" fill-opacity=".16"/>
+                    <path d="M5 39h8v8H5z"/>
+                    <path d="M2 47h14"/>
+                    <path d="M9 30l10-12" stroke="#ff6b5e" stroke-width="5"/>
+                  </g>
+                </g>
+                <path d="M0 98 Q20 90 40 98 T80 98 T120 98 T160 98 T200 98 T240 98 V140 H0Z" fill="#2f7cf6"/>
+                <path d="M0 98 Q20 90 40 98 T80 98 T120 98 T160 98 T200 98 T240 98" stroke="#9ff0ff" stroke-width="3"/>
+                <path d="M99 42v52" stroke="#a9f3ff" stroke-width="3" stroke-dasharray="2 8" stroke-linecap="round"/>
+                <path d="M204 42v52" stroke="#a9f3ff" stroke-width="3" stroke-dasharray="2 8" stroke-linecap="round"/>
+              </svg>
+            </div>
+            <div class="hubcard__body">
+              <div class="hubcard__meta">
+                <span class="chip chip--lime">Disponible</span>
+                <span class="chip">Reflejos</span>
+                <span class="chip">Giroscopio</span>
+              </div>
+              <h3>Cierra el Grifo</h3>
+              <p>Una cuadrícula de grifos se abre sola y el agua no deja de subir. Ciérralos antes de que la pantalla se inunde: cada vez van más rápido.</p>
+              <span class="btn-arcade btn-arcade--sm hubcard__cta">
+                <span class="btn-arcade__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor" focusable="false"><path d="M8.5 5.2v13.6L20 12Z"/></svg></span>
+                <span class="btn-arcade__label">Jugar ahora</span>
+              </span>
+            </div>
+          </a>
+        </li>
+
+        <li class="hubcard hubcard--play">
+          <a class="hubcard__link" href="#reto-verde">
+            <div class="hubcard__visual hubcard__visual--quiz" aria-hidden="true">
+              <div class="quiz-mini">
+                <div class="quiz-mini__segments">
+                  <span style="--seg:#e5243b"></span>
+                  <span style="--seg:#dda63a"></span>
+                  <span style="--seg:#4c9f38"></span>
+                  <span style="--seg:#c5192d"></span>
+                  <span style="--seg:#ff3a21"></span>
+                  <span style="--seg:#26bde2"></span>
+                  <span style="--seg:#fcc30b"></span>
+                  <span style="--seg:#a21942"></span>
+                  <span style="--seg:#fd6925"></span>
+                  <span style="--seg:#dd1367"></span>
+                  <span style="--seg:#fd9d24"></span>
+                  <span style="--seg:#bf8b2e"></span>
+                </div>
+                <div class="quiz-mini__head">
+                  <span class="quiz-mini__badge">ODS 6</span>
+                  <span class="quiz-mini__count">Pregunta 3/12</span>
+                </div>
+                <p class="quiz-mini__question">¿Qué porcentaje del mundo tiene agua potable segura?</p>
+                <div class="quiz-mini__options">
+                  <span class="quiz-mini__option"><b>A</b>54 %</span>
+                  <span class="quiz-mini__option"><b>B</b>64 %</span>
+                  <span class="quiz-mini__option"><b>C</b>94 %</span>
+                  <span class="quiz-mini__option quiz-mini__option--ok"><b>D</b>74 %<i>✓</i></span>
+                </div>
+              </div>
+            </div>
+            <div class="hubcard__body">
+              <div class="hubcard__meta">
+                <span class="chip chip--lime">Disponible</span>
+                <span class="chip">5 packs</span>
+                <span class="chip">24 preguntas</span>
+              </div>
+              <h3>Reto Verde</h3>
+              <p>Cuestionario sobre los ODS: elige un pack, responde una pregunta por turno y descubre la curiosidad que hay detrás de cada dato.</p>
+              <span class="btn-arcade btn-arcade--sm hubcard__cta">
+                <span class="btn-arcade__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor" focusable="false"><path d="M8.5 5.2v13.6L20 12Z"/></svg></span>
+                <span class="btn-arcade__label">Jugar ahora</span>
+              </span>
+            </div>
+          </a>
+        </li>
+      </ul>
+    </div>
+  </section>
 
   <section class="section section--paper2" id="recicla-match">
     <div class="wrap">
@@ -263,7 +413,7 @@
                 <p class="game__hint" data-fg-end-best></p>
                 <div class="btn-row">
                   <button class="btn" type="button" data-fg-again>Otra vez</button>
-                  <a class="btn btn--ghost" href="#recicla-match">Ver más juegos</a>
+                  <a class="btn btn--ghost" href="#juegos">Ver más juegos</a>
                 </div>
               </div>
             </div>
@@ -468,7 +618,7 @@
         <div><h3>Empresa</h3><ul><li><a href="empresa.html">Quiénes somos</a></li><li><a href="empresa.html#equipo">Equipo</a></li><li><a href="noticias.html">Noticias</a></li><li><a href="contacto.html">Contacto</a></li></ul></div>
         <div><h3>Campañas</h3><ul><li><a href="gamejams.html">Game Jams</a></li>
             <li><a href="ediciones.html">Ediciones pasadas</a></li><li><a href="campanas.html#recicla">Recicla y Gana</a></li><li><a href="campanas.html#ecoarcade">Eco-Arcade</a></li><li><a href="campanas.html#desperdicio">No Desperdicies</a></li></ul></div>
-        <div><h3>Juega</h3><ul><li><a href="juegos.html?v=20261214c">Arcade web</a></li><li><a href="juegos.html?v=20261214c#recicla-match">Recicla Match</a></li><li><a href="juegos.html?v=20261214c#cierra-el-grifo">Cierra el Grifo</a></li><li><a href="juegos.html?v=20261214c#reto-verde">Reto Verde</a></li><li><a href="juegos.html?v=20261214c#proximamente">Próximamente</a></li></ul></div>
+        <div><h3>Juega</h3><ul><li><a href="juegos.html?v=20261217a">Arcade web</a></li><li><a href="juegos.html?v=20261217a#recicla-match">Recicla Match</a></li><li><a href="juegos.html?v=20261217a#cierra-el-grifo">Cierra el Grifo</a></li><li><a href="juegos.html?v=20261217a#reto-verde">Reto Verde</a></li><li><a href="juegos.html?v=20261217a#proximamente">Próximamente</a></li></ul></div>
       </nav>
       </div>
     </div>
