@@ -1251,14 +1251,15 @@
     var crashT = opts.crashT || 0;
     var i;
 
-    // Ciclo día/noche en bucle (28 s): fase 0 = amanecer, 0.25 = mediodía,
-    // 0.5 = atardecer, 0.75 = medianoche. La partida empieza a media mañana.
-    var phase = ((world.time / 28) + 0.14) % 1;
-    var night = clamp(((1 - Math.cos((phase - 0.25) * TAU)) / 2) * 1.6 - 0.3, 0, 1);
+    // Ciclo día/noche en bucle (48 s): fase 0 = amanecer, 0.25 = mediodía,
+    // 0.5 = atardecer, 0.75 = medianoche. La partida empieza por la mañana.
+    // El sol y la luna viajan de derecha a izquierda (al revés que el ciclista).
+    var phase = ((world.time / 48) + 0.18) % 1;
+    var night = clamp((1 - Math.cos((phase - 0.25) * TAU)) / 2, 0, 1);
     var sunU = phase < 0.5 ? phase / 0.5 : -1;
     var moonU = phase >= 0.5 ? (phase - 0.5) / 0.5 : -1;
     var arcX = function (u) {
-      return w * (0.1 + 0.8 * u);
+      return w * (0.9 - 0.8 * u);
     };
     var arcY = function (u) {
       return gy - 30 - 165 * 4 * u * (1 - u);
