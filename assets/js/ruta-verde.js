@@ -916,6 +916,34 @@
     stipple(ctx, cx - 2, cy + 0.5, 4.5, 2.6, 3, 9.7, INK, 0.55);
   }
 
+  /* Mata pequeña de primer plano, asomando por el borde inferior */
+  function drawFrontBush(ctx, x, bottomY, size, green, bloom, key) {
+    var r = size * 0.5;
+    var base = bottomY + 3;
+    canopyPath(ctx, x, base - r * 0.55, r);
+    ctx.fillStyle = css(mixRgb([120, 160, 158], [63, 187, 160], green));
+    ctx.fill();
+    inkLine(ctx, 1.5);
+    ctx.stroke();
+    ctx.fillStyle = "rgba(127, 227, 192, 0.85)";
+    ctx.beginPath();
+    ctx.arc(x - r * 0.22, base - r * 0.82, r * 0.36, 0, TAU);
+    ctx.fill();
+    inkLine(ctx, 1, 0.4);
+    ctx.beginPath();
+    ctx.arc(x - r * 0.15, base - r * 0.55, r * 0.44, Math.PI * 1.1, Math.PI * 1.75);
+    ctx.stroke();
+    stipple(ctx, x - r * 0.2, base - r * 0.85, r * 0.85, r * 0.5, 3, key * 3.3 + 0.7, INK, 0.45);
+    if (bloom > 0.3) drawBlossoms(ctx, x, base - r * 0.62, r * 1.15, 3, key * 6.1 + 2.3, bloom);
+    inkLine(ctx, 1.3, 0.8);
+    ctx.beginPath();
+    ctx.moveTo(x - r * 1.1, base);
+    ctx.quadraticCurveTo(x - r * 1.25, base - r * 0.35, x - r * 1.5, base - r * 0.55);
+    ctx.moveTo(x + r * 1.05, base);
+    ctx.quadraticCurveTo(x + r * 1.2, base - r * 0.4, x + r * 1.46, base - r * 0.48);
+    ctx.stroke();
+  }
+
   function drawLeg(ctx, hipX, hipY, pedal, color) {
     var kneeX = (hipX + pedal.x) / 2 + 5;
     var kneeY = (hipY + pedal.y) / 2 - 1;
@@ -1536,6 +1564,35 @@
       t: ambient,
       reduce: reduce
     });
+
+    // Arbustos pequeños de primer plano, asomando por la parte de abajo.
+    // Parallax algo más rápido y decisiones tomadas al entrar por la derecha.
+    var foff = scroll * 1.12;
+    if (!world.frontSlots) world.frontSlots = { pos: [20], spots: {}, first: 0 };
+    var frontSlots = world.frontSlots;
+    while (frontSlots.pos[frontSlots.pos.length - 1] < foff + w + 200) {
+      var flj = frontSlots.pos.length - 1;
+      frontSlots.pos.push(frontSlots.pos[flj] + 64 + hash(flj * 5.9 + 3.7) * 120);
+    }
+    while (frontSlots.first < frontSlots.pos.length - 1 && frontSlots.pos[frontSlots.first] < foff - 140) {
+      delete frontSlots.spots[frontSlots.first];
+      frontSlots.first += 1;
+    }
+    for (var fj = frontSlots.first; fj < frontSlots.pos.length; fj += 1) {
+      var fx = frontSlots.pos[fj] - foff;
+      if (fx > w + 60) break;
+      if (fx < -60) continue;
+      var fspot = frontSlots.spots[fj];
+      if (!fspot) {
+        fspot = {
+          on: hash(fj * 7.3 + 2.9) < clamp(0.35 + green * 0.3 + seedDrive * 0.35, 0, 0.95),
+          size: 11 + hash(fj * 3.1 + 6.2) * 11,
+          bloom: seedDrive
+        };
+        frontSlots.spots[fj] = fspot;
+      }
+      if (fspot.on) drawFrontBush(ctx, fx, h, fspot.size, green, fspot.bloom, fj * 1.9 + 13);
+    }
   }
 
   /* ---------------------------------------------------------------------
