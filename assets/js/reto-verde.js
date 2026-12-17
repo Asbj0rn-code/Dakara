@@ -8,6 +8,14 @@
   var root = document.querySelector("[data-quiz-game]");
   if (!root) return;
 
+  var fx = window.DAKARA_FX || {
+    play: function () {},
+    burst: function () {},
+    confetti: function () {},
+    callout: function () {},
+    trapFocus: function () {}
+  };
+
   var STORE_KEY = "dakara-reto-verde-best-v2";
   var LEGACY_KEY = "dakara-reto-verde-best-v1";
 
@@ -343,6 +351,14 @@
     progress: root.querySelector("[data-quiz-progress]"),
     score: root.querySelector("[data-quiz-score]"),
     best: root.querySelector("[data-quiz-best]"),
+    endRing: root.querySelector("[data-quiz-end-ring]"),
+    endRingText: root.querySelector("[data-quiz-end-ring-text]"),
+    reviewOpen: root.querySelector("[data-quiz-review-open]"),
+    review: root.querySelector("[data-quiz-review]"),
+    reviewTitle: root.querySelector("[data-quiz-review-title]"),
+    reviewList: root.querySelector("[data-quiz-review-list]"),
+    reviewBack: root.querySelector("[data-quiz-review-back]"),
+    reviewPacks: root.querySelector("[data-quiz-review-packs]"),
     track: root.querySelector("[data-quiz-track]"),
     status: root.querySelector("[data-quiz-status]"),
     fullscreen: root.querySelector("[data-quiz-fullscreen]"),
@@ -358,10 +374,24 @@
     index: 0,
     score: 0,
     answered: false,
-    playing: false
+    playing: false,
+    order: [],
+    optOrder: [0, 1, 2, 3],
+    wrong: [],
+    streak: 0
   };
   var best = readBest();
   var segments = [];
+
+  function shuffle(list) {
+    for (var i = list.length - 1; i > 0; i -= 1) {
+      var j = Math.floor(Math.random() * (i + 1));
+      var tmp = list[i];
+      list[i] = list[j];
+      list[j] = tmp;
+    }
+    return list;
+  }
 
   function packById(id) {
     for (var i = 0; i < PACKS.length; i += 1) {
@@ -374,9 +404,12 @@
     return packById(state.packId);
   }
 
+  function runIds() {
+    return state.order && state.order.length ? state.order : currentPack().ids;
+  }
+
   function currentQuestions() {
-    var pack = currentPack();
-    return pack.ids.map(function (id) {
+    return runIds().map(function (id) {
       return QUESTIONS[id];
     });
   }
@@ -474,6 +507,7 @@
 
   function selectPack(id) {
     state.packId = packById(id).id;
+    state.order = [];
     paintPacks();
     paintBest();
     if (!state.playing) {
@@ -484,10 +518,10 @@
 
   function buildTrack() {
     if (!els.track) return;
-    var pack = currentPack();
+    var ids = runIds();
     var html = "";
-    for (var i = 0; i < pack.ids.length; i += 1) {
-      var item = QUESTIONS[pack.ids[i]];
+    for (var i = 0; i < ids.length; i += 1) {
+      var item = QUESTIONS[ids[i]];
       html += '<span class="quiz-seg" style="--seg:' + item.color + '"></span>';
     }
     els.track.innerHTML = html;
@@ -513,6 +547,12 @@
     var total = questions.length;
     var pack = currentPack();
     state.answered = false;
+    var optOrder = shuffle(
+      item.options.map(function (_, index) {
+        return index;
+      })
+    );
+    state.optOrder = optOrder;
 
     els.stage.style.setProperty("--quiz-accent", item.color);
     if (els.goal) {
@@ -527,9 +567,9 @@
     var html = "";
     for (var i = 0; i < item.options.length; i += 1) {
       html +=
-        '<button class="quiz-option" type="button" data-quiz-option="' + i + '">' +
+        '<button class="quiz-option" type="button" data-quiz-option="' + i + '" style="--opt-i:' + i + '">' +
         '<span class="quiz-option__key" aria-hidden="true">' + LETTERS[i] + "</span>" +
-        '<span class="quiz-option__text">' + item.options[i] + "</span>" +
+        '<span class="quiz-option__text">' + item.options[optOrder[i]] + "</span>" +
         '<span class="quiz-option__mark" aria-hidden="true"></span>' +
         "</button>";
     }
@@ -539,6 +579,13 @@
         choose(Number(btn.getAttribute("data-quiz-option")));
       });
     });
+
+    var card = els.stage.querySelector(".quiz-card");
+    if (card && !reduceMotion) {
+      card.classList.remove("is-entering");
+      void card.offsetWidth;
+      card.classList.add("is-entering");
+    }
 
     if (els.fact) els.fact.hidden = true;
     if (els.next) {
@@ -557,16 +604,18 @@
     if (!state.playing || state.answered) return;
     var questions = currentQuestions();
     var item = questions[state.index];
+    var order = state.optOrder;
     state.answered = true;
-    var correct = picked === item.correct;
+    var correct = order[picked] === item.correct;
     if (correct) state.score += 1;
+    state.streak = correct ? state.streak + 1 : 0;
 
     var buttons = els.options.querySelectorAll(".quiz-option");
-    Array.prototype.forEach.call(buttons, function (btn) {
-      var idx = Number(btn.getAttribute("data-quiz-option"));
+    Array.prototype.forEach.call(buttons, function (btn, idx) {
+      var original = order[idx];
       btn.disabled = true;
       var mark = btn.querySelector(".quiz-option__mark");
-      if (idx === item.correct) {
+      if (original === item.correct) {
         btn.classList.add("is-correct");
         if (mark) mark.textContent = "✓";
       } else if (idx === picked) {
@@ -577,8 +626,35 @@
       }
     });
 
+    if (!correct) {
+      state.wrong.push({
+        id: runIds()[state.index],
+        question: item.question,
+        correct: item.options[item.correct],
+        fact: item.fact,
+        source: item.source
+      });
+    }
+
     if (segments[state.index]) {
       segments[state.index].classList.add(correct ? "is-correct" : "is-wrong");
+    }
+
+    if (correct) {
+      fx.play("correct");
+      var chosenBtn = buttons[picked];
+      if (chosenBtn) {
+        var rect = chosenBtn.getBoundingClientRect();
+        fx.burst(els.stage, rect.left + rect.width / 2, rect.top + rect.height / 2, {
+          colors: [item.color, "#c8ff3e", "#fff6e8"],
+          count: 18
+        });
+      }
+      if (state.streak >= 2) {
+        fx.callout(els.stage, "¡Racha ×" + state.streak + "!", { color: item.color, top: 16 });
+      }
+    } else {
+      fx.play("wrong");
     }
 
     if (els.factText) els.factText.textContent = item.fact;
@@ -588,7 +664,7 @@
     paintScore();
     announce(
       correct
-        ? "¡Correcto! Sumas un acierto."
+        ? "¡Correcto! Sumas un acierto." + (state.streak >= 2 ? " Racha de " + state.streak + "." : "")
         : "Incorrecto. La respuesta correcta es «" + item.options[item.correct] + "»."
     );
 
@@ -607,10 +683,11 @@
   }
 
   function starsFor(score, total) {
-    var earned = Math.round((score / total) * 3);
+    var ratio = total > 0 ? score / total : 0;
+    var earned = ratio === 1 ? 3 : ratio >= 0.75 ? 2 : ratio >= 0.5 ? 1 : 0;
     var out = "";
     for (var i = 0; i < 3; i += 1) {
-      out += i < earned ? "★" : '<span class="is-off">★</span>';
+      out += '<span class="' + (i < earned ? "" : "is-off") + '">★</span>';
     }
     return out;
   }
@@ -649,6 +726,14 @@
         : "Récord de «" + pack.name + "»: " + bestFor(pack) + " de " + total + ".";
     }
 
+    if (els.endRing) {
+      els.endRing.style.setProperty("--ratio", String(ratio));
+      els.endRing.style.setProperty("--ring-color", (pack.colors && pack.colors[0]) || "#c8ff3e");
+    }
+    if (els.endRingText) els.endRingText.textContent = Math.round(ratio * 100) + "%";
+    if (els.reviewOpen) els.reviewOpen.hidden = state.wrong.length === 0;
+    if (els.review) els.review.hidden = true;
+
     if (els.play) els.play.hidden = true;
     if (els.end) els.end.hidden = false;
     paintScore();
@@ -656,6 +741,8 @@
     paintTrack();
     announce("Fin del pack " + pack.name + ". " + state.score + " de " + total + " aciertos.");
     if (els.again) els.again.focus({ preventScroll: true });
+    fx.play("win");
+    fx.confetti(els.stage, { colors: pack.colors });
   }
 
   function startGame() {
@@ -663,10 +750,15 @@
     state.score = 0;
     state.answered = false;
     state.playing = true;
+    state.order = shuffle(currentPack().ids.slice());
+    state.optOrder = [0, 1, 2, 3];
+    state.wrong = [];
+    state.streak = 0;
 
     buildTrack();
     if (els.start) els.start.hidden = true;
     if (els.end) els.end.hidden = true;
+    if (els.review) els.review.hidden = true;
     if (els.play) els.play.hidden = false;
     paintBest();
     renderQuestion();
@@ -677,10 +769,15 @@
     state.index = 0;
     state.score = 0;
     state.answered = false;
+    state.order = [];
+    state.wrong = [];
+    state.streak = 0;
     buildTrack();
     if (els.play) els.play.hidden = true;
     if (els.end) els.end.hidden = true;
+    if (els.review) els.review.hidden = true;
     if (els.start) els.start.hidden = false;
+    els.stage.style.removeProperty("--quiz-accent");
     paintPacks();
     paintScore();
     paintBest();
@@ -688,6 +785,60 @@
     announce("Elige un pack de preguntas.");
     var selected = els.packs && els.packs.querySelector('[aria-pressed="true"]');
     if (selected) selected.focus({ preventScroll: true });
+  }
+
+  function openReview() {
+    if (!els.review) return;
+    if (els.reviewList) {
+      els.reviewList.innerHTML = "";
+      state.wrong.forEach(function (item, index) {
+        var li = document.createElement("li");
+        li.className = "quiz-review__item";
+        var num = document.createElement("span");
+        num.className = "quiz-review__num";
+        num.setAttribute("aria-hidden", "true");
+        num.textContent = String(index + 1);
+        var q = document.createElement("p");
+        q.className = "quiz-review__q";
+        q.textContent = item.question;
+        var a = document.createElement("p");
+        a.className = "quiz-review__a";
+        var tag = document.createElement("span");
+        tag.textContent = "Respuesta correcta";
+        var b = document.createElement("b");
+        b.textContent = item.correct;
+        a.appendChild(tag);
+        a.appendChild(b);
+        var fact = document.createElement("p");
+        fact.className = "quiz-review__fact";
+        fact.textContent = item.fact;
+        var src = document.createElement("p");
+        src.className = "quiz-review__src";
+        src.textContent = "Fuente: " + item.source;
+        li.appendChild(num);
+        li.appendChild(q);
+        li.appendChild(a);
+        li.appendChild(fact);
+        li.appendChild(src);
+        els.reviewList.appendChild(li);
+      });
+    }
+    if (els.reviewTitle) {
+      els.reviewTitle.textContent =
+        "Falladas: " + state.wrong.length + " de " + totalFor(currentPack());
+    }
+    if (els.end) els.end.hidden = true;
+    els.review.hidden = false;
+    fx.play("click");
+    if (els.reviewBack) els.reviewBack.focus({ preventScroll: true });
+  }
+
+  function closeReview() {
+    if (!els.review) return;
+    els.review.hidden = true;
+    if (els.end) els.end.hidden = false;
+    if (els.reviewOpen && !els.reviewOpen.hidden) els.reviewOpen.focus({ preventScroll: true });
+    else if (els.again) els.again.focus({ preventScroll: true });
   }
 
   /* ---------------------------------------------------------------------
@@ -801,6 +952,9 @@
   if (els.begin) els.begin.addEventListener("click", startGame);
   if (els.again) els.again.addEventListener("click", startGame);
   if (els.next) els.next.addEventListener("click", nextQuestion);
+  if (els.reviewOpen) els.reviewOpen.addEventListener("click", openReview);
+  if (els.reviewBack) els.reviewBack.addEventListener("click", closeReview);
+  if (els.reviewPacks) els.reviewPacks.addEventListener("click", showIntro);
   packsButtons.forEach(function (btn) {
     btn.addEventListener("click", showIntro);
   });
@@ -821,6 +975,14 @@
       return;
     }
     if (nativeFullscreen()) exitFullscreen();
+  });
+  document.addEventListener("keydown", function (event) {
+    if (event.key !== "Tab") return;
+    var box = null;
+    if (els.review && !els.review.hidden) box = els.review.querySelector('[role="dialog"]');
+    else if (els.end && !els.end.hidden) box = els.end.querySelector('[role="dialog"]');
+    else if (els.start && !els.start.hidden) box = els.start.querySelector('[role="dialog"]');
+    if (box) fx.trapFocus(box, event);
   });
   document.addEventListener("keydown", onKeyDown);
 

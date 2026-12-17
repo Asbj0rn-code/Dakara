@@ -3096,5 +3096,224 @@ html[data-theme="dark"] .level-chip .level-chip__stars {
   }
 }
 
+/* ==========================================================================
+   Reto Verde — barajado, repaso, anillo y animaciones de pregunta
+   ========================================================================== */
+.quiz-card.is-entering {
+  animation: quiz-card-in 0.34s cubic-bezier(0.2, 0.8, 0.3, 1) both;
+}
+
+.quiz-card.is-entering .quiz-question,
+.quiz-card.is-entering .quiz-option {
+  animation: quiz-option-in 0.34s cubic-bezier(0.2, 0.8, 0.3, 1) both;
+}
+
+.quiz-card.is-entering .quiz-option {
+  animation-delay: calc(var(--opt-i, 0) * 48ms);
+}
+
+@keyframes quiz-card-in {
+  0% {
+    transform: translateY(8px) scale(0.992);
+    opacity: 0.6;
+  }
+  100% {
+    transform: translateY(0) scale(1);
+    opacity: 1;
+  }
+}
+
+@keyframes quiz-option-in {
+  0% {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.quiz-end__ring {
+  --ratio: 0;
+  --ring-color: var(--lime);
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 104px;
+  height: 104px;
+  margin: 10px auto 4px;
+  border-radius: 50%;
+  background: conic-gradient(
+    var(--ring-color) calc(var(--ratio) * 1turn),
+    rgba(23, 16, 41, 0.14) 0
+  );
+  animation: quiz-ring-in 0.5s cubic-bezier(0.2, 0.8, 0.3, 1) both;
+}
+
+.quiz-end__ring::before {
+  content: "";
+  position: absolute;
+  inset: 9px;
+  border-radius: 50%;
+  background: var(--surface);
+  box-shadow: inset 0 0 0 2px var(--line);
+}
+
+.quiz-end__ring-num {
+  position: relative;
+  z-index: 1;
+  font-family: var(--font-display);
+  font-size: 1.45rem;
+  line-height: 1;
+  color: var(--ink);
+}
+
+@keyframes quiz-ring-in {
+  0% {
+    transform: scale(0.7) rotate(-40deg);
+    opacity: 0;
+  }
+  100% {
+    transform: scale(1) rotate(0);
+    opacity: 1;
+  }
+}
+
+.quiz-review__panel {
+  width: min(620px, 100%);
+  max-height: min(86%, 640px);
+  overflow-y: auto;
+  text-align: left;
+}
+
+.quiz-review__title {
+  margin: 0 0 6px;
+  font-family: var(--font-display);
+  font-size: clamp(1.25rem, 3vw, 1.6rem);
+  font-weight: 400;
+  line-height: 1.1;
+  text-transform: uppercase;
+}
+
+.quiz-review__lead {
+  margin: 0 0 12px;
+  color: var(--muted);
+  font-size: 0.88rem;
+  line-height: 1.5;
+}
+
+.quiz-review__list {
+  display: grid;
+  gap: 10px;
+  margin: 0 0 16px;
+  padding: 0;
+  list-style: none;
+}
+
+.quiz-review__item {
+  position: relative;
+  padding: 10px 12px 10px 40px;
+  border: 2px solid var(--line);
+  border-radius: 12px;
+  background: var(--paper-2);
+}
+
+.quiz-review__num {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  display: grid;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  border: 2px solid #171029;
+  border-radius: 7px;
+  background: var(--lime);
+  color: #171029;
+  font-family: var(--font-pixel);
+  font-size: 0.5rem;
+}
+
+.quiz-review__q {
+  margin: 0 0 6px;
+  font-family: var(--font-body);
+  font-size: 0.88rem;
+  font-weight: 700;
+  line-height: 1.4;
+  color: var(--ink);
+}
+
+.quiz-review__a {
+  margin: 0 0 6px;
+  font-size: 0.86rem;
+  line-height: 1.4;
+  color: var(--ink);
+}
+
+.quiz-review__a span {
+  display: block;
+  font-family: var(--font-pixel);
+  font-size: 0.46rem;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.quiz-review__a b {
+  display: inline-block;
+  padding: 1px 7px;
+  border-radius: 6px;
+  background: var(--lime);
+  color: #171029;
+  font-weight: 700;
+}
+
+.quiz-review__fact {
+  margin: 0 0 4px;
+  font-size: 0.8rem;
+  line-height: 1.5;
+  color: var(--muted);
+}
+
+.quiz-review__src {
+  margin: 0;
+  font-family: var(--font-pixel);
+  font-size: 0.46rem;
+  line-height: 1.5;
+  color: var(--muted);
+}
+
+.quiz-end__panel .btn-row {
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+@media (max-width: 640px) {
+  .quiz-review__panel {
+    max-height: 100%;
+    padding: 18px 14px;
+  }
+
+  .quiz-end__ring {
+    width: 88px;
+    height: 88px;
+  }
+
+  .quiz-end__ring-num {
+    font-size: 1.2rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .quiz-card.is-entering,
+  .quiz-card.is-entering .quiz-question,
+  .quiz-card.is-entering .quiz-option,
+  .quiz-end__ring {
+    animation: none;
+  }
+}
+
+
 
 

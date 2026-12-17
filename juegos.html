@@ -18,7 +18,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bungee&family=Silkscreen:wght@400;700&family=Sora:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/css/styles.css?v=20261214b">
-<link rel="stylesheet" href="assets/css/arcade.css?v=20261217c">
+<link rel="stylesheet" href="assets/css/arcade.css?v=20261217d">
 </head>
 <body>
 <a class="skip-link" href="#contenido">Saltar al contenido</a>
@@ -509,7 +509,7 @@
             <span class="quiz-orb quiz-orb--b" aria-hidden="true"></span>
 
             <div class="win quiz-intro" data-quiz-start>
-              <div class="win__panel quiz-intro__panel" role="dialog" aria-labelledby="quiz-start-title">
+              <div class="win__panel quiz-intro__panel" role="dialog" aria-modal="true" aria-labelledby="quiz-start-title">
                 <p class="win__kicker">Cuestionario ODS · 5 packs</p>
                 <h4 class="quiz-intro__title" id="quiz-start-title">¿Cuánto sabes de los ODS?</h4>
                 <p class="quiz-intro__lead">Elige un pack, responde una pregunta por turno y descubre la curiosidad que hay detrás de cada dato.</p>
@@ -544,13 +544,30 @@
               <div class="win__panel quiz-end__panel" role="dialog" aria-modal="true" aria-labelledby="quiz-end-title">
                 <p class="win__kicker" data-quiz-end-kicker>Resultado final</p>
                 <h4 id="quiz-end-title" data-quiz-end-title></h4>
+                <div class="quiz-end__ring" data-quiz-end-ring aria-hidden="true">
+                  <span class="quiz-end__ring-num" data-quiz-end-ring-text>0%</span>
+                </div>
                 <p class="quiz-end__score"><b data-quiz-end-score>0</b><span data-quiz-end-total>/ 12 aciertos</span></p>
                 <p class="win__stars" data-quiz-end-stars aria-hidden="true"></p>
                 <p class="quiz-end__msg" data-quiz-end-msg></p>
                 <p class="game__hint" data-quiz-end-best></p>
                 <div class="btn-row">
                   <button class="btn" type="button" data-quiz-again>Jugar otra vez</button>
+                  <button class="btn btn--ghost" type="button" data-quiz-review-open hidden>Repasar falladas</button>
                   <button class="btn btn--ghost" type="button" data-quiz-packs-button>Elegir otro pack</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="win" data-quiz-review hidden>
+              <div class="win__panel quiz-review__panel" role="dialog" aria-modal="true" aria-labelledby="quiz-review-title">
+                <p class="win__kicker">Repaso del pack</p>
+                <h4 class="quiz-review__title" id="quiz-review-title" data-quiz-review-title>Preguntas falladas</h4>
+                <p class="quiz-review__lead">Estas son las que se te escaparon. La respuesta correcta y su curiosidad quedan aquí para el próximo intento.</p>
+                <ol class="quiz-review__list" data-quiz-review-list></ol>
+                <div class="btn-row">
+                  <button class="btn" type="button" data-quiz-review-back>Volver al resultado</button>
+                  <button class="btn btn--ghost" type="button" data-quiz-review-packs>Elegir otro pack</button>
                 </div>
               </div>
             </div>
@@ -655,7 +672,7 @@
 <script src="assets/js/arcade-fx.js?v=20261217b" defer></script>
 <script src="assets/js/arcade.js?v=20261217b" defer></script>
 <script src="assets/js/grifos.js?v=20261217c" defer></script>
-<script src="assets/js/reto-verde.js?v=20261214c" defer></script>
+<script src="assets/js/reto-verde.js?v=20261217e" defer></script>
 <script>
 window.addEventListener("load", function () {
   if (window.getComputedStyle(document.body).backgroundColor === "rgba(0, 0, 0, 0)") {
