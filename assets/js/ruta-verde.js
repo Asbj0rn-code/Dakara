@@ -34,7 +34,7 @@
   var OBSTACLES = {
     cono: { w: 18, h: 26, fly: 0 },
     charco: { w: 44, h: 8, fly: 0 },
-    auto: { w: 58, h: 30, fly: 0 },
+    auto: { w: 92, h: 46, fly: 0 },
     paloma: { w: 32, h: 22, fly: 46 }
   };
 
@@ -128,7 +128,7 @@
     world.obstacles.push({ type: chosen, x: spawnX, w: def.w, h: def.h, fly: def.fly, seed: world.dist });
     world.lastType = chosen;
     var base = 1.28 - (world.factor - CFG.BASE_FACTOR) * 0.35;
-    if (chosen === "auto") base += 0.08;
+    if (chosen === "auto") base += 0.14;
     world.spawnIn = base + world.rng() * 0.75;
   }
 
@@ -857,7 +857,7 @@
     var x = o.x;
     var baseY = gy + 2;
     var k;
-    obstacleHalo(ctx, x + o.w / 2, baseY - 16, 48);
+    obstacleHalo(ctx, x + o.w / 2, baseY - 22, Math.max(54, o.w * 0.72));
     if (green < 0.96) {
       var smokeA = 0.7 * (1 - green * 0.6);
       for (k = 0; k < 3; k += 1) {
@@ -877,11 +877,12 @@
     }
     groundHatch(ctx, x + o.w / 2, gy, o.w + 4, 0.7);
 
-    // Coche muy levemente más grande (6 %), manteniendo su base en el suelo
+    // Coche dibujado a partir de su diseño base de 58 uds, escalado a o.w
+    // (su base queda apoyada en el suelo)
     ctx.save();
-    ctx.translate(x + o.w / 2, baseY);
-    ctx.scale(1.06, 1.06);
-    ctx.translate(-(x + o.w / 2), -baseY);
+    ctx.translate(x, baseY);
+    ctx.scale(o.w / 58, o.w / 58);
+    ctx.translate(-x, -baseY);
     inkLine(ctx, 2.3);
     ctx.beginPath();
     ctx.moveTo(x + 4, baseY - 5);
