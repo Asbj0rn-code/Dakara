@@ -1603,6 +1603,27 @@
       reduce: reduce
     });
 
+    // Aviso flotante «¡+1 árbol!» dibujado en el lienzo (sin nodos DOM)
+    var floaterList = opts.floaters;
+    if (floaterList && floaterList.length) {
+      ctx.save();
+      ctx.textAlign = "center";
+      ctx.textBaseline = "middle";
+      ctx.font = '700 19px Bungee, "Sora", sans-serif';
+      ctx.lineJoin = "round";
+      for (var fli = 0; fli < floaterList.length; fli += 1) {
+        var fl = floaterList[fli];
+        ctx.globalAlpha = Math.max(0, Math.min(1, fl.life / (fl.max * 0.35)));
+        var fly = gy - fl.h;
+        ctx.lineWidth = 5.5;
+        ctx.strokeStyle = INK;
+        ctx.strokeText(fl.text, fl.x, fly);
+        ctx.fillStyle = "#c8ff3e";
+        ctx.fillText(fl.text, fl.x, fly);
+      }
+      ctx.restore();
+    }
+
     // Chispas de semillas y árboles, dibujadas en el propio lienzo
     var sparkList = opts.sparks;
     if (sparkList && sparkList.length) {
@@ -1726,6 +1747,7 @@
     var crashT = 0;
     var endTimeout = 0;
     var sparks = [];
+    var floaters = [];
     var best = readBest();
 
     function readBest() {
@@ -1810,10 +1832,12 @@
       view.w = cssW / scale;
       view.h = cssH / scale;
       view.groundY = view.h - CFG.ROAD_H;
-      canvas.width = Math.max(1, Math.round(cssW * dpr));
-      canvas.height = Math.max(1, Math.round(cssH * dpr));
+      var pw = Math.max(1, Math.round(cssW * dpr));
+      var ph = Math.max(1, Math.round(cssH * dpr));
+      if (canvas.width !== pw) canvas.width = pw;
+      if (canvas.height !== ph) canvas.height = ph;
       world.width = view.w;
-      if (state !== "playing") render(world, view, ambient, { crashT: crashT, reduceMotion: reduceMotion, sparks: sparks });
+      if (state !== "playing") render(world, view, ambient, { crashT: crashT, reduceMotion: reduceMotion, sparks: sparks, floaters: floaters });
     }
 
     /* Chispas del propio lienzo del juego: evita crear un canvas extra de
@@ -1850,7 +1874,7 @@
           vibrate(12);
         } else if (ev.type === "tree") {
           fx.play("hint");
-          fx.callout(rootEl, "¡+1 árbol!", { color: "#c8ff3e", top: 24 });
+          floaters.push({ text: "¡+1 árbol!", x: CFG.PLAYER_X, h: 150, life: 0.95, max: 0.95 });
           spawnSparks(CFG.PLAYER_X, 150, ["#c8ff3e", "#86dfa2", "#ffd84d"], 12);
           announce("¡Árbol plantado! Llevas " + ev.trees + ".");
         } else if (ev.type === "crash") {
@@ -1874,6 +1898,12 @@
         var events = stepWorld(world, dt, input);
         input.jump = false;
         if (events.length) handleEvents(events);
+        var fi;
+        for (fi = floaters.length - 1; fi >= 0; fi -= 1) {
+          floaters[fi].life -= dt;
+          floaters[fi].h += 26 * dt;
+          if (floaters[fi].life <= 0) floaters.splice(fi, 1);
+        }
         var si;
         for (si = sparks.length - 1; si >= 0; si -= 1) {
           var sk = sparks[si];
@@ -1892,7 +1922,7 @@
       } else if (state === "over" && crashAt) {
         crashT = Math.min(0.6, (now - crashAt) / 1000);
       }
-      render(world, view, ambient, { crashT: crashT, reduceMotion: reduceMotion, sparks: sparks });
+      render(world, view, ambient, { crashT: crashT, reduceMotion: reduceMotion, sparks: sparks, floaters: floaters });
     }
 
     function startLoop() {
@@ -1927,6 +1957,7 @@
       world = createWorld({ width: view.w, seed: seed });
       clearInput();
       sparks.length = 0;
+      floaters.length = 0;
       crashAt = 0;
       crashT = 0;
       state = "playing";

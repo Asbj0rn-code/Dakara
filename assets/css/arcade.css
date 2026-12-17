@@ -4563,6 +4563,14 @@ html[data-theme="dark"] .level-chip .level-chip__stars {
   height: 100%;
 }
 
+/* El texto de estado no cambia de alto: los avisos no mueven el diseño */
+.game--rv .game__status {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 100%;
+}
+
 /* Botón táctil para agacharse: solo aparece si hay puntero grueso */
 
 .rv-duck {
