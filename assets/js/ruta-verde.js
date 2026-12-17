@@ -125,7 +125,7 @@
       }
     }
     var def = OBSTACLES[chosen];
-    world.obstacles.push({ type: chosen, x: spawnX, w: def.w, h: def.h, fly: def.fly });
+    world.obstacles.push({ type: chosen, x: spawnX, w: def.w, h: def.h, fly: def.fly, seed: world.dist });
     world.lastType = chosen;
     var base = 1.28 - (world.factor - CFG.BASE_FACTOR) * 0.35;
     if (chosen === "auto") base += 0.08;
@@ -721,33 +721,77 @@
     stipple(ctx, x + o.w * 0.58, baseY - 12, o.w * 0.3, 8, 4, 4.2, INK, 0.5);
   }
 
+  /* Contorno irregular de mancha de aceite (blob suave y lobulado) */
+  function puddlePath(ctx, cx, cy, rx, ry, seed) {
+    var n = 10;
+    var pts = [];
+    var i;
+    for (i = 0; i < n; i += 1) {
+      var a = (i / n) * TAU + (hash(seed * 0.61 + i * 2.17) - 0.5) * 0.32;
+      var wob = 0.78 + hash(seed * 0.37 + i * 3.71) * 0.4;
+      pts.push({ x: cx + Math.cos(a) * rx * wob, y: cy + Math.sin(a) * ry * wob });
+    }
+    var last = pts[n - 1];
+    ctx.beginPath();
+    ctx.moveTo((last.x + pts[0].x) / 2, (last.y + pts[0].y) / 2);
+    for (i = 0; i < n; i += 1) {
+      var p = pts[i];
+      var nx = pts[(i + 1) % n];
+      ctx.quadraticCurveTo(p.x, p.y, (p.x + nx.x) / 2, (p.y + nx.y) / 2);
+    }
+    ctx.closePath();
+  }
+
   function drawCharco(ctx, o, gy) {
     var cx = o.x + o.w / 2;
     var cy = gy + 5;
-    // mancha de aceite: oscura con vetas iridiscentes, no parece agua
-    ctx.beginPath();
-    ctx.ellipse(cx, cy, o.w / 2, 6, 0, 0, TAU);
+    var seed = o.seed || 7;
+    var rx = o.w / 2 - 3.2;
+    var ry = 5.4;
+    var i;
+    // gotas y salpicaduras alrededor de la mancha principal
+    var drops = [
+      { dx: -rx - 1.6 + hash(seed * 1.3) * 1.4, dy: 1.4 + hash(seed * 2.1) * 1.8, r: 1.6 + hash(seed * 3.3) * 0.9 },
+      { dx: rx + 0.4 + hash(seed * 2.7) * 1.6, dy: -0.4 + hash(seed * 4.1) * 1.8, r: 1.4 + hash(seed * 5.3) * 1 },
+      { dx: (hash(seed * 6.1) - 0.5) * rx * 1.3, dy: -ry - 1.2 - hash(seed * 7.7) * 1.4, r: 0.9 + hash(seed * 8.3) * 0.6 }
+    ];
+    inkLine(ctx, 1.5);
+    ctx.fillStyle = "#33235c";
+    for (i = 0; i < drops.length; i += 1) {
+      var d = drops[i];
+      ctx.beginPath();
+      ctx.ellipse(cx + d.dx, cy + d.dy, d.r * 1.3, d.r * 0.72, (hash(seed * i + 1.1) - 0.5) * 0.5, 0, TAU);
+      ctx.fill();
+      ctx.stroke();
+    }
+    // mancha principal: forma irregular con lóbulos
+    puddlePath(ctx, cx, cy, rx, ry, seed);
     ctx.fillStyle = "#33235c";
     ctx.fill();
     inkLine(ctx, 2.3);
     ctx.stroke();
     ctx.save();
-    ctx.beginPath();
-    ctx.ellipse(cx, cy, o.w / 2 - 1.6, 4.6, 0, 0, TAU);
+    puddlePath(ctx, cx, cy, rx, ry, seed);
     ctx.clip();
+    // zona interior más densa (sin ser uniforme)
+    ctx.fillStyle = "#281b4a";
+    ctx.beginPath();
+    ctx.ellipse(cx - rx * 0.16, cy + 0.8, rx * 0.62, ry * 0.74, 0.1, 0, TAU);
+    ctx.fill();
+    // vetas iridiscentes de aceite
     ctx.lineCap = "round";
     ctx.lineWidth = 1.9;
     ctx.strokeStyle = "rgba(255, 95, 210, 0.95)";
     ctx.beginPath();
-    ctx.ellipse(cx - 5, cy + 0.6, o.w / 5.2, 2.4, -0.1, Math.PI * 1.02, Math.PI * 1.72);
+    ctx.ellipse(cx - 5.5, cy + 0.6, rx * 0.44, 2.4, -0.1, Math.PI * 1.02, Math.PI * 1.72);
     ctx.stroke();
     ctx.strokeStyle = "rgba(47, 230, 212, 0.95)";
     ctx.beginPath();
-    ctx.ellipse(cx + 6, cy - 0.4, o.w / 6, 2.2, 0.08, Math.PI * 1.25, Math.PI * 1.95);
+    ctx.ellipse(cx + 6, cy - 0.5, rx * 0.38, 2.2, 0.08, Math.PI * 1.25, Math.PI * 1.95);
     ctx.stroke();
     ctx.strokeStyle = "rgba(255, 209, 102, 0.95)";
     ctx.beginPath();
-    ctx.ellipse(cx - 1, cy - 1.6, o.w / 9, 1.5, 0, Math.PI * 1.08, Math.PI * 1.6);
+    ctx.ellipse(cx - 1, cy - 1.7, rx * 0.24, 1.5, 0, Math.PI * 1.08, Math.PI * 1.6);
     ctx.stroke();
     ctx.restore();
     // brillo crema y punteado claro
@@ -755,8 +799,8 @@
     ctx.lineWidth = 1.5;
     ctx.lineCap = "round";
     ctx.beginPath();
-    ctx.moveTo(cx - o.w * 0.3, cy - 0.8);
-    ctx.lineTo(cx - o.w * 0.18, cy - 1.8);
+    ctx.moveTo(cx - rx * 0.62, cy - 0.8);
+    ctx.lineTo(cx - rx * 0.36, cy - 1.8);
     ctx.stroke();
     stipple(ctx, cx - o.w * 0.3, cy - 2.6, o.w * 0.6, 5, 4, 6.1, PAPER, 0.5);
   }
