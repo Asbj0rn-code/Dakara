@@ -564,7 +564,6 @@
   function drawCharco(ctx, o, gy) {
     var cx = o.x + o.w / 2;
     var cy = gy + 5;
-    obstacleHalo(ctx, cx, gy + 2, o.w * 0.8);
     // mancha de aceite: oscura con vetas iridiscentes, no parece agua
     ctx.beginPath();
     ctx.ellipse(cx, cy, o.w / 2, 6, 0, 0, TAU);
