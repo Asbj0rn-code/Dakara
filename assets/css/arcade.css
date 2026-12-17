@@ -4426,6 +4426,12 @@ html[data-theme="dark"] .level-chip .level-chip__stars {
   }
 }
 
+/* Tablets e iPad: si el dispositivo tiene táctil, el botón se muestra
+   aunque el navegador no active (any-pointer: coarse) */
+.game--rv.is-touch .rv-duck {
+  display: inline-flex;
+}
+
 /* Paneles de inicio, pausa y final (cubren toda la tarjeta del juego) */
 
 .game--rv > .win {

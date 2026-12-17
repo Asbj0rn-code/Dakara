@@ -1288,6 +1288,23 @@
        Arranque
        ------------------------------------------------------------------- */
 
+    /* El botón táctil de agacharse debe verse en móviles, tablets e iPad:
+       no basta con la media query, así que también marcamos el juego como
+       táctil con navigator.maxTouchPoints o al primer toque real. */
+    function markTouch() {
+      rootEl.classList.add("is-touch");
+    }
+
+    if ((navigator.maxTouchPoints || 0) > 0 || "ontouchstart" in window) markTouch();
+    window.addEventListener(
+      "pointerdown",
+      function (event) {
+        if (event.pointerType === "touch" || event.pointerType === "pen") markTouch();
+      },
+      true
+    );
+    window.addEventListener("touchstart", markTouch, { passive: true });
+
     resizeCanvas();
     paintHud();
     paintBest();
