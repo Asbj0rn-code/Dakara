@@ -4382,8 +4382,8 @@ html[data-theme="dark"] .level-chip .level-chip__stars {
 
 .rv-duck {
   position: absolute;
-  top: 12px;
-  right: 12px;
+  right: 8px;
+  bottom: 8px;
   z-index: 5;
   display: none;
   align-items: center;
