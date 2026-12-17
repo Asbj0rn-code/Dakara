@@ -916,31 +916,37 @@
     stipple(ctx, cx - 2, cy + 0.5, 4.5, 2.6, 3, 9.7, INK, 0.55);
   }
 
-  /* Mata pequeña de primer plano, asomando por el borde inferior */
+  /* Mata pequeña de primer plano, asomando por el borde inferior.
+     Va muy oscura, como en sombra por estar tan cerca de la cámara. */
   function drawFrontBush(ctx, x, bottomY, size, green, bloom, key) {
     var r = size * 0.5;
     var base = bottomY + 3;
     canopyPath(ctx, x, base - r * 0.55, r);
-    ctx.fillStyle = css(mixRgb([120, 160, 158], [63, 187, 160], green));
+    ctx.fillStyle = css(mixRgb([46, 40, 78], [17, 38, 60], green));
     ctx.fill();
-    inkLine(ctx, 1.5);
+    inkLine(ctx, 1.6, 0.95);
     ctx.stroke();
-    ctx.fillStyle = "rgba(127, 227, 192, 0.85)";
+    ctx.strokeStyle = "rgba(150, 215, 210, 0.5)";
+    ctx.lineWidth = 1.7;
+    ctx.lineCap = "round";
     ctx.beginPath();
-    ctx.arc(x - r * 0.22, base - r * 0.82, r * 0.36, 0, TAU);
-    ctx.fill();
-    inkLine(ctx, 1, 0.4);
-    ctx.beginPath();
-    ctx.arc(x - r * 0.15, base - r * 0.55, r * 0.44, Math.PI * 1.1, Math.PI * 1.75);
+    ctx.arc(x - r * 0.18, base - r * 0.62, r * 0.72, Math.PI * 1.05, Math.PI * 1.65);
     ctx.stroke();
-    stipple(ctx, x - r * 0.2, base - r * 0.85, r * 0.85, r * 0.5, 3, key * 3.3 + 0.7, INK, 0.45);
+    ctx.strokeStyle = "rgba(120, 190, 190, 0.28)";
+    ctx.lineWidth = 1.1;
+    ctx.beginPath();
+    ctx.arc(x + r * 0.25, base - r * 0.5, r * 0.5, Math.PI * 1.75, Math.PI * 2.2);
+    ctx.stroke();
+    stipple(ctx, x - r * 0.2, base - r * 0.8, r * 0.85, r * 0.45, 3, key * 3.3 + 0.7, PAPER, 0.28);
     if (bloom > 0.3) drawBlossoms(ctx, x, base - r * 0.62, r * 1.15, 3, key * 6.1 + 2.3, bloom);
-    inkLine(ctx, 1.3, 0.8);
+    ctx.strokeStyle = css(mixRgb([42, 36, 72], [15, 34, 54], green));
+    ctx.lineWidth = 1.6;
+    ctx.lineCap = "round";
     ctx.beginPath();
     ctx.moveTo(x - r * 1.1, base);
-    ctx.quadraticCurveTo(x - r * 1.25, base - r * 0.35, x - r * 1.5, base - r * 0.55);
+    ctx.quadraticCurveTo(x - r * 1.25, base - r * 0.35, x - r * 1.52, base - r * 0.58);
     ctx.moveTo(x + r * 1.05, base);
-    ctx.quadraticCurveTo(x + r * 1.2, base - r * 0.4, x + r * 1.46, base - r * 0.48);
+    ctx.quadraticCurveTo(x + r * 1.2, base - r * 0.4, x + r * 1.48, base - r * 0.5);
     ctx.stroke();
   }
 
@@ -1586,7 +1592,7 @@
       if (!fspot) {
         fspot = {
           on: hash(fj * 7.3 + 2.9) < clamp(0.35 + green * 0.3 + seedDrive * 0.35, 0, 0.95),
-          size: 11 + hash(fj * 3.1 + 6.2) * 11,
+          size: 10 + hash(fj * 3.1 + 6.2) * 22,
           bloom: seedDrive
         };
         frontSlots.spots[fj] = fspot;
