@@ -1090,6 +1090,76 @@
       }
     }
 
+    // Skyline profundo: edificios más oscuros y lejanos que rellenan los huecos
+    // del skyline con un parallax más lento
+    var deepSlot = 44;
+    var deepOff = scroll * 0.06;
+    var deepStart = Math.floor(deepOff / deepSlot) - 1;
+    var deepCount = Math.ceil(w / deepSlot) + 3;
+    var deepSmog = [92, 74, 124];
+    var deepClean = [35, 70, 148];
+    for (i = 0; i < deepCount; i += 1) {
+      var di = deepStart + i;
+      var dx0 = di * deepSlot - deepOff;
+      var dw = deepSlot * (0.88 + hash(di * 4.7 + 1.3) * 0.26);
+      var dh = 26 + hash(di * 2.9 + 6.1) * 46;
+      var kindD = hash(di * 6.3 + 2.7);
+      inkLine(ctx, 1.2, 0.6);
+      ctx.beginPath();
+      if (kindD < 0.42) {
+        ctx.moveTo(dx0, gy);
+        ctx.lineTo(dx0, gy - dh);
+        ctx.lineTo(dx0 + dw * 0.28, gy - dh);
+        ctx.lineTo(dx0 + dw * 0.28, gy - dh - 6);
+        ctx.lineTo(dx0 + dw * 0.66, gy - dh - 6);
+        ctx.lineTo(dx0 + dw * 0.66, gy - dh);
+        ctx.lineTo(dx0 + dw, gy - dh);
+        ctx.lineTo(dx0 + dw, gy);
+      } else if (kindD < 0.72) {
+        ctx.moveTo(dx0, gy);
+        ctx.lineTo(dx0, gy - dh);
+        ctx.quadraticCurveTo(dx0 + dw * 0.5, gy - dh - 15, dx0 + dw, gy - dh);
+        ctx.lineTo(dx0 + dw, gy);
+      } else {
+        ctx.moveTo(dx0, gy);
+        ctx.lineTo(dx0, gy - dh);
+        ctx.lineTo(dx0 + dw, gy - dh);
+        ctx.lineTo(dx0 + dw, gy);
+      }
+      ctx.closePath();
+      ctx.fillStyle = css(mixRgb(deepSmog, deepClean, green + (di % 2 ? 0.07 : 0)));
+      ctx.fill();
+      ctx.stroke();
+      if (kindD >= 0.72) {
+        var ax = dx0 + dw * (0.3 + hash(di * 3.1) * 0.4);
+        ctx.beginPath();
+        ctx.moveTo(ax, gy - dh);
+        ctx.lineTo(ax, gy - dh - 10);
+        ctx.stroke();
+        ctx.beginPath();
+        ctx.arc(ax, gy - dh - 12, 1.8, 0, TAU);
+        ctx.fillStyle = css(mixRgb([240, 196, 120], [255, 160, 220], green));
+        ctx.fill();
+        ctx.stroke();
+      } else if (kindD >= 0.42 && hash(di * 8.3) > 0.5) {
+        ctx.beginPath();
+        ctx.arc(dx0 + dw * 0.5, gy - dh - 1, 4, Math.PI, TAU);
+        ctx.closePath();
+        ctx.fillStyle = css(mixRgb(deepSmog, deepClean, green + (di % 2 ? 0.07 : 0)));
+        ctx.fill();
+        ctx.stroke();
+      }
+      ctx.fillStyle = css(mixRgb([255, 216, 140], [190, 235, 255], green), 0.32);
+      var dcols = Math.max(1, Math.floor(dw / 11));
+      var drows = Math.floor((dh - 8) / 11);
+      for (var dwx = 0; dwx < dcols; dwx += 1) {
+        for (var dwy = 0; dwy < drows; dwy += 1) {
+          if (hash(di * 17.3 + dwx * 4.1 + dwy * 6.7) > 0.72) {
+            ctx.fillRect(dx0 + 4 + dwx * 10, gy - dh + 6 + dwy * 10, 3, 4);
+          }
+        }
+      }
+    }
     // Skyline lejano: torres con cúpula, bloques y chimeneas de humo trazado
     var slot = 58;
     var off = scroll * 0.12;
