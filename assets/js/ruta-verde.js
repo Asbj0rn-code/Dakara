@@ -1603,6 +1603,26 @@
       reduce: reduce
     });
 
+    // Chispas de semillas y árboles, dibujadas en el propio lienzo
+    var sparkList = opts.sparks;
+    if (sparkList && sparkList.length) {
+      for (var sci = 0; sci < sparkList.length; sci += 1) {
+        var spk = sparkList[sci];
+        ctx.save();
+        ctx.globalAlpha = Math.max(0, Math.min(1, spk.life / spk.max));
+        ctx.fillStyle = spk.color;
+        ctx.translate(spk.x, gy - spk.h);
+        ctx.rotate(spk.rot);
+        if (spk.rect) ctx.fillRect(-spk.size, -spk.size * 0.5, spk.size * 2, spk.size);
+        else {
+          ctx.beginPath();
+          ctx.arc(0, 0, spk.size, 0, TAU);
+          ctx.fill();
+        }
+        ctx.restore();
+      }
+    }
+
     // Arbustos pequeños de primer plano, asomando por la parte de abajo.
     // Parallax algo más rápido y decisiones tomadas al entrar por la derecha.
     var foff = scroll * 1.12;
@@ -1704,6 +1724,7 @@
     var crashAt = 0;
     var crashT = 0;
     var endTimeout = 0;
+    var sparks = [];
     var best = readBest();
 
     function readBest() {
@@ -1791,15 +1812,31 @@
       canvas.width = Math.max(1, Math.round(cssW * dpr));
       canvas.height = Math.max(1, Math.round(cssH * dpr));
       world.width = view.w;
-      if (state !== "playing") render(world, view, ambient, { crashT: crashT, reduceMotion: reduceMotion });
+      if (state !== "playing") render(world, view, ambient, { crashT: crashT, reduceMotion: reduceMotion, sparks: sparks });
     }
 
-    function burstAtWorld(wx, hgt, colors, count) {
-      var rect = canvas.getBoundingClientRect();
-      fx.burst(rootEl, rect.left + wx * view.scale, rect.top + (view.groundY - hgt) * view.scale, {
-        colors: colors,
-        count: count
-      });
+    /* Chispas del propio lienzo del juego: evita crear un canvas extra de
+       DAKARA_FX.burst en cada semilla, que provocaba micro-bloqueos. */
+    function spawnSparks(wx, hgt, colors, count) {
+      if (reduceMotion) return;
+      for (var i = 0; i < count; i += 1) {
+        var ang = Math.random() * TAU;
+        var sp = 35 + Math.random() * 120;
+        sparks.push({
+          x: wx,
+          h: hgt,
+          vx: Math.cos(ang) * sp,
+          vy: Math.sin(ang) * sp * 0.8 + 35,
+          life: 0.42 + Math.random() * 0.3,
+          max: 0.72,
+          size: 1.5 + Math.random() * 2.4,
+          color: colors[i % colors.length],
+          rot: Math.random() * 6.28,
+          vr: (Math.random() - 0.5) * 10,
+          rect: Math.random() < 0.5
+        });
+      }
+      if (sparks.length > 120) sparks.splice(0, sparks.length - 120);
     }
 
     function handleEvents(events) {
@@ -1808,12 +1845,12 @@
         var ev = events[i];
         if (ev.type === "seed") {
           fx.play("correct");
-          burstAtWorld(ev.x, ev.h, ["#c8ff3e", "#eaffb0", "#fff6e8"], 10);
+          spawnSparks(ev.x, ev.h, ["#c8ff3e", "#eaffb0", "#fff6e8"], 7);
           vibrate(12);
         } else if (ev.type === "tree") {
           fx.play("hint");
           fx.callout(rootEl, "¡+1 árbol!", { color: "#c8ff3e", top: 24 });
-          burstAtWorld(CFG.PLAYER_X, 150, ["#c8ff3e", "#86dfa2", "#ffd84d"], 18);
+          spawnSparks(CFG.PLAYER_X, 150, ["#c8ff3e", "#86dfa2", "#ffd84d"], 12);
           announce("¡Árbol plantado! Llevas " + ev.trees + ".");
         } else if (ev.type === "crash") {
           crashRun();
@@ -1836,11 +1873,25 @@
         var events = stepWorld(world, dt, input);
         input.jump = false;
         if (events.length) handleEvents(events);
+        var si;
+        for (si = sparks.length - 1; si >= 0; si -= 1) {
+          var sk = sparks[si];
+          sk.life -= dt;
+          if (sk.life <= 0) {
+            sparks.splice(si, 1);
+            continue;
+          }
+          sk.x -= world.speed * dt;
+          sk.x += sk.vx * dt;
+          sk.h += sk.vy * dt;
+          sk.vy -= 420 * dt;
+          sk.rot += sk.vr * dt;
+        }
         paintHud();
       } else if (state === "over" && crashAt) {
         crashT = Math.min(0.6, (now - crashAt) / 1000);
       }
-      render(world, view, ambient, { crashT: crashT, reduceMotion: reduceMotion });
+      render(world, view, ambient, { crashT: crashT, reduceMotion: reduceMotion, sparks: sparks });
     }
 
     function startLoop() {
@@ -1874,6 +1925,7 @@
       var seed = (Date.now() ^ Math.floor(Math.random() * 0x7fffffff)) >>> 0;
       world = createWorld({ width: view.w, seed: seed });
       clearInput();
+      sparks.length = 0;
       crashAt = 0;
       crashT = 0;
       state = "playing";
