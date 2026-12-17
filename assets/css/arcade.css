@@ -4355,7 +4355,8 @@ html[data-theme="dark"] .level-chip .level-chip__stars {
 
 .game--rv .rv-stage {
   position: relative;
-  min-height: clamp(270px, 38vh, 430px);
+  height: clamp(270px, 38vh, 430px);
+  min-height: 0;
   padding: 0;
   background: linear-gradient(180deg, #2f58cc 0%, #3fb9d8 42%, #8fe4d2 70%, #f7d9a8 100%);
   overflow: hidden;
@@ -4543,12 +4544,112 @@ html[data-theme="dark"] .level-chip .level-chip__stars {
   text-align: center;
 }
 
+/* En apaisado (escritorio y tablet) el HUD va en una barra superior a todo
+   el ancho, sin barra lateral izquierda. El tablero mantiene una altura
+   fija para que los avisos del pie no cambien el tamaño del lienzo. */
+@media (orientation: landscape) and (min-width: 720px) {
+  .game--rv,
+  .game--rv.is-immersive,
+  .game--rv:fullscreen,
+  .game--rv:-webkit-full-screen {
+    display: flex;
+    flex-direction: column;
+    grid-template-columns: none;
+    grid-template-rows: none;
+    grid-template-areas: none;
+  }
+
+  .game--rv .game__rail,
+  .game--rv.is-immersive .game__rail,
+  .game--rv:fullscreen .game__rail,
+  .game--rv:-webkit-full-screen .game__rail {
+    flex: 0 0 auto;
+    border-right: 0;
+    overflow: visible;
+  }
+
+  .game--rv .game__bar,
+  .game--rv.is-immersive .game__bar,
+  .game--rv:fullscreen .game__bar,
+  .game--rv:-webkit-full-screen .game__bar {
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 14px;
+  }
+
+  .game--rv .game__stats,
+  .game--rv.is-immersive .game__stats,
+  .game--rv:fullscreen .game__stats,
+  .game--rv:-webkit-full-screen .game__stats {
+    margin-left: auto;
+    flex-wrap: wrap;
+  }
+
+  .game--rv .game__actions,
+  .game--rv.is-immersive .game__actions,
+  .game--rv:fullscreen .game__actions,
+  .game--rv:-webkit-full-screen .game__actions {
+    width: auto;
+    flex-direction: row;
+  }
+
+  .game--rv .game__actions .btn,
+  .game--rv.is-immersive .game__actions .btn,
+  .game--rv:fullscreen .game__actions .btn,
+  .game--rv:-webkit-full-screen .game__actions .btn {
+    width: auto;
+  }
+
+  .game--rv .game__board,
+  .game--rv.is-immersive .game__board,
+  .game--rv:fullscreen .game__board,
+  .game--rv:-webkit-full-screen .game__board {
+    grid-area: auto;
+  }
+
+  .game--rv .game__foot,
+  .game--rv.is-immersive .game__foot,
+  .game--rv:fullscreen .game__foot,
+  .game--rv:-webkit-full-screen .game__foot {
+    grid-area: auto;
+  }
+
+  .game--rv .rv-stage {
+    width: 100%;
+    height: clamp(320px, 58vh, 560px);
+  }
+
+  .game--rv .game__status {
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+}
+
 /* Pantalla completa: el lienzo ocupa todo el tablero */
 
 .game.is-immersive .rv-stage,
 .game:fullscreen .rv-stage,
 .game:-webkit-full-screen .rv-stage {
   min-height: 0;
+  height: auto;
+}
+
+.game--rv.is-immersive .rv-stage,
+.game--rv:fullscreen .rv-stage,
+.game--rv:-webkit-full-screen .rv-stage {
+  flex: 1;
+}
+
+.game--rv.is-immersive .game__status,
+.game--rv:fullscreen .game__status,
+.game--rv:-webkit-full-screen .game__status {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 100%;
 }
 
 /* Miniatura del hub */
