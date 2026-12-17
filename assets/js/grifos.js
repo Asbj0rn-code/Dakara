@@ -216,6 +216,7 @@
       endTime: rootEl.querySelector("[data-fg-end-time]"),
       endClosed: rootEl.querySelector("[data-fg-end-closed]"),
       endBest: rootEl.querySelector("[data-fg-end-best]"),
+      ranking: rootEl.querySelector("[data-fg-ranking]"),
       again: rootEl.querySelector("[data-fg-again]"),
       grid: rootEl.querySelector("[data-fg-grid]"),
       restart: rootEl.querySelector("[data-fg-restart]"),
@@ -1018,6 +1019,21 @@
       if (faucets[0]) faucets[0].el.focus({ preventScroll: true });
     }
 
+    function showRanking(seconds, closed) {
+      if (!els.ranking || !window.DAKARA_RANKING) return;
+      window.DAKARA_RANKING.mount(els.ranking, {
+        board: "cierra-el-grifo",
+        title: "Ranking · Top 5",
+        fields: ["seconds", "closed"],
+        compare: function (a, b) {
+          return b.seconds - a.seconds || b.closed - a.closed;
+        },
+        format: function (data) {
+          return formatTime(data.seconds) + " · " + countLabel(data.closed, "grifo", "grifos");
+        }
+      }).show({ seconds: seconds, closed: closed });
+    }
+
     function endGame() {
       if (!running) return;
       running = false;
@@ -1044,6 +1060,7 @@
           " · " +
           countLabel(best.closed, "grifo cerrado", "grifos cerrados");
       }
+      showRanking(seconds, closedCount);
       if (els.endStars) {
         els.endStars.hidden = !record;
         els.endStars.innerHTML = record ? "<span>★</span><span>★</span><span>★</span>" : "";

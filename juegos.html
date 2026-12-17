@@ -18,7 +18,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bungee&family=Silkscreen:wght@400;700&family=Sora:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/css/styles.css?v=20261214b">
-<link rel="stylesheet" href="assets/css/arcade.css?v=20261217k">
+<link rel="stylesheet" href="assets/css/arcade.css?v=20261217v">
 </head>
 <body>
 <a class="skip-link" href="#contenido">Saltar al contenido</a>
@@ -39,7 +39,7 @@
       <a href="colabora.html">Colabora</a>
       <a href="noticias.html">Noticias</a>
       <a href="contacto.html">Contacto</a>
-      <a class="nav-play" href="juegos.html?v=20261217h" aria-current="page"><svg class="nav-play__icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M8.5 5.2v13.6L20 12Z"/></svg>Juegos</a>
+      <a class="nav-play" href="juegos.html?v=20261217v" aria-current="page"><svg class="nav-play__icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M8.5 5.2v13.6L20 12Z"/></svg>Juegos</a>
     </nav>
     <a class="btn site-header__cta" href="colabora.html">Contratar</a>
     <button class="theme-toggle" type="button" aria-label="Activar modo claro" aria-pressed="true" data-theme-toggle>
@@ -409,6 +409,7 @@
                 <li><b data-win-time>0:00</b><span>Tiempo</span></li>
               </ul>
               <p class="game__hint" data-win-best></p>
+              <div data-win-ranking></div>
               <div class="btn-row">
                 <button class="btn" type="button" data-next-level>Siguiente nivel</button>
                 <button class="btn btn--ghost" type="button" data-play-again>Repetir nivel</button>
@@ -515,6 +516,7 @@
                   <li><b data-fg-end-closed>0</b><span>Grifos</span></li>
                 </ul>
                 <p class="game__hint" data-fg-end-best></p>
+                <div data-fg-ranking></div>
                 <div class="btn-row">
                   <button class="btn" type="button" data-fg-again>Otra vez</button>
                   <a class="btn btn--ghost" href="#juegos">Ver más juegos</a>
@@ -648,6 +650,7 @@
                 <p class="win__stars" data-quiz-end-stars aria-hidden="true"></p>
                 <p class="quiz-end__msg" data-quiz-end-msg></p>
                 <p class="game__hint" data-quiz-end-best></p>
+                <div data-quiz-ranking></div>
                 <div class="btn-row">
                   <button class="btn" type="button" data-quiz-again>Jugar otra vez</button>
                   <button class="btn btn--ghost" type="button" data-quiz-review-open hidden>Repasar falladas</button>
@@ -951,6 +954,7 @@
                 <li><b data-rv-end-trees>0</b><span>Árboles</span></li>
               </ul>
               <p class="game__hint" data-rv-end-best></p>
+              <div data-rv-ranking></div>
               <div class="btn-row">
                 <button class="btn" type="button" data-rv-again>Otra ruta</button>
                 <a class="btn btn--ghost" href="#juegos">Ver más juegos</a>
@@ -1040,7 +1044,7 @@
         <div><h3>Empresa</h3><ul><li><a href="empresa.html">Quiénes somos</a></li><li><a href="empresa.html#equipo">Equipo</a></li><li><a href="noticias.html">Noticias</a></li><li><a href="contacto.html">Contacto</a></li></ul></div>
         <div><h3>Campañas</h3><ul><li><a href="gamejams.html">Game Jams</a></li>
             <li><a href="ediciones.html">Ediciones pasadas</a></li><li><a href="campanas.html#recicla">Recicla y Gana</a></li><li><a href="campanas.html#ecoarcade">Eco-Arcade</a></li><li><a href="campanas.html#desperdicio">No Desperdicies</a></li></ul></div>
-        <div><h3>Juega</h3><ul><li><a href="juegos.html?v=20261217h">Arcade web</a></li><li><a href="juegos.html?v=20261217h#recicla-match">Recicla Match</a></li><li><a href="juegos.html?v=20261217h#cierra-el-grifo">Cierra el Grifo</a></li><li><a href="juegos.html?v=20261217h#reto-verde">Reto Verde</a></li><li><a href="juegos.html?v=20261217h#elige-verde">Elige Verde</a></li><li><a href="juegos.html?v=20261217h#ruta-verde">Ruta Verde</a></li><li><a href="juegos.html?v=20261217h#proximamente">Próximamente</a></li></ul></div>
+        <div><h3>Juega</h3><ul><li><a href="juegos.html?v=20261217v">Arcade web</a></li><li><a href="juegos.html?v=20261217v#recicla-match">Recicla Match</a></li><li><a href="juegos.html?v=20261217v#cierra-el-grifo">Cierra el Grifo</a></li><li><a href="juegos.html?v=20261217v#reto-verde">Reto Verde</a></li><li><a href="juegos.html?v=20261217v#elige-verde">Elige Verde</a></li><li><a href="juegos.html?v=20261217v#ruta-verde">Ruta Verde</a></li><li><a href="juegos.html?v=20261217v#proximamente">Próximamente</a></li></ul></div>
       </nav>
       </div>
     </div>
@@ -1053,11 +1057,12 @@
 
 <script src="assets/js/main.js?v=20261213q" defer></script>
 <script src="assets/js/arcade-fx.js?v=20261217e" defer></script>
-<script src="assets/js/arcade.js?v=20261217e" defer></script>
-<script src="assets/js/grifos.js?v=20261217e" defer></script>
-<script src="assets/js/reto-verde.js?v=20261217f" defer></script>
+<script src="assets/js/ranking.js?v=20261217v" defer></script>
+<script src="assets/js/arcade.js?v=20261217v" defer></script>
+<script src="assets/js/grifos.js?v=20261217v" defer></script>
+<script src="assets/js/reto-verde.js?v=20261217v" defer></script>
 <script src="assets/js/elige-verde.js?v=20261217h" defer></script>
-<script src="assets/js/ruta-verde.js?v=20261217u" defer></script>
+<script src="assets/js/ruta-verde.js?v=20261217v" defer></script>
 <script>
 window.addEventListener("load", function () {
   if (window.getComputedStyle(document.body).backgroundColor === "rgba(0, 0, 0, 0)") {
@@ -1065,6 +1070,11 @@ window.addEventListener("load", function () {
     css.rel = "stylesheet";
     css.href = "assets/css/styles.css?retry=" + Date.now();
     document.head.appendChild(css);
+  }
+  if (!window.DAKARA_RANKING) {
+    var rankingScript = document.createElement("script");
+    rankingScript.src = "assets/js/ranking.js?retry=" + Date.now();
+    document.body.appendChild(rankingScript);
   }
   var grid = document.querySelector("[data-fg-grid]");
   if (grid && !grid.children.length) {

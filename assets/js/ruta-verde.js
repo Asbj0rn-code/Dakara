@@ -1702,6 +1702,7 @@
       endSeeds: rootEl.querySelector("[data-rv-end-seeds]"),
       endTrees: rootEl.querySelector("[data-rv-end-trees]"),
       endBest: rootEl.querySelector("[data-rv-end-best]"),
+      ranking: rootEl.querySelector("[data-rv-ranking]"),
       again: rootEl.querySelector("[data-rv-again]"),
       duck: rootEl.querySelector("[data-rv-duck]"),
       fullscreen: rootEl.querySelector("[data-rv-fullscreen]"),
@@ -1971,6 +1972,23 @@
       }, 600);
     }
 
+    function showRanking(result) {
+      if (!els.ranking || !window.DAKARA_RANKING) return;
+      window.DAKARA_RANKING.mount(els.ranking, {
+        board: "ruta-verde",
+        title: "Ranking · Top 5",
+        fields: ["meters", "seeds"],
+        compare: function (a, b) {
+          return b.meters - a.meters || b.seeds - a.seeds;
+        },
+        format: function (data) {
+          return (
+            data.meters + " m · " + data.seeds + (data.seeds === 1 ? " semilla" : " semillas")
+          );
+        }
+      }).show({ meters: result.meters, seeds: result.seeds });
+    }
+
     function showEnd(result, isNew) {
       if (els.endKicker) els.endKicker.textContent = "ODS 11 · ODS 13 · Fin de la ruta";
       if (els.endTitle) {
@@ -1992,6 +2010,7 @@
       setText(els.endSeeds, String(result.seeds));
       setText(els.endTrees, String(result.trees));
       if (els.endBest) els.endBest.textContent = fullRecordLabel();
+      showRanking(result);
       if (els.end) els.end.hidden = false;
       if (els.again) els.again.focus({ preventScroll: true });
       announce(

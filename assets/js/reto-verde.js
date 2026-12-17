@@ -627,6 +627,7 @@
     endStars: root.querySelector("[data-quiz-end-stars]"),
     endMsg: root.querySelector("[data-quiz-end-msg]"),
     endBest: root.querySelector("[data-quiz-end-best]"),
+    ranking: root.querySelector("[data-quiz-ranking]"),
     again: root.querySelector("[data-quiz-again]"),
     progress: root.querySelector("[data-quiz-progress]"),
     score: root.querySelector("[data-quiz-score]"),
@@ -972,6 +973,21 @@
     return out;
   }
 
+  function showRanking(pack, total, score) {
+    if (!els.ranking || !window.DAKARA_RANKING) return;
+    window.DAKARA_RANKING.mount(els.ranking, {
+      board: "reto-verde:" + pack.id,
+      title: "Ranking · " + pack.name,
+      fields: ["score"],
+      compare: function (a, b) {
+        return b.score - a.score;
+      },
+      format: function (data) {
+        return data.score + "/" + total + " aciertos";
+      }
+    }).show({ score: score });
+  }
+
   function finish() {
     state.playing = false;
     var pack = currentPack();
@@ -1005,6 +1021,7 @@
         ? "Guardado tu mejor resultado de «" + pack.name + "»: " + state.score + " de " + total + "."
         : "Récord de «" + pack.name + "»: " + bestFor(pack) + " de " + total + ".";
     }
+    showRanking(pack, total, state.score);
 
     if (els.endRing) {
       els.endRing.style.setProperty("--ratio", String(ratio));

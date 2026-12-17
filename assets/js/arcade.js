@@ -87,6 +87,7 @@
     again: document.querySelector("[data-play-again]"),
     next: document.querySelector("[data-next-level]"),
     winRecord: document.querySelector("[data-win-record]"),
+    ranking: document.querySelector("[data-win-ranking]"),
     hubBest: document.querySelector("[data-hub-recicla-best]"),
     rotate: document.querySelector("[data-rotate]"),
     exitRotate: document.querySelector("[data-exit-rotate]"),
@@ -604,6 +605,21 @@
      Fin de nivel
      --------------------------------------------------------------------- */
 
+  function showRanking(lv, moves, seconds) {
+    if (!el.ranking || !window.DAKARA_RANKING) return;
+    window.DAKARA_RANKING.mount(el.ranking, {
+      board: "recicla-match:" + lv.n,
+      title: "Ranking · Nivel " + lv.n,
+      fields: ["moves", "seconds"],
+      compare: function (a, b) {
+        return a.moves - b.moves || a.seconds - b.seconds;
+      },
+      format: function (data) {
+        return data.moves + " intentos · " + formatTime(data.seconds);
+      }
+    }).show({ moves: moves, seconds: seconds });
+  }
+
   function finish() {
     var lv = level();
     stopTimer();
@@ -633,6 +649,7 @@
     if (el.winBest) {
       el.winBest.textContent = "Mejor del nivel: " + best.moves + " intentos · " + formatTime(best.seconds);
     }
+    showRanking(lv, moves, seconds);
     if (el.next) {
       el.next.hidden = isLast;
       el.next.textContent = "Nivel " + LEVELS[state.levelIndex + 1 === LEVELS.length ? 0 : state.levelIndex + 1].n;
