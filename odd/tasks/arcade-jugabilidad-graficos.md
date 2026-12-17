@@ -24,7 +24,7 @@ Objetivo: mejorar jugabilidad y gráficos de Recicla Match, Cierra el Grifo y Re
 ## Tasks
 - T1. Fundación compartida: `assets/js/arcade-fx.js` (sonido, confeti/chispas, preferencia) + botones de sonido + referencias y `?v=` — inline — hecho (`86b36da`).
 - T2. Recicla Match (S1–S4, S13–S16) — inline — hecho. Evidencia: `node --check` OK; prueba en navegador: Pista revela 2 cartas ~1,1 s y suma 2 intentos, fallo con `.is-wrong` y desbloqueo a 650 ms, nivel 1 y nivel 4 completados, récord persistido en `dakara-recicla-best-v2`, «Nuevo récord», estrellas por nivel en chips, mejor marca en la tarjeta del hub, cartas emparejadas con `tabIndex −1`, «Jugar de nuevo» del nivel 4 → `1/4`; sin errores de consola.
-- T3. Cierra el Grifo (S5–S8, S13–S16) — inline — pendiente.
+- T3. Cierra el Grifo (S5–S8, S13–S16) — inline — hecho. Evidencia: `node --check` OK; prueba en navegador (780×842): 8 grifos, Ritmo `×1,0`→`×1,1`; aviso `is-imminent` (1) sin grifos abiertos antes de los 0,6 s y apertura después; modo inmersivo en vertical activa «Gira el dispositivo», deja la rejilla inerte y congela el tiempo, y al salir se reanuda; tocar un grifo cerrado lo abre, limpia el aviso y anuncia; combo «¡Rápido! ×2»; inundación completa → overlay con «Nuevo récord» y 3★, confeti y `dakara-grifos-best-v1` guardado; captura revisada; sin errores de consola.
 - T4. Reto Verde (S9–S12, S13–S16) — inline — pendiente.
 - T5. Verificación integral, capturas y cierre — inline — pendiente.
 
@@ -32,4 +32,5 @@ Objetivo: mejorar jugabilidad y gráficos de Recicla Match, Cierra el Grifo y Re
 - L1 (petición original, textual): «Quiero que revises los 3 juegos integrados en la web y manteniendo la idea, mejores la jugabilidad y los gráficos. Antes de hacer los cambios dime lo que vas a ahcer»
 - L2 (respuesta al plan, textual): «Adelante»
 - L3 (nota): RDD activo (global); los commits van a la rama `feat/arcade-jugabilidad-graficos`; push a `main` queda pendiente de OK explícito. El plan aprobado en L2 es la fuente de S1–S16; los textos exactos de UI indicados aquí son los que se implementan.
+- L5 (implementación): T2 Recicla Match `750d471`; T3 Cierra el Grifo en `assets/js/grifos.js`, `assets/css/arcade.css`, `juegos.html` (bump `arcade.css?v=20261217c`, `grifos.js?v=20261217c`).
 - L4 (implementación): T1 `86b36da` (arcade-fx.js: Web Audio sintetizado, partículas/confeti, avisos, foco atrapado; botón de sonido en los 3 HUD; `dakara-arcade-sound`). T2 Recicla Match en `assets/js/arcade.js`, `assets/css/arcade.css`, `juegos.html`; `?v=20261217b` en juegos.html para arcade.css/arcade.js. Bug previo encontrado: con caché vieja el HTML nuevo corría JS viejo; el bump de versión lo resuelve.

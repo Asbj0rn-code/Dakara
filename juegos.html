@@ -18,7 +18,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bungee&family=Silkscreen:wght@400;700&family=Sora:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/css/styles.css?v=20261214b">
-<link rel="stylesheet" href="assets/css/arcade.css?v=20261217b">
+<link rel="stylesheet" href="assets/css/arcade.css?v=20261217c">
 </head>
 <body>
 <a class="skip-link" href="#contenido">Saltar al contenido</a>
@@ -371,6 +371,7 @@
                 <span class="stat-chip"><b data-fg-time>0:00</b><span>Tiempo</span></span>
                 <span class="stat-chip"><b data-fg-open>0</b><span>Abiertos</span></span>
                 <span class="stat-chip"><b data-fg-closed>0</b><span>Cerrados</span></span>
+                <span class="stat-chip"><b data-fg-rate>×1,0</b><span>Ritmo</span></span>
                 <span class="stat-chip"><b data-fg-best>0:00</b><span>Récord</span></span>
               </div>
               <div class="game__actions">
@@ -394,7 +395,7 @@
             <div class="faucet-grid" data-fg-grid role="group" aria-label="Grifos"></div>
 
             <div class="win faucet-start" data-fg-start>
-              <div class="win__panel faucet-start__panel" role="dialog" aria-labelledby="grifo-start-title">
+              <div class="win__panel faucet-start__panel" role="dialog" aria-modal="true" aria-labelledby="grifo-start-title">
                 <p class="win__kicker">ODS 6 · Agua limpia</p>
                 <h3 id="grifo-start-title">No dejes que se inunde</h3>
                 <p class="faucet-start__lead">Los grifos se abren solos y el nivel no baja. Ciérralos con un toque antes de que el agua llegue al borde.</p>
@@ -408,9 +409,10 @@
             </div>
 
             <div class="win" data-fg-end hidden>
-              <div class="win__panel" role="dialog" aria-labelledby="grifo-end-title">
+              <div class="win__panel" role="dialog" aria-modal="true" aria-labelledby="grifo-end-title">
                 <p class="win__kicker" data-fg-end-kicker>Inundación total</p>
                 <h3 id="grifo-end-title" data-fg-end-title>El agua llegó arriba</h3>
+                <p class="win__stars" data-fg-end-stars aria-hidden="true" hidden></p>
                 <ul class="win__stats">
                   <li><b data-fg-end-time>0:00</b><span>Tiempo</span></li>
                   <li><b data-fg-end-closed>0</b><span>Grifos</span></li>
@@ -421,6 +423,20 @@
                   <a class="btn btn--ghost" href="#juegos">Ver más juegos</a>
                 </div>
               </div>
+            </div>
+          </div>
+
+          <div class="game__rotate" data-fg-rotate hidden>
+            <div class="game__rotate-panel">
+              <svg class="game__rotate-icon" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+                <rect x="23" y="5" width="18" height="32" rx="4"/>
+                <path d="M29 32h6"/>
+                <path d="M9 22a23 23 0 0 0 4.5 27"/>
+                <path d="M5 42l4 7 7-3"/>
+              </svg>
+              <h3>Gira el dispositivo</h3>
+              <p>Cierra el Grifo se juega en horizontal. Gira el móvil o la tablet para seguir.</p>
+              <button class="btn btn--on-dark" type="button" data-fg-exit-rotate>Salir de pantalla completa</button>
             </div>
           </div>
 
@@ -638,7 +654,7 @@
 <script src="assets/js/main.js?v=20261213q" defer></script>
 <script src="assets/js/arcade-fx.js?v=20261217b" defer></script>
 <script src="assets/js/arcade.js?v=20261217b" defer></script>
-<script src="assets/js/grifos.js?v=20261214b" defer></script>
+<script src="assets/js/grifos.js?v=20261217c" defer></script>
 <script src="assets/js/reto-verde.js?v=20261214c" defer></script>
 <script>
 window.addEventListener("load", function () {

@@ -136,7 +136,10 @@
 
     function surfaceAt(index) {
       var i = clamp(Math.round(index), 0, cols - 1);
-      return clamp(level + heights[i], 0, height);
+      /* Cerca del borde la ola se aplana para que el agua no cruce la parte
+         superior visible antes de que el nivel medio active el final. */
+      var fade = clamp((height - level) / 70, 0, 1);
+      return clamp(level + heights[i] * fade, 0, height);
     }
 
     function fillRatio() {
@@ -181,6 +184,15 @@
     var rootEl = document.querySelector("[data-faucet-game]");
     if (!rootEl) return;
 
+    var fx = window.DAKARA_FX || {
+      play: function () {},
+      callout: function () {},
+      confetti: function () {},
+      trapFocus: function () {}
+    };
+    var fastWindow = 1.4;
+    var quickWindow = 2.5;
+
     var board = rootEl.querySelector("[data-fg-board]");
     var canvas = rootEl.querySelector("[data-fg-canvas]");
     if (!board || !canvas) return;
@@ -208,21 +220,28 @@
       grid: rootEl.querySelector("[data-fg-grid]"),
       restart: rootEl.querySelector("[data-fg-restart]"),
       fullscreen: rootEl.querySelector("[data-fg-fullscreen]"),
-      fullscreenLabel: rootEl.querySelector("[data-fg-fullscreen-label]")
+      fullscreenLabel: rootEl.querySelector("[data-fg-fullscreen-label]"),
+      rate: rootEl.querySelector("[data-fg-rate]"),
+      rotate: rootEl.querySelector("[data-fg-rotate]"),
+      exitRotate: rootEl.querySelector("[data-fg-exit-rotate]"),
+      endStars: rootEl.querySelector("[data-fg-end-stars]")
     };
 
     var TAP_SVG =
       '<svg class="faucet__svg" viewBox="16 2 34 50" fill="none" stroke="currentColor" ' +
       'stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">' +
-      '<path d="M23 7h18v10H23z" fill="currentColor" fill-opacity=".14"/>' +
-      '<path d="M28 17h8v17h-8z" fill="currentColor" fill-opacity=".1"/>' +
-      '<path d="M22 30h20l-2.5 9h-15z" fill="currentColor" fill-opacity=".18"/>' +
-      '<path d="M28 39h8v8h-8z" fill="currentColor" fill-opacity=".18"/>' +
-      '<path d="M25 47h14"/>' +
-      '<path d="M25 32.5v5" stroke-width="1.6" opacity=".5"/>' +
+      '<path d="M23 6.5h18v9.5H23z" fill="currentColor" fill-opacity=".16"/>' +
+      '<path d="M28 16h8v18h-8z" fill="currentColor" fill-opacity=".1"/>' +
+      '<path d="M21.5 30h21l-3 9.5h-15z" fill="currentColor" fill-opacity=".22"/>' +
+      '<path d="M28 39.5h8v8h-8z" fill="currentColor" fill-opacity=".22"/>' +
+      '<path d="M24 47.5h16" stroke-width="3.4"/>' +
+      '<path d="M26 33.5h12" stroke-width="1.6" opacity=".55"/>' +
+      '<path d="M25 32.5v5" stroke-width="1.6" opacity=".4"/>' +
+      '<circle class="faucet__drip" cx="32" cy="43.5" r="1.9" fill="currentColor" stroke="none"/>' +
       '<g class="faucet__lever">' +
-      '<circle cx="32" cy="17" r="6.5" fill="currentColor" fill-opacity=".22"/>' +
-      '<path d="M32 17h13" stroke-width="4"/>' +
+      '<circle cx="32" cy="16.5" r="6.6" fill="currentColor" fill-opacity=".24"/>' +
+      '<circle cx="32" cy="16.5" r="2" fill="#171029" stroke="none"/>' +
+      '<path d="M32 16.5h14" stroke-width="4.2"/>' +
       "</g>" +
       "</svg>";
 
@@ -237,12 +256,17 @@
     var gameTime = 0;
     var closedCount = 0;
     var nextSpawnAt = 0.6;
+    var pendingSpawn = null;
+    var lastCloseAt = -10;
+    var comboCount = 0;
+    var gate = false;
     var hudClock = 0;
     var lastFrame = 0;
     var raf = 0;
     var visible = true;
     var particles = [];
     var bubbles = [];
+    var ripples = [];
     var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     var best = readBest();
     var gyroSeen = false;
@@ -300,6 +324,10 @@
       if (els.time) els.time.textContent = formatTime(gameTime);
       if (els.open) els.open.textContent = String(open);
       if (els.closed) els.closed.textContent = String(closedCount);
+      if (els.rate) {
+        var rate = 1.35 / spawnDelay(gameTime);
+        els.rate.textContent = "×" + rate.toFixed(1).replace(".", ",");
+      }
       if (els.best) els.best.textContent = formatTime(best.seconds);
       if (els.meterFill) els.meterFill.style.width = Math.min(100, percent) + "%";
       if (els.percent) els.percent.textContent = percent + "%";
@@ -327,6 +355,7 @@
           el: button,
           index: i,
           open: false,
+          pending: false,
           openAt: 0,
           closedUntil: 0,
           nextSplash: 0,
@@ -344,10 +373,31 @@
       if (f.open) {
         closeFaucet(index);
       } else {
+        clearImminent(f);
         openFaucet(f);
+        bumpFaucet(f);
         paintHud();
         announce("Grifo abierto. Toca otra vez para cerrarlo.");
       }
+    }
+
+    function bumpFaucet(faucet) {
+      faucet.el.classList.remove("is-bumped");
+      void faucet.el.offsetWidth;
+      faucet.el.classList.add("is-bumped");
+      window.setTimeout(function () {
+        faucet.el.classList.remove("is-bumped");
+      }, 220);
+    }
+
+    function markImminent(faucet) {
+      faucet.pending = true;
+      faucet.el.classList.add("is-imminent");
+    }
+
+    function clearImminent(faucet) {
+      faucet.pending = false;
+      faucet.el.classList.remove("is-imminent");
     }
 
     function applyOpen(faucet, open) {
@@ -364,9 +414,22 @@
     }
 
     function openFaucet(faucet) {
+      clearImminent(faucet);
       applyOpen(faucet, true);
       faucet.openAt = gameTime;
       faucet.nextSplash = 0;
+      fx.play("open");
+    }
+
+    function rippleAt(faucet) {
+      var cols = model.getCols();
+      var col = clamp(Math.round((faucet.spoutX / Math.max(1, W)) * (cols - 1)), 0, cols - 1);
+      var surfaceY = H - model.surfaceAt(col);
+      ripples.push({ x: faucet.spoutX, t: 0, life: 0.55 });
+      if (surfaceY < H) {
+        model.splash(clamp(col + (Math.random() < 0.5 ? -1 : 1), 0, cols - 1), 26);
+        spawnDroplets(faucet.spoutX, surfaceY, 7);
+      }
     }
 
     function closeFaucet(index) {
@@ -376,6 +439,16 @@
       f.closedUntil = gameTime + 0.3;
       closedCount += 1;
       if (navigator.vibrate) navigator.vibrate(18);
+      fx.play("close");
+      rippleAt(f);
+      var fast = gameTime - f.openAt <= fastWindow;
+      if (fast && gameTime - lastCloseAt <= quickWindow) comboCount += 1;
+      else if (fast) comboCount = 1;
+      else comboCount = 0;
+      lastCloseAt = gameTime;
+      if (comboCount >= 2) {
+        fx.callout(rootEl, "¡Rápido! ×" + comboCount, { color: "#8fe8ff", top: 20 });
+      }
       paintHud();
       var remaining = countOpen();
       announce(
@@ -388,25 +461,59 @@
       );
     }
 
-    function openRandom() {
+    function telegraphLead() {
+      return Math.max(0.16, Math.min(0.42, spawnDelay(gameTime) * 0.42));
+    }
+
+    function spawnCandidates() {
       var candidates = [];
       for (var i = 0; i < faucets.length; i += 1) {
         var f = faucets[i];
         if (!f.open && gameTime >= f.closedUntil) candidates.push(f);
       }
-      if (!candidates.length) return false;
-      var chosen = candidates[Math.floor(Math.random() * candidates.length)];
-      openFaucet(chosen);
+      return candidates;
+    }
+
+    function scheduleSpawn() {
+      var candidates = spawnCandidates();
+      if (!candidates.length) {
+        nextSpawnAt = gameTime + telegraphLead() + 0.05;
+        return false;
+      }
+      var picked = [candidates[Math.floor(Math.random() * candidates.length)]];
+      if (gameTime > 22 && Math.random() < Math.min(0.38, (gameTime - 22) / 140)) {
+        var rest = candidates.filter(function (f) {
+          return f !== picked[0];
+        });
+        if (rest.length) picked.push(rest[Math.floor(Math.random() * rest.length)]);
+      }
+      for (var i = 0; i < picked.length; i += 1) markImminent(picked[i]);
+      pendingSpawn = { at: nextSpawnAt, targets: picked };
+      fx.play("warn");
       return true;
     }
 
-    function tickSpawn() {
-      if (gameTime < nextSpawnAt) return;
-      openRandom();
-      if (gameTime > 22 && Math.random() < Math.min(0.38, (gameTime - 22) / 140)) {
-        openRandom();
+    function fireSpawn() {
+      if (!pendingSpawn) return;
+      var targets = pendingSpawn.targets;
+      pendingSpawn = null;
+      for (var i = 0; i < targets.length; i += 1) {
+        var f = targets[i];
+        var wasPending = f.pending;
+        clearImminent(f);
+        if (!wasPending || f.open || gameTime < f.closedUntil) continue;
+        openFaucet(f);
       }
       nextSpawnAt = gameTime + spawnDelay(gameTime) * (0.82 + Math.random() * 0.36);
+    }
+
+    function tickSpawn() {
+      if (!pendingSpawn && gameTime >= nextSpawnAt - telegraphLead()) {
+        scheduleSpawn();
+      }
+      if (pendingSpawn && gameTime >= pendingSpawn.at) {
+        fireSpawn();
+      }
     }
 
     function screenAngle() {
@@ -532,6 +639,13 @@
       ctx.strokeStyle = "rgba(255,255,255,0.045)";
       ctx.lineWidth = 1;
       var tile = 52;
+      for (var ty = 0; ty < H; ty += tile) {
+        for (var tx = 0; tx < W; tx += tile) {
+          if (((Math.round(tx / tile) + Math.round(ty / tile)) & 1) === 0) continue;
+          ctx.fillStyle = "rgba(255,255,255,0.022)";
+          ctx.fillRect(tx + 1, ty + 1, tile - 1, tile - 1);
+        }
+      }
       ctx.beginPath();
       for (var x = 0; x <= W; x += tile) {
         ctx.moveTo(x + 0.5, 0);
@@ -607,6 +721,16 @@
       ctx.strokeStyle = "rgba(230,255,255,0.92)";
       ctx.lineWidth = 2;
       ctx.stroke();
+
+      ctx.fillStyle = "rgba(240,255,255,0.5)";
+      for (i = 0; i < cols; i += 4) {
+        var foamX = (i / (cols - 1)) * W;
+        var foamY = H - model.surfaceAt(i);
+        var foamWob = reduceMotion ? 0 : Math.sin(t * 2.4 + i * 0.9) * 1.4;
+        ctx.beginPath();
+        ctx.arc(foamX, foamY - 1.5 + foamWob, 1.1 + (i % 3) * 0.4, 0, Math.PI * 2);
+        ctx.fill();
+      }
     }
 
     function drawStreams(t) {
@@ -666,19 +790,23 @@
       }
     }
 
-    function spawnDroplet(x, y) {
+    function spawnDroplets(x, y, count) {
       if (reduceMotion) return;
-      var count = 1 + Math.floor(Math.random() * 2);
+      var wide = count > 3;
       for (var i = 0; i < count; i += 1) {
         particles.push({
-          x: x + (Math.random() - 0.5) * 8,
+          x: x + (Math.random() - 0.5) * (wide ? 18 : 8),
           y: y - 2,
-          vx: (Math.random() - 0.5) * 70,
-          vy: -50 - Math.random() * 70,
-          life: 0.45 + Math.random() * 0.35,
-          r: 1 + Math.random() * 1.8
+          vx: (Math.random() - 0.5) * (wide ? 130 : 70),
+          vy: (wide ? -60 : -50) - Math.random() * 110,
+          life: 0.42 + Math.random() * 0.37,
+          r: 1 + Math.random() * 1.9
         });
       }
+    }
+
+    function spawnDroplet(x, y) {
+      spawnDroplets(x, y, 1 + Math.floor(Math.random() * 2));
     }
 
     function updateEffects(dt) {
@@ -733,6 +861,11 @@
         }
       }
 
+      for (var r = ripples.length - 1; r >= 0; r -= 1) {
+        ripples[r].t += dt;
+        if (ripples[r].t >= ripples[r].life) ripples.splice(r, 1);
+      }
+
       if (particles.length > 90) particles.splice(0, particles.length - 90);
     }
 
@@ -759,12 +892,42 @@
     }
 
     function drawWarning(t) {
-      var alpha = 0.12 + Math.sin(t * 3) * 0.05;
+      var ratio = model.fillRatio();
+      var near = clamp((ratio - 0.72) / 0.28, 0, 1);
+      var pulse = reduceMotion ? 0 : Math.sin(t * 3) * 0.04;
+      var alpha = 0.12 + near * 0.16 + pulse;
       var g = ctx.createLinearGradient(0, 0, 0, 46);
       g.addColorStop(0, "rgba(255,107,94," + Math.max(0.04, alpha) + ")");
       g.addColorStop(1, "rgba(255,107,94,0)");
       ctx.fillStyle = g;
       ctx.fillRect(0, 0, W, 46);
+      var v = ctx.createRadialGradient(
+        W / 2,
+        H / 2,
+        Math.min(W, H) * 0.32,
+        W / 2,
+        H / 2,
+        Math.max(W, H) * 0.74
+      );
+      v.addColorStop(0, "rgba(255,80,70,0)");
+      v.addColorStop(1, "rgba(255,80,70," + (0.1 + near * 0.24 + pulse) + ")");
+      ctx.fillStyle = v;
+      ctx.fillRect(0, 0, W, H);
+    }
+
+    function drawRipples() {
+      var cols = model.getCols();
+      for (var i = 0; i < ripples.length; i += 1) {
+        var r = ripples[i];
+        var p = Math.min(1, r.t / r.life);
+        var col = clamp(Math.round((r.x / Math.max(1, W)) * (cols - 1)), 0, cols - 1);
+        var y = H - model.surfaceAt(col);
+        ctx.beginPath();
+        ctx.ellipse(r.x, y, 8 + p * 46, 2.4 + p * 5, 0, 0, Math.PI * 2);
+        ctx.strokeStyle = "rgba(200,250,255," + 0.6 * (1 - p) + ")";
+        ctx.lineWidth = 1.6;
+        ctx.stroke();
+      }
     }
 
     function draw(now) {
@@ -773,6 +936,7 @@
       drawWall();
       drawWater(t);
       drawStreams(t);
+      drawRipples();
       drawParticles();
       drawBubbles();
       if (model.fillRatio() > 0.72) drawWarning(t);
@@ -780,7 +944,7 @@
 
     function frame(now) {
       raf = 0;
-      if (!running || !visible) return;
+      if (!running || !visible || gate) return;
       raf = window.requestAnimationFrame(frame);
       if (!lastFrame) lastFrame = now;
       var dt = Math.min(0.05, Math.max(0, (now - lastFrame) / 1000));
@@ -808,7 +972,7 @@
     }
 
     function startLoop() {
-      if (raf || !running || !visible) return;
+      if (raf || !running || !visible || gate) return;
       lastFrame = 0;
       raf = window.requestAnimationFrame(frame);
     }
@@ -825,20 +989,25 @@
       enableGyro();
       if (els.start) els.start.hidden = true;
       if (els.end) els.end.hidden = true;
-      if (els.grid) els.grid.inert = false;
+      if (els.grid) els.grid.inert = gate;
       if (els.fullscreen) els.fullscreen.blur();
       model.reset();
       model.resize(W, H);
+      pendingSpawn = null;
       for (var i = 0; i < faucets.length; i += 1) {
+        clearImminent(faucets[i]);
         faucets[i].closedUntil = 0;
         faucets[i].openAt = 0;
         applyOpen(faucets[i], false);
       }
       particles.length = 0;
       bubbles.length = 0;
+      ripples.length = 0;
       closedCount = 0;
       gameTime = 0;
       nextSpawnAt = 0.6;
+      lastCloseAt = -10;
+      comboCount = 0;
       hudClock = 0;
       lastFrame = 0;
       running = true;
@@ -853,6 +1022,8 @@
       if (!running) return;
       running = false;
       stopLoop();
+      pendingSpawn = null;
+      for (var i = 0; i < faucets.length; i += 1) clearImminent(faucets[i]);
       var seconds = Math.round(gameTime);
       var record = saveBest(seconds, closedCount);
       model.addWater(H);
@@ -873,6 +1044,10 @@
           " · " +
           countLabel(best.closed, "grifo cerrado", "grifos cerrados");
       }
+      if (els.endStars) {
+        els.endStars.hidden = !record;
+        els.endStars.innerHTML = record ? "<span>★</span><span>★</span><span>★</span>" : "";
+      }
       if (els.end) els.end.hidden = false;
       if (els.grid) els.grid.inert = true;
       announce(
@@ -885,6 +1060,12 @@
       if (navigator.vibrate) navigator.vibrate([60, 50, 90]);
       draw(performance.now());
       if (els.again) els.again.focus({ preventScroll: true });
+      if (record) {
+        fx.play("win");
+        fx.confetti(rootEl, { colors: ["#79e2ff", "#c8ff3e", "#ffd84d", "#fff6e8"] });
+      } else {
+        fx.play("splash");
+      }
     }
 
     function nativeFullscreen() {
@@ -902,6 +1083,41 @@
       return ua.indexOf("Macintosh") !== -1 && navigator.maxTouchPoints > 1;
     }
 
+    function isPortrait() {
+      return window.innerHeight > window.innerWidth;
+    }
+
+    function lockLandscape() {
+      var orientation = window.screen && window.screen.orientation;
+      if (!orientation || typeof orientation.lock !== "function") return;
+      try {
+        var result = orientation.lock("landscape");
+        if (result && typeof result.catch === "function") result.catch(function () {});
+      } catch (error) {}
+    }
+
+    function unlockOrientation() {
+      var orientation = window.screen && window.screen.orientation;
+      if (orientation && typeof orientation.unlock === "function") {
+        try {
+          orientation.unlock();
+        } catch (error) {}
+      }
+    }
+
+    function syncOrientationGate() {
+      var active = (!!nativeFullscreen() || isImmersive()) && isPortrait();
+      if (active === gate) return;
+      gate = active;
+      if (els.rotate) els.rotate.hidden = !active;
+      if (els.grid) els.grid.inert = active || !running;
+      if (running) {
+        if (active) stopLoop();
+        else startLoop();
+      }
+      if (active) announce("Gira el dispositivo: el juego va en horizontal.");
+    }
+
     function syncFullscreen() {
       var active = !!nativeFullscreen() || isImmersive();
       if (els.fullscreen) {
@@ -910,9 +1126,13 @@
           els.fullscreenLabel.textContent = active ? "Salir" : "Pantalla completa";
         }
       }
+      if (nativeFullscreen()) lockLandscape();
+      else unlockOrientation();
+      syncOrientationGate();
       window.setTimeout(function () {
         resizeCanvas();
         layoutFaucets();
+        syncOrientationGate();
         if (!running) draw(performance.now());
       }, 70);
     }
@@ -976,6 +1196,11 @@
     if (els.begin) els.begin.addEventListener("click", startGame);
     if (els.restart) els.restart.addEventListener("click", startGame);
     if (els.again) els.again.addEventListener("click", startGame);
+    if (els.exitRotate) {
+      els.exitRotate.addEventListener("click", function () {
+        exitFullscreen();
+      });
+    }
 
     if (els.fullscreen) {
       els.fullscreen.addEventListener("click", function () {
@@ -994,6 +1219,13 @@
         return;
       }
       if (nativeFullscreen()) exitFullscreen();
+    });
+    document.addEventListener("keydown", function (event) {
+      if (event.key !== "Tab") return;
+      var box = null;
+      if (els.end && !els.end.hidden) box = els.end.querySelector('[role="dialog"]');
+      else if (els.start && !els.start.hidden) box = els.start.querySelector('[role="dialog"]');
+      if (box) fx.trapFocus(box, event);
     });
     document.addEventListener("keydown", onKeyDown);
     document.addEventListener("keyup", onKeyUp);
@@ -1021,7 +1253,9 @@
     window.addEventListener("orientationchange", function () {
       window.setTimeout(resizeCanvas, 150);
       window.setTimeout(layoutFaucets, 180);
+      window.setTimeout(syncOrientationGate, 160);
     });
+    window.addEventListener("resize", syncOrientationGate);
 
     if ("IntersectionObserver" in window) {
       var observer = new IntersectionObserver(

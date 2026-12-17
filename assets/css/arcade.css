@@ -3004,4 +3004,97 @@ html[data-theme="dark"] .level-chip .level-chip__stars {
   }
 }
 
+/* ==========================================================================
+   Cierra el Grifo — aviso previo, ritmo y agua viva
+   ========================================================================== */
+.game--faucet .game__stats {
+  flex-wrap: wrap;
+  justify-content: flex-end;
+}
+
+.game--faucet [data-fg-rate] {
+  color: var(--sky);
+}
+
+.faucet__drip {
+  opacity: 0;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.faucet.is-imminent {
+  color: #fff6e8;
+  filter: drop-shadow(0 0 12px rgba(255, 216, 77, 0.75))
+    drop-shadow(0 5px 0 rgba(0, 0, 0, 0.35));
+}
+
+.faucet.is-imminent::after {
+  content: "";
+  position: absolute;
+  inset: 13%;
+  border: 2px dashed var(--yellow);
+  border-radius: 50%;
+  pointer-events: none;
+  animation: faucet-warn 0.75s linear infinite;
+}
+
+.faucet.is-imminent .faucet__drip {
+  opacity: 1;
+  animation: faucet-drip 0.5s ease-in infinite;
+}
+
+@keyframes faucet-warn {
+  0% {
+    transform: scale(1.05) rotate(0deg);
+    opacity: 0.9;
+  }
+  100% {
+    transform: scale(0.9) rotate(30deg);
+    opacity: 0.3;
+  }
+}
+
+@keyframes faucet-drip {
+  0% {
+    transform: translateY(-5px);
+    opacity: 0;
+  }
+  35% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(7px);
+    opacity: 0;
+  }
+}
+
+.faucet.is-bumped {
+  animation: faucet-bump 0.2s ease;
+}
+
+@keyframes faucet-bump {
+  0% {
+    transform: scale(1);
+  }
+  40% {
+    transform: scale(0.9, 1.07);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .faucet.is-imminent::after,
+  .faucet.is-imminent .faucet__drip,
+  .faucet.is-bumped {
+    animation: none;
+  }
+
+  .faucet.is-imminent .faucet__drip {
+    opacity: 1;
+  }
+}
+
+
 
