@@ -877,6 +877,11 @@
     }
     groundHatch(ctx, x + o.w / 2, gy, o.w + 4, 0.7);
 
+    // Coche muy levemente más grande (6 %), manteniendo su base en el suelo
+    ctx.save();
+    ctx.translate(x + o.w / 2, baseY);
+    ctx.scale(1.06, 1.06);
+    ctx.translate(-(x + o.w / 2), -baseY);
     inkLine(ctx, 2.3);
     ctx.beginPath();
     ctx.moveTo(x + 4, baseY - 5);
@@ -950,6 +955,7 @@
     ctx.moveTo(x - 2.4, baseY - 9);
     ctx.lineTo(x - 0.4, baseY - 9.8);
     ctx.stroke();
+    ctx.restore();
   }
 
   function drawPaloma(ctx, o, gy, ambient, reduce) {
