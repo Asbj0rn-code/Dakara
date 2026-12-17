@@ -1682,7 +1682,7 @@
     }
 
     // Ciclista, obstáculos, semillas y chispas unos píxeles más abajo
-    var eg = gy + 4;
+    var eg = gy + 9;
     var si;
     for (si = 0; si < world.seeds.length; si += 1) drawSeed(ctx, world.seeds[si], eg, ambient, reduce);
 
