@@ -84,3 +84,5 @@ Objetivo: añadir «Ruta Verde» como quinto juego del arcade web: un runner inf
 - L51. Aplicado: `drawAuto` dibuja la carrocería, ventana, ruedas, luz y rayitas con una escala 1.06 alrededor de su base central (la sombra, el halo y el humo quedan igual); la hitbox no cambia (58×30). `ruta-verde.js` sube a `?v=20261218g`.
 - L52. Usuario: «Sigue siendo pequeño, el tamaño de la bici es mucho mayor que el coche».
 - L53. Aplicado: coche al tamaño de un coche junto a la bici: hitbox 92×46 (antes 58×30) y `drawAuto` dibuja el diseño base (58 uds) escalado a `o.w/58` desde su base izquierda, con halo proporcional; el hueco tras un coche sube (+0.14 s). Bot de simulación verificado a 3000 m. `ruta-verde.js` sube a `?v=20261218h`.
+- L54. Usuario: «Haz que el halo esté tan solo por delante del coche».
+- L55. Aplicado: `drawAuto` ya no usa `obstacleHalo` circular alrededor del coche; en su lugar dibuja un haz de luz (gradiente lineal crema que se desvanece) desde el faro hacia la izquierda, por delante del coche, proporcional a `o.w/58`. `ruta-verde.js` sube a `?v=20261218i`.

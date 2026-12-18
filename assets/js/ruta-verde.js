@@ -857,7 +857,24 @@
     var x = o.x;
     var baseY = gy + 2;
     var k;
-    obstacleHalo(ctx, x + o.w / 2, baseY - 22, Math.max(54, o.w * 0.72));
+    // Halo solo por delante del coche: haz de luz del faro hacia la izquierda
+    var cs = o.w / 58;
+    var hx = x + 4 * cs;
+    var hy = baseY - 11 * cs;
+    ctx.save();
+    var beam = ctx.createLinearGradient(hx, 0, hx - 40 * cs, 0);
+    beam.addColorStop(0, "rgba(255, 248, 230, 0.46)");
+    beam.addColorStop(0.55, "rgba(255, 248, 230, 0.2)");
+    beam.addColorStop(1, "rgba(255, 248, 230, 0)");
+    ctx.fillStyle = beam;
+    ctx.beginPath();
+    ctx.moveTo(hx, hy - 2);
+    ctx.lineTo(hx - 40 * cs, hy - 13 * cs);
+    ctx.lineTo(hx - 40 * cs, hy + 12 * cs);
+    ctx.lineTo(hx, hy + 2);
+    ctx.closePath();
+    ctx.fill();
+    ctx.restore();
     if (green < 0.96) {
       var smokeA = 0.7 * (1 - green * 0.6);
       for (k = 0; k < 3; k += 1) {
