@@ -286,6 +286,7 @@
       rate: rootEl.querySelector("[data-fg-rate]"),
       stageChip: rootEl.querySelector("[data-fg-stage-chip]"),
       stage: rootEl.querySelector("[data-fg-stage]"),
+      levelsRow: rootEl.querySelector("[data-fg-levels-row]"),
       levels: rootEl.querySelectorAll("[data-fg-level]"),
       startKicker: rootEl.querySelector("[data-fg-start-kicker]"),
       startTitle: rootEl.querySelector("[data-fg-start-title]"),
@@ -432,6 +433,9 @@
         );
       }
       rootEl.classList.toggle("is-extreme", level === "extreme");
+      /* La fila de selección de nivel solo se muestra fuera de la partida:
+         durante el juego el tablero aprovecha todo el alto disponible. */
+      if (els.levelsRow) els.levelsRow.hidden = running;
       if (els.startKicker) els.startKicker.textContent = copy.kicker;
       if (els.startTitle) els.startTitle.textContent = copy.title;
       if (els.startLead) els.startLead.textContent = copy.lead;
@@ -1195,7 +1199,9 @@
       resetRound(0);
       if (els.grid) els.grid.inert = gate;
       running = true;
-      paintHud();
+      paintLevelUi();
+      resizeCanvas();
+      layoutFaucets();
       announce(
         level === "extreme"
           ? "Nivel extremo en marcha. Solo en pantalla completa: cierra los grifos antes de que el agua llegue arriba."
@@ -1224,10 +1230,13 @@
       if (els.extremeGate) els.extremeGate.hidden = true;
       if (els.end) els.end.hidden = true;
       if (els.start) els.start.hidden = false;
+      paintLevelUi();
       applyStageGrid();
       resetRound(0.07);
       if (els.grid) els.grid.inert = true;
       paintLevelUi();
+      resizeCanvas();
+      layoutFaucets();
       draw(performance.now());
       announce(
         level === "extreme"
@@ -1244,12 +1253,15 @@
       stageIndex = 0;
       extremeGate = false;
       if (els.extremeGate) els.extremeGate.hidden = true;
+      paintLevelUi();
       applyStageGrid();
       resetRound(0.07);
       if (els.end) els.end.hidden = true;
       if (els.start) els.start.hidden = false;
       if (els.grid) els.grid.inert = true;
       paintLevelUi();
+      resizeCanvas();
+      layoutFaucets();
       draw(performance.now());
       announce("Has salido del nivel extremo. Vuelve a pantalla completa para jugar.");
       if (els.begin) els.begin.focus({ preventScroll: true });
@@ -1282,6 +1294,9 @@
       var record = saveBest(seconds, closedCount);
       model.addWater(H);
       model.resize(W, H);
+      paintLevelUi();
+      resizeCanvas();
+      layoutFaucets();
       paintHud();
       if (els.endKicker) {
         els.endKicker.textContent = record
