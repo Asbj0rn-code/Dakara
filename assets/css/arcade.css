@@ -2147,8 +2147,10 @@ body.is-locked {
   }
 }
 
-/* Escritorio y tablet apaisados: HUD arriba y tanque a todo el ancho */
-@media (orientation: landscape) and (min-width: 900px) {
+/* En apaisado el HUD (título, marcador, opciones y acciones) va en una
+   barra superior a todo el ancho y el tanque debajo: nunca en barra
+   lateral. Cubre escritorio, tablet y móvil en pantalla completa. */
+@media (orientation: landscape) and (min-width: 720px) {
   .game--faucet,
   .game--faucet.is-immersive,
   .game--faucet:fullscreen,
@@ -2165,6 +2167,7 @@ body.is-locked {
   .game--faucet:fullscreen .game__rail,
   .game--faucet:-webkit-full-screen .game__rail {
     display: flex;
+    flex: 0 0 auto;
     flex-direction: column;
     border-right: 0;
     overflow: visible;
@@ -2224,6 +2227,75 @@ body.is-locked {
   .game--faucet:-webkit-full-screen .game__board {
     flex: 1;
     min-height: 0;
+  }
+}
+
+/* Móvil apaisado en pantalla completa (menos de 720px): misma barra
+   superior en lugar de la rejilla lateral de pantalla completa. */
+@media (orientation: landscape) and (max-width: 719.98px) {
+  .game--faucet.is-immersive,
+  .game--faucet:fullscreen,
+  .game--faucet:-webkit-full-screen {
+    display: flex;
+    flex-direction: column;
+    grid-template-columns: none;
+    grid-template-rows: none;
+    grid-template-areas: none;
+  }
+
+  .game--faucet.is-immersive .game__rail,
+  .game--faucet:fullscreen .game__rail,
+  .game--faucet:-webkit-full-screen .game__rail {
+    display: flex;
+    flex: 0 0 auto;
+    flex-direction: column;
+    border-right: 0;
+    overflow: visible;
+  }
+
+  .game--faucet.is-immersive .game__bar,
+  .game--faucet:fullscreen .game__bar,
+  .game--faucet:-webkit-full-screen .game__bar {
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 14px;
+  }
+
+  .game--faucet.is-immersive .game__stats,
+  .game--faucet:fullscreen .game__stats,
+  .game--faucet:-webkit-full-screen .game__stats {
+    display: flex;
+    flex-wrap: wrap;
+    margin-left: auto;
+  }
+
+  .game--faucet.is-immersive .game__actions,
+  .game--faucet:fullscreen .game__actions,
+  .game--faucet:-webkit-full-screen .game__actions {
+    width: auto;
+    flex-direction: row;
+  }
+
+  .game--faucet.is-immersive .game__actions .btn,
+  .game--faucet:fullscreen .game__actions .btn,
+  .game--faucet:-webkit-full-screen .game__actions .btn {
+    width: auto;
+  }
+
+  .game--faucet.is-immersive .game__board,
+  .game--faucet:fullscreen .game__board,
+  .game--faucet:-webkit-full-screen .game__board {
+    grid-area: auto;
+    flex: 1;
+    min-height: 0;
+  }
+
+  .game--faucet.is-immersive .game__foot,
+  .game--faucet:fullscreen .game__foot,
+  .game--faucet:-webkit-full-screen .game__foot {
+    grid-area: auto;
   }
 }
 
