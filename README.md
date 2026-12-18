@@ -23,7 +23,7 @@ HTML, CSS y JavaScript sin compilación ni dependencias. Se puede abrir en un na
 │   ├── css/arcade.css      Hub de juegos, cartas, tanque de agua y juegos (juegos.html y portada)
 │   ├── js/main.js          Navegación, tema, formulario, interacciones
 │   ├── js/arcade.js        Recicla Match: tablero, marcador y pantalla completa
-│   ├── js/grifos.js        Cierra el Grifo: grifos, agua y giroscopio
+│   ├── js/grifos.js        Cierra el Grifo: grifos, agua, giroscopio y nivel extremo
 │   ├── js/reto-verde.js    Reto Verde: packs de preguntas ODS, curiosidades y récord
 │   ├── js/elige-verde.js   Elige Verde: decisiones cotidianas y tres pilares
 │   ├── js/ruta-verde.js    Ruta Verde: runner de bicicleta, semillas y árboles
@@ -64,7 +64,7 @@ El plan de empresa original (`.pdf`) **no se versiona**: está excluido en `.git
 - **Textos y secciones**: editar el HTML de la página correspondiente.
 - **Colores, tipografía y espaciado**: tokens CSS al inicio de `assets/css/styles.css`.
 - **Comportamiento**: `assets/js/main.js` (sin dependencias).
-- **Juegos**: `assets/js/arcade.js` (niveles en `LEVELS`, residuos y destinos en `RESIDUES`/`STREAMS`), `assets/js/grifos.js` (grifos, agua e inclinación), `assets/js/reto-verde.js` (9 packs y 48 preguntas ODS con su curiosidad y fuente), `assets/js/elige-verde.js` (decisiones cotidianas y tres pilares), `assets/js/ruta-verde.js` (runner de bicicleta, semillas y árboles) y `assets/css/arcade.css` (hub, tablero, tanque, cuestionario y juegos).
+- **Juegos**: `assets/js/arcade.js` (niveles en `LEVELS`, residuos y destinos en `RESIDUES`/`STREAMS`), `assets/js/grifos.js` (grifos, agua, inclinación y nivel extremo), `assets/js/reto-verde.js` (9 packs y 48 preguntas ODS con su curiosidad y fuente), `assets/js/elige-verde.js` (decisiones cotidianas y tres pilares), `assets/js/ruta-verde.js` (runner de bicicleta, semillas y árboles) y `assets/css/arcade.css` (hub, tablero, tanque, cuestionario y juegos).
 - **Tema**: oscuro por defecto; la elección del usuario se guarda en `localStorage` (`dakara-theme`).
 - **Caché**: las hojas de estilo y los scripts se referencian con `?v=YYYYMMDDx`; al publicar cambios de CSS o JS conviene subir ese sufijo para forzar la recarga.
 

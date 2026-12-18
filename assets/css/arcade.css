@@ -3304,6 +3304,56 @@ html[data-theme="dark"] .level-chip .level-chip__stars {
 }
 
 /* ==========================================================================
+   Cierra el Grifo — nivel extremo (solo pantalla completa)
+   ========================================================================== */
+.game--faucet [hidden] {
+  display: none;
+}
+
+.faucet-start__note {
+  margin: 0 0 12px;
+  color: var(--muted);
+  font-size: 0.8rem;
+  line-height: 1.45;
+  text-align: center;
+}
+
+.game--faucet .level-chip[data-fg-level="extreme"][aria-pressed="true"] {
+  background: var(--coral);
+  color: #171029;
+  border-color: #171029;
+}
+
+.game--faucet .level-chip[data-fg-level="extreme"][aria-pressed="true"] span {
+  color: #171029;
+  opacity: 0.8;
+}
+
+.game--faucet.is-extreme [data-fg-stage] {
+  color: var(--yellow);
+}
+
+/* El récord del panel final sigue visible en pantalla completa. */
+.game--faucet.is-immersive .win__panel .game__hint,
+.game--faucet:fullscreen .win__panel .game__hint,
+.game--faucet:-webkit-full-screen .win__panel .game__hint {
+  display: block;
+}
+
+.game__rotate-icon--extreme {
+  transform: none;
+  color: var(--coral);
+}
+
+.game__rotate-panel .btn-row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+  margin-top: 4px;
+}
+
+/* ==========================================================================
    Reto Verde — barajado, repaso, anillo y animaciones de pregunta
    ========================================================================== */
 .quiz-card.is-entering {

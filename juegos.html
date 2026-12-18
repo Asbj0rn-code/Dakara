@@ -18,7 +18,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bungee&family=Silkscreen:wght@400;700&family=Sora:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/css/styles.css?v=20261214b">
-<link rel="stylesheet" href="assets/css/arcade.css?v=20261217y">
+<link rel="stylesheet" href="assets/css/arcade.css?v=20261218c">
 </head>
 <body>
 <a class="skip-link" href="#contenido">Saltar al contenido</a>
@@ -39,7 +39,7 @@
       <a href="colabora.html">Colabora</a>
       <a href="noticias.html">Noticias</a>
       <a href="contacto.html">Contacto</a>
-      <a class="nav-play" href="juegos.html?v=20261218a" aria-current="page"><svg class="nav-play__icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M8.5 5.2v13.6L20 12Z"/></svg>Juegos</a>
+      <a class="nav-play" href="juegos.html?v=20261218c" aria-current="page"><svg class="nav-play__icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M8.5 5.2v13.6L20 12Z"/></svg>Juegos</a>
     </nav>
     <a class="btn site-header__cta" href="colabora.html">Contratar</a>
     <button class="theme-toggle" type="button" aria-label="Activar modo claro" aria-pressed="true" data-theme-toggle>
@@ -453,7 +453,7 @@
       <div class="section-head">
         <div class="section-head__text">
           <h2>Cierra el Grifo</h2>
-          <p class="lead">Una cuadrícula de grifos se abre sola y el agua empieza a subir. Tócalos para cerrarlos antes de que la pantalla se inunde: cuanto más aguantes, más rápido se abren.</p>
+          <p class="lead">Una cuadrícula de grifos se abre sola y el agua empieza a subir. Tócalos para cerrarlos antes de que la pantalla se inunde: cuanto más aguantes, más rápido se abren. Incluye un nivel extremo, solo en pantalla completa, que empieza con 4 grifos y suma filas hasta 15.</p>
         </div>
         <div class="camp__tags">
           <span class="ods-badge ods-6">ODS 6</span>
@@ -470,6 +470,7 @@
                 <span class="stat-chip"><b data-fg-open>0</b><span>Abiertos</span></span>
                 <span class="stat-chip"><b data-fg-closed>0</b><span>Cerrados</span></span>
                 <span class="stat-chip"><b data-fg-rate>×1,0</b><span>Ritmo</span></span>
+                <span class="stat-chip" data-fg-stage-chip hidden><b data-fg-stage>1/4</b><span>Fase</span></span>
                 <span class="stat-chip"><b data-fg-best>0:00</b><span>Récord</span></span>
               </div>
               <div class="game__actions">
@@ -478,6 +479,14 @@
                   <span data-fg-fullscreen-label>Pantalla completa</span>
                 </button>
                 <button class="btn btn--sound" type="button" data-sound-toggle aria-pressed="true" aria-label="Sonido" title="Silenciar sonido"><span aria-hidden="true" data-sound-icon>🔊</span></button>
+              </div>
+            </div>
+
+            <div class="game__levels game__levels--faucet">
+              <span class="game__levels-label">Elige nivel</span>
+              <div class="level-picker" data-fg-levels role="group" aria-label="Niveles de Cierra el Grifo">
+                <button class="level-chip" type="button" data-fg-level="normal" aria-pressed="true"><b>Normal</b><span>Clásico · 8 grifos</span></button>
+                <button class="level-chip" type="button" data-fg-level="extreme" aria-pressed="false"><b>Extremo</b><span>Solo pantalla completa</span></button>
               </div>
             </div>
 
@@ -494,14 +503,15 @@
 
             <div class="win faucet-start" data-fg-start>
               <div class="win__panel faucet-start__panel" role="dialog" aria-modal="true" aria-labelledby="grifo-start-title">
-                <p class="win__kicker">ODS 6 · Agua limpia</p>
-                <h3 id="grifo-start-title">No dejes que se inunde</h3>
-                <p class="faucet-start__lead">Los grifos se abren solos y el nivel no baja. Ciérralos con un toque antes de que el agua llegue al borde.</p>
+                <p class="win__kicker" data-fg-start-kicker>ODS 6 · Agua limpia</p>
+                <h3 id="grifo-start-title" data-fg-start-title>No dejes que se inunde</h3>
+                <p class="faucet-start__lead" data-fg-start-lead>Los grifos se abren solos y el nivel no baja. Ciérralos con un toque antes de que el agua llegue al borde.</p>
                 <ul class="faucet-start__list">
-                  <li><b>1</b><span>Toca un grifo abierto para cerrarlo.</span></li>
-                  <li><b>2</b><span>Cada grifo abierto sube el agua.</span></li>
-                  <li><b>3</b><span>Se abren cada vez más rápido.</span></li>
+                  <li><b>1</b><span data-fg-start-step>Toca un grifo abierto para cerrarlo.</span></li>
+                  <li><b>2</b><span data-fg-start-step>Cada grifo abierto sube el agua.</span></li>
+                  <li><b>3</b><span data-fg-start-step>Se abren cada vez más rápido.</span></li>
                 </ul>
+                <p class="faucet-start__note" data-fg-start-note hidden>Se abrirá la pantalla completa al empezar.</p>
                 <button class="btn" type="button" data-fg-begin>Empezar</button>
               </div>
             </div>
@@ -539,8 +549,25 @@
             </div>
           </div>
 
+          <div class="game__rotate game__rotate--extreme" data-fg-extreme-gate hidden>
+            <div class="game__rotate-panel" role="dialog" aria-modal="true" aria-labelledby="grifo-extreme-gate-title">
+              <svg class="game__rotate-icon game__rotate-icon--extreme" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+                <path d="M25 10H10v15"/>
+                <path d="M39 10h15v15"/>
+                <path d="M54 39v15H39"/>
+                <path d="M10 39v15h15"/>
+              </svg>
+              <h3 id="grifo-extreme-gate-title">Pantalla completa obligatoria</h3>
+              <p>El nivel extremo solo se juega en pantalla completa. Vuelve a pantalla completa para seguir o sal del nivel.</p>
+              <div class="btn-row">
+                <button class="btn btn--on-dark" type="button" data-fg-extreme-resume>Volver a pantalla completa</button>
+                <button class="btn btn--ghost" type="button" data-fg-extreme-quit>Salir del nivel extremo</button>
+              </div>
+            </div>
+          </div>
+
           <div class="game__foot">
-            <p class="game__hint">Toca los grifos abiertos para cerrarlos. El nivel no baja: solo puedes frenarlo.</p>
+            <p class="game__hint" data-fg-hint>Toca los grifos abiertos para cerrarlos. El nivel no baja: solo puedes frenarlo.</p>
             <p class="game__status" data-fg-status role="status" aria-live="polite"></p>
           </div>
         </div>
@@ -557,6 +584,7 @@
             <li><b>Cierra cada grifo abierto</b> con un toque. El grifo se ilumina en coral cuando está abierto.</li>
             <li><b>El agua sube mientras haya grifos abiertos</b>; si los cierras todos, el nivel se detiene.</li>
             <li><b>La presión aumenta</b>: cada vez se abren más rápido y, al final, pueden abrirse de dos en dos.</li>
+            <li><b>Nivel extremo</b>: solo se juega en pantalla completa. Empieza con 4 grifos y suma filas al subir el ritmo: con ×1,4 pasa a dos filas de 4; con ×1,8, a dos filas de 5; y con ×2,3, a tres filas de 5.</li>
             <li><b>Si el agua llega al borde</b>, la partida termina. Tu marca es el tiempo que aguantas y los grifos que cierras.</li>
           </ol>
         </div>
@@ -1044,7 +1072,7 @@
         <div><h3>Empresa</h3><ul><li><a href="empresa.html">Quiénes somos</a></li><li><a href="empresa.html#equipo">Equipo</a></li><li><a href="noticias.html">Noticias</a></li><li><a href="contacto.html">Contacto</a></li></ul></div>
         <div><h3>Campañas</h3><ul><li><a href="gamejams.html">Game Jams</a></li>
             <li><a href="ediciones.html">Ediciones pasadas</a></li><li><a href="campanas.html#recicla">Recicla y Gana</a></li><li><a href="campanas.html#ecoarcade">Eco-Arcade</a></li><li><a href="campanas.html#desperdicio">No Desperdicies</a></li></ul></div>
-        <div><h3>Juega</h3><ul><li><a href="juegos.html?v=20261218a">Arcade web</a></li><li><a href="juegos.html?v=20261218a#recicla-match">Recicla Match</a></li><li><a href="juegos.html?v=20261218a#cierra-el-grifo">Cierra el Grifo</a></li><li><a href="juegos.html?v=20261218a#reto-verde">Reto Verde</a></li><li><a href="juegos.html?v=20261218a#elige-verde">Elige Verde</a></li><li><a href="juegos.html?v=20261218a#ruta-verde">Ruta Verde</a></li><li><a href="juegos.html?v=20261218a#proximamente">Próximamente</a></li></ul></div>
+        <div><h3>Juega</h3><ul><li><a href="juegos.html?v=20261218c">Arcade web</a></li><li><a href="juegos.html?v=20261218c#recicla-match">Recicla Match</a></li><li><a href="juegos.html?v=20261218c#cierra-el-grifo">Cierra el Grifo</a></li><li><a href="juegos.html?v=20261218c#reto-verde">Reto Verde</a></li><li><a href="juegos.html?v=20261218c#elige-verde">Elige Verde</a></li><li><a href="juegos.html?v=20261218c#ruta-verde">Ruta Verde</a></li><li><a href="juegos.html?v=20261218c#proximamente">Próximamente</a></li></ul></div>
       </nav>
       </div>
     </div>
@@ -1059,7 +1087,7 @@
 <script src="assets/js/arcade-fx.js?v=20261217e" defer></script>
 <script src="assets/js/ranking.js?v=20261217v" defer></script>
 <script src="assets/js/arcade.js?v=20261218a" defer></script>
-<script src="assets/js/grifos.js?v=20261217v" defer></script>
+<script src="assets/js/grifos.js?v=20261218b" defer></script>
 <script src="assets/js/reto-verde.js?v=20261217v" defer></script>
 <script src="assets/js/elige-verde.js?v=20261217h" defer></script>
 <script src="assets/js/ruta-verde.js?v=20261218i" defer></script>

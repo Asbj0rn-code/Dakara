@@ -7,8 +7,48 @@
 
   var COLS = 84;
   var FAUCET_COUNT = 8;
+  var MAX_FAUCETS = 15;
   var FILL_SECONDS = 58;
   var STORE_KEY = "dakara-grifos-best-v1";
+  var EXTREME_STORE_KEY = "dakara-grifos-extremo-best-v1";
+  var RANKING_BOARD = "cierra-el-grifo";
+  var RANKING_BOARD_EXTREME = "cierra-el-grifo-extremo";
+  /* Fases del nivel extremo: cada una se activa cuando el ritmo
+     (1.35 / spawnDelay) alcanza su umbral. */
+  var EXTREME_STAGES = [
+    { cols: 4, rows: 1, rate: 0 },
+    { cols: 4, rows: 2, rate: 1.4 },
+    { cols: 5, rows: 2, rate: 1.8 },
+    { cols: 5, rows: 3, rate: 2.3 }
+  ];
+  var LEVEL_COPY = {
+    normal: {
+      kicker: "ODS 6 · Agua limpia",
+      title: "No dejes que se inunde",
+      lead: "Los grifos se abren solos y el nivel no baja. Ciérralos con un toque antes de que el agua llegue al borde.",
+      steps: [
+        "Toca un grifo abierto para cerrarlo.",
+        "Cada grifo abierto sube el agua.",
+        "Se abren cada vez más rápido."
+      ],
+      begin: "Empezar",
+      beginFullscreen: "Empezar",
+      hint: "Toca los grifos abiertos para cerrarlos. El nivel no baja: solo puedes frenarlo."
+    },
+    extreme: {
+      kicker: "Nivel extremo · Solo pantalla completa",
+      title: "Modo extremo",
+      lead: "Empiezas con 4 grifos y el ritmo no deja de subir. Cuando sube la velocidad se añaden más grifos: otra fila de 4, luego dos filas de 5 y al final tres filas de 5.",
+      steps: [
+        "Solo se juega en pantalla completa.",
+        "Empiezas con 4 grifos en una fila.",
+        "Al subir el ritmo: 2 filas de 4, 2 filas de 5 y 3 filas de 5."
+      ],
+      begin: "Empezar",
+      beginFullscreen: "Jugar en pantalla completa",
+      hint: "Nivel extremo: empiezas con 4 grifos y se añaden filas al subir el ritmo. Solo en pantalla completa."
+    }
+  };
 
   function clamp(value, min, max) {
     return value < min ? min : value > max ? max : value;
@@ -26,6 +66,27 @@
 
   function spawnDelay(seconds) {
     return Math.max(0.3, 1.35 - Math.max(0, seconds) * 0.018);
+  }
+
+  function rateAt(seconds) {
+    return 1.35 / spawnDelay(seconds);
+  }
+
+  function extremeStageIndex(seconds) {
+    var rate = rateAt(seconds);
+    var index = 0;
+    for (var i = 1; i < EXTREME_STAGES.length; i += 1) {
+      if (rate >= EXTREME_STAGES[i].rate) index = i;
+    }
+    return index;
+  }
+
+  function stageSpec(mode, index) {
+    if (mode === "extreme") {
+      var stage = EXTREME_STAGES[index] || EXTREME_STAGES[0];
+      return { cols: stage.cols, rows: stage.rows };
+    }
+    return { cols: 4, rows: 2 };
   }
 
   function gridFor(width, height) {
@@ -223,6 +284,18 @@
       fullscreen: rootEl.querySelector("[data-fg-fullscreen]"),
       fullscreenLabel: rootEl.querySelector("[data-fg-fullscreen-label]"),
       rate: rootEl.querySelector("[data-fg-rate]"),
+      stageChip: rootEl.querySelector("[data-fg-stage-chip]"),
+      stage: rootEl.querySelector("[data-fg-stage]"),
+      levels: rootEl.querySelectorAll("[data-fg-level]"),
+      startKicker: rootEl.querySelector("[data-fg-start-kicker]"),
+      startTitle: rootEl.querySelector("[data-fg-start-title]"),
+      startLead: rootEl.querySelector("[data-fg-start-lead]"),
+      startSteps: rootEl.querySelectorAll("[data-fg-start-step]"),
+      startNote: rootEl.querySelector("[data-fg-start-note]"),
+      hint: rootEl.querySelector("[data-fg-hint]"),
+      extremeGate: rootEl.querySelector("[data-fg-extreme-gate]"),
+      extremeResume: rootEl.querySelector("[data-fg-extreme-resume]"),
+      extremeQuit: rootEl.querySelector("[data-fg-extreme-quit]"),
       rotate: rootEl.querySelector("[data-fg-rotate]"),
       exitRotate: rootEl.querySelector("[data-fg-exit-rotate]"),
       endStars: rootEl.querySelector("[data-fg-end-stars]")
@@ -254,6 +327,11 @@
     var model = createWater();
     var faucets = [];
     var running = false;
+    var level = "normal";
+    var stageIndex = 0;
+    var activeCount = FAUCET_COUNT;
+    var pendingStart = false;
+    var extremeGate = false;
     var gameTime = 0;
     var closedCount = 0;
     var nextSpawnAt = 0.6;
@@ -269,7 +347,7 @@
     var bubbles = [];
     var ripples = [];
     var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    var best = readBest();
+    var best = readBest(level);
     var gyroSeen = false;
     var gyroBound = false;
     var gyroInitiated = false;
@@ -277,9 +355,13 @@
     var keyTilt = 0;
     var keyDirection = 0;
 
-    function readBest() {
+    function storeKeyFor(mode) {
+      return mode === "extreme" ? EXTREME_STORE_KEY : STORE_KEY;
+    }
+
+    function readBest(mode) {
       try {
-        var raw = window.localStorage.getItem(STORE_KEY);
+        var raw = window.localStorage.getItem(storeKeyFor(mode));
         var data = raw ? JSON.parse(raw) : null;
         if (data && typeof data === "object" && isFinite(data.seconds)) {
           return {
@@ -300,7 +382,7 @@
       if (record) {
         best = result;
         try {
-          window.localStorage.setItem(STORE_KEY, JSON.stringify(best));
+          window.localStorage.setItem(storeKeyFor(level), JSON.stringify(best));
         } catch (error) {}
       }
       return record;
@@ -326,9 +408,10 @@
       if (els.open) els.open.textContent = String(open);
       if (els.closed) els.closed.textContent = String(closedCount);
       if (els.rate) {
-        var rate = 1.35 / spawnDelay(gameTime);
+        var rate = rateAt(gameTime);
         els.rate.textContent = "×" + rate.toFixed(1).replace(".", ",");
       }
+      if (els.stage) els.stage.textContent = stageIndex + 1 + "/" + EXTREME_STAGES.length;
       if (els.best) els.best.textContent = formatTime(best.seconds);
       if (els.meterFill) els.meterFill.style.width = Math.min(100, percent) + "%";
       if (els.percent) els.percent.textContent = percent + "%";
@@ -339,10 +422,58 @@
       );
     }
 
+    function paintLevelUi() {
+      var copy = LEVEL_COPY[level];
+      var fullscreen = isFullscreen();
+      for (var i = 0; i < els.levels.length; i += 1) {
+        els.levels[i].setAttribute(
+          "aria-pressed",
+          String(els.levels[i].getAttribute("data-fg-level") === level)
+        );
+      }
+      rootEl.classList.toggle("is-extreme", level === "extreme");
+      if (els.startKicker) els.startKicker.textContent = copy.kicker;
+      if (els.startTitle) els.startTitle.textContent = copy.title;
+      if (els.startLead) els.startLead.textContent = copy.lead;
+      for (var s = 0; s < els.startSteps.length; s += 1) {
+        if (copy.steps[s]) els.startSteps[s].textContent = copy.steps[s];
+      }
+      if (els.startNote) els.startNote.hidden = !(level === "extreme" && !fullscreen);
+      if (els.stageChip) els.stageChip.hidden = level !== "extreme";
+      if (els.begin) {
+        var label =
+          level === "extreme" && !fullscreen ? copy.beginFullscreen : copy.begin;
+        els.begin.textContent = label;
+      }
+      if (els.hint) els.hint.textContent = copy.hint;
+      paintHud();
+    }
+
+    function applyActiveFaucets(count) {
+      activeCount = count;
+      for (var i = 0; i < faucets.length; i += 1) {
+        var f = faucets[i];
+        var on = i < count;
+        if (f.active === on) continue;
+        f.active = on;
+        f.el.hidden = !on;
+        if (!on) {
+          clearImminent(f);
+          applyOpen(f, false);
+        }
+      }
+    }
+
+    function applyStageGrid() {
+      var spec = level === "extreme" ? stageSpec("extreme", stageIndex) : gridFor(W, H);
+      applyActiveFaucets(spec.cols * spec.rows);
+      layoutFaucets();
+    }
+
     function buildFaucets() {
       if (!els.grid) return;
       els.grid.innerHTML = "";
-      for (var i = 0; i < FAUCET_COUNT; i += 1) {
+      for (var i = 0; i < MAX_FAUCETS; i += 1) {
         var button = document.createElement("button");
         button.type = "button";
         button.className = "faucet is-closed";
@@ -350,11 +481,13 @@
         button.setAttribute("aria-pressed", "false");
         button.setAttribute("aria-label", "Grifo " + (i + 1) + " cerrado");
         button.innerHTML = TAP_SVG;
+        button.hidden = true;
         button.addEventListener("click", onFaucetClick);
         els.grid.appendChild(button);
         faucets.push({
           el: button,
           index: i,
+          active: false,
           open: false,
           pending: false,
           openAt: 0,
@@ -470,7 +603,7 @@
       var candidates = [];
       for (var i = 0; i < faucets.length; i += 1) {
         var f = faucets[i];
-        if (!f.open && gameTime >= f.closedUntil) candidates.push(f);
+        if (f.active && !f.open && gameTime >= f.closedUntil) candidates.push(f);
       }
       return candidates;
     }
@@ -597,7 +730,7 @@
 
     function layoutFaucets() {
       if (!els.grid) return;
-      var spec = gridFor(W, H);
+      var spec = level === "extreme" ? stageSpec("extreme", stageIndex) : gridFor(W, H);
       els.grid.style.setProperty("--fg-cols", String(spec.cols));
       els.grid.style.setProperty("--fg-rows", String(spec.rows));
       els.grid.style.setProperty("--fg-bottom", Math.round(H * 0.26) + "px");
@@ -943,15 +1076,49 @@
       if (model.fillRatio() > 0.72) drawWarning(t);
     }
 
+    function advanceStage(next) {
+      stageIndex = clamp(next, 0, EXTREME_STAGES.length - 1);
+      var spec = EXTREME_STAGES[stageIndex];
+      applyActiveFaucets(spec.cols * spec.rows);
+      if (els.grid) {
+        els.grid.style.setProperty("--fg-cols", String(spec.cols));
+        els.grid.style.setProperty("--fg-rows", String(spec.rows));
+      }
+      layoutFaucets();
+      paintHud();
+      var message =
+        spec.cols === 4
+          ? "¡Otra fila de 4!"
+          : spec.rows === 2
+            ? "¡Dos filas de 5!"
+            : "¡Tres filas de 5!";
+      fx.callout(rootEl, message, { color: "#ffd84d", top: 11 });
+      fx.play("hint");
+      announce(
+        "Sube el ritmo: " +
+          spec.cols +
+          " columnas y " +
+          spec.rows +
+          (spec.rows === 1 ? " fila" : " filas") +
+          ", " +
+          spec.cols * spec.rows +
+          " grifos."
+      );
+    }
+
     function frame(now) {
       raf = 0;
-      if (!running || !visible || gate) return;
+      if (!running || !visible || gate || extremeGate) return;
       raf = window.requestAnimationFrame(frame);
       if (!lastFrame) lastFrame = now;
       var dt = Math.min(0.05, Math.max(0, (now - lastFrame) / 1000));
       lastFrame = now;
 
       gameTime += dt;
+      if (level === "extreme") {
+        var nextStage = extremeStageIndex(gameTime);
+        if (nextStage !== stageIndex) advanceStage(nextStage);
+      }
       var open = countOpen();
       model.addWater((H / FILL_SECONDS) * open * dt);
       model.setTilt(readTilt(dt));
@@ -973,7 +1140,7 @@
     }
 
     function startLoop() {
-      if (raf || !running || !visible || gate) return;
+      if (raf || !running || !visible || gate || extremeGate) return;
       lastFrame = 0;
       raf = window.requestAnimationFrame(frame);
     }
@@ -986,14 +1153,10 @@
       lastFrame = 0;
     }
 
-    function startGame() {
-      enableGyro();
-      if (els.start) els.start.hidden = true;
-      if (els.end) els.end.hidden = true;
-      if (els.grid) els.grid.inert = gate;
-      if (els.fullscreen) els.fullscreen.blur();
+    function resetRound(waterFraction) {
       model.reset();
       model.resize(W, H);
+      if (waterFraction > 0) model.addWater(H * waterFraction);
       pendingSpawn = null;
       for (var i = 0; i < faucets.length; i += 1) {
         clearImminent(faucets[i]);
@@ -1011,19 +1174,93 @@
       comboCount = 0;
       hudClock = 0;
       lastFrame = 0;
+    }
+
+    function startGame() {
+      if (level === "extreme" && !isFullscreen()) {
+        pendingStart = true;
+        paintLevelUi();
+        requestFullscreen();
+        return;
+      }
+      pendingStart = false;
+      extremeGate = false;
+      if (els.extremeGate) els.extremeGate.hidden = true;
+      enableGyro();
+      if (els.start) els.start.hidden = true;
+      if (els.end) els.end.hidden = true;
+      if (els.fullscreen) els.fullscreen.blur();
+      stageIndex = 0;
+      applyStageGrid();
+      resetRound(0);
+      if (els.grid) els.grid.inert = gate;
       running = true;
       paintHud();
-      announce("Partida en marcha. Cierra los grifos abiertos antes de que el agua llegue arriba.");
+      announce(
+        level === "extreme"
+          ? "Nivel extremo en marcha. Solo en pantalla completa: cierra los grifos antes de que el agua llegue arriba."
+          : "Partida en marcha. Cierra los grifos abiertos antes de que el agua llegue arriba."
+      );
       startLoop();
       draw(performance.now());
       if (faucets[0]) faucets[0].el.focus({ preventScroll: true });
     }
 
+    function selectLevel(mode) {
+      var next = mode === "extreme" ? "extreme" : "normal";
+      if (next === level) {
+        paintLevelUi();
+        return;
+      }
+      pendingStart = false;
+      if (running) {
+        running = false;
+        stopLoop();
+      }
+      level = next;
+      stageIndex = 0;
+      best = readBest(level);
+      extremeGate = false;
+      if (els.extremeGate) els.extremeGate.hidden = true;
+      if (els.end) els.end.hidden = true;
+      if (els.start) els.start.hidden = false;
+      applyStageGrid();
+      resetRound(0.07);
+      if (els.grid) els.grid.inert = true;
+      paintLevelUi();
+      draw(performance.now());
+      announce(
+        level === "extreme"
+          ? "Nivel extremo seleccionado. Solo se juega en pantalla completa."
+          : "Nivel normal seleccionado."
+      );
+    }
+
+    function quitExtremeRun() {
+      if (!running) return;
+      running = false;
+      stopLoop();
+      pendingStart = false;
+      stageIndex = 0;
+      extremeGate = false;
+      if (els.extremeGate) els.extremeGate.hidden = true;
+      applyStageGrid();
+      resetRound(0.07);
+      if (els.end) els.end.hidden = true;
+      if (els.start) els.start.hidden = false;
+      if (els.grid) els.grid.inert = true;
+      paintLevelUi();
+      draw(performance.now());
+      announce("Has salido del nivel extremo. Vuelve a pantalla completa para jugar.");
+      if (els.begin) els.begin.focus({ preventScroll: true });
+    }
+
     function showRanking(seconds, closed) {
       if (!els.ranking || !window.DAKARA_RANKING) return;
+      var extreme = level === "extreme";
       window.DAKARA_RANKING.mount(els.ranking, {
-        board: "cierra-el-grifo",
-        title: "Ranking · Top 5",
+        board: extreme ? RANKING_BOARD_EXTREME : RANKING_BOARD,
+        title: extreme ? "Ranking extremo · Top 5" : "Ranking · Top 5",
         fields: ["seconds", "closed"],
         compare: function (a, b) {
           return b.seconds - a.seconds || b.closed - a.closed;
@@ -1040,13 +1277,20 @@
       stopLoop();
       pendingSpawn = null;
       for (var i = 0; i < faucets.length; i += 1) clearImminent(faucets[i]);
+      var extreme = level === "extreme";
       var seconds = Math.round(gameTime);
       var record = saveBest(seconds, closedCount);
       model.addWater(H);
       model.resize(W, H);
       paintHud();
       if (els.endKicker) {
-        els.endKicker.textContent = record ? "Nuevo récord" : "Inundación total";
+        els.endKicker.textContent = record
+          ? extreme
+            ? "Nuevo récord extremo"
+            : "Nuevo récord"
+          : extreme
+            ? "Inundación total · Extremo"
+            : "Inundación total";
       }
       if (els.endTitle) {
         els.endTitle.textContent = record ? "Aguantaste más que nadie" : "El agua llegó arriba";
@@ -1055,7 +1299,7 @@
       if (els.endClosed) els.endClosed.textContent = String(closedCount);
       if (els.endBest) {
         els.endBest.textContent =
-          "Récord: " +
+          (extreme ? "Récord extremo: " : "Récord: ") +
           formatTime(best.seconds) +
           " · " +
           countLabel(best.closed, "grifo cerrado", "grifos cerrados");
@@ -1068,7 +1312,9 @@
       if (els.end) els.end.hidden = false;
       if (els.grid) els.grid.inert = true;
       announce(
-        "Fin: el agua ha llenado la pantalla. " +
+        (extreme
+          ? "Fin del nivel extremo: el agua ha llenado la pantalla. "
+          : "Fin: el agua ha llenado la pantalla. ") +
           formatTime(seconds) +
           " y " +
           countLabel(closedCount, "grifo cerrado", "grifos cerrados") +
@@ -1092,6 +1338,10 @@
 
     function isImmersive() {
       return rootEl.classList.contains("is-immersive");
+    }
+
+    function isFullscreen() {
+      return !!nativeFullscreen() || isImmersive();
     }
 
     function isIOS() {
@@ -1122,21 +1372,35 @@
       }
     }
 
-    function syncOrientationGate() {
-      var active = (!!nativeFullscreen() || isImmersive()) && isPortrait();
-      if (active === gate) return;
-      gate = active;
-      if (els.rotate) els.rotate.hidden = !active;
-      if (els.grid) els.grid.inert = active || !running;
+    /* Pausas: giro obligatorio en vertical (pantalla completa) y nivel extremo
+       solo en pantalla completa. Ambas congelan la partida en curso. */
+    function syncGates() {
+      var nextGate = (!!nativeFullscreen() || isImmersive()) && isPortrait();
+      if (nextGate !== gate) {
+        gate = nextGate;
+        if (els.rotate) els.rotate.hidden = !gate;
+        if (gate) announce("Gira el dispositivo: el juego va en horizontal.");
+      }
+      var nextExtreme = level === "extreme" && running && !isFullscreen();
+      if (nextExtreme !== extremeGate) {
+        extremeGate = nextExtreme;
+        if (els.extremeGate) els.extremeGate.hidden = !extremeGate;
+        if (extremeGate) {
+          announce(
+            "El nivel extremo solo se juega en pantalla completa. Vuelve a pantalla completa para seguir."
+          );
+          if (els.extremeResume) els.extremeResume.focus({ preventScroll: true });
+        }
+      }
+      if (els.grid) els.grid.inert = gate || extremeGate || !running;
       if (running) {
-        if (active) stopLoop();
+        if (gate || extremeGate) stopLoop();
         else startLoop();
       }
-      if (active) announce("Gira el dispositivo: el juego va en horizontal.");
     }
 
     function syncFullscreen() {
-      var active = !!nativeFullscreen() || isImmersive();
+      var active = isFullscreen();
       if (els.fullscreen) {
         els.fullscreen.setAttribute("aria-pressed", String(active));
         if (els.fullscreenLabel) {
@@ -1145,11 +1409,14 @@
       }
       if (nativeFullscreen()) lockLandscape();
       else unlockOrientation();
-      syncOrientationGate();
+      syncGates();
+      if (pendingStart && active) startGame();
+      paintLevelUi();
       window.setTimeout(function () {
         resizeCanvas();
         layoutFaucets();
-        syncOrientationGate();
+        syncGates();
+        paintLevelUi();
         if (!running) draw(performance.now());
       }, 70);
     }
@@ -1157,8 +1424,8 @@
     function enterImmersive() {
       rootEl.classList.add("is-immersive");
       document.body.classList.add("is-locked");
-      syncFullscreen();
       announce("Pantalla completa. Pulsa Escape para salir.");
+      syncFullscreen();
     }
 
     function exitImmersive() {
@@ -1203,16 +1470,26 @@
     }
 
     buildFaucets();
+    applyStageGrid();
     resizeCanvas();
-    model.reset();
-    model.resize(W, H);
-    model.addWater(H * 0.07);
-    paintHud();
+    resetRound(0.07);
+    paintLevelUi();
     draw(performance.now());
 
     if (els.begin) els.begin.addEventListener("click", startGame);
     if (els.restart) els.restart.addEventListener("click", startGame);
     if (els.again) els.again.addEventListener("click", startGame);
+    for (var lv = 0; lv < els.levels.length; lv += 1) {
+      els.levels[lv].addEventListener("click", function (event) {
+        selectLevel(event.currentTarget.getAttribute("data-fg-level"));
+      });
+    }
+    if (els.extremeResume) {
+      els.extremeResume.addEventListener("click", function () {
+        if (!isFullscreen()) requestFullscreen();
+      });
+    }
+    if (els.extremeQuit) els.extremeQuit.addEventListener("click", quitExtremeRun);
     if (els.exitRotate) {
       els.exitRotate.addEventListener("click", function () {
         exitFullscreen();
@@ -1221,7 +1498,7 @@
 
     if (els.fullscreen) {
       els.fullscreen.addEventListener("click", function () {
-        if (nativeFullscreen() || isImmersive()) exitFullscreen();
+        if (isFullscreen()) exitFullscreen();
         else requestFullscreen();
       });
     }
@@ -1240,7 +1517,9 @@
     document.addEventListener("keydown", function (event) {
       if (event.key !== "Tab") return;
       var box = null;
-      if (els.end && !els.end.hidden) box = els.end.querySelector('[role="dialog"]');
+      if (els.extremeGate && !els.extremeGate.hidden) {
+        box = els.extremeGate.querySelector('[role="dialog"]');
+      } else if (els.end && !els.end.hidden) box = els.end.querySelector('[role="dialog"]');
       else if (els.start && !els.start.hidden) box = els.start.querySelector('[role="dialog"]');
       if (box) fx.trapFocus(box, event);
     });
@@ -1270,9 +1549,9 @@
     window.addEventListener("orientationchange", function () {
       window.setTimeout(resizeCanvas, 150);
       window.setTimeout(layoutFaucets, 180);
-      window.setTimeout(syncOrientationGate, 160);
+      window.setTimeout(syncGates, 160);
     });
-    window.addEventListener("resize", syncOrientationGate);
+    window.addEventListener("resize", syncGates);
 
     if ("IntersectionObserver" in window) {
       var observer = new IntersectionObserver(
@@ -1296,6 +1575,10 @@
     module.exports = {
       createWater: createWater,
       spawnDelay: spawnDelay,
+      rateAt: rateAt,
+      extremeStageIndex: extremeStageIndex,
+      stageSpec: stageSpec,
+      EXTREME_STAGES: EXTREME_STAGES,
       gridFor: gridFor,
       normalizeTilt: normalizeTilt,
       formatTime: formatTime
