@@ -38,12 +38,17 @@
     botella: { name: "Botella de plástico", sub: "Envase PET", stream: "amarillo", emoji: "🧴" },
     lata: { name: "Lata de refresco", sub: "Aluminio", stream: "amarillo", emoji: "🥫" },
     yogur: { name: "Vaso de yogur", sub: "Plástico", stream: "amarillo", emoji: "🥣" },
+    brik: { name: "Brik de zumo", sub: "Envase mixto", stream: "amarillo", emoji: "🧃" },
     periodico: { name: "Periódico", sub: "Papel usado", stream: "azul", emoji: "📰" },
     caja: { name: "Caja de cartón", sub: "Cartón", stream: "azul", emoji: "📦" },
+    sobre: { name: "Sobre de papel", sub: "Papel usado", stream: "azul", emoji: "✉️" },
     frasco: { name: "Frasco de vidrio", sub: "Vidrio", stream: "verde", emoji: "🫙" },
+    botellavidrio: { name: "Botella de vidrio", sub: "Vidrio", stream: "verde", emoji: "🍾" },
     restos: { name: "Restos de comida", sub: "Orgánico", stream: "marron", emoji: "🍎" },
+    platano: { name: "Cáscara de plátano", sub: "Orgánico", stream: "marron", emoji: "🍌" },
     pila: { name: "Pila usada", sub: "Residuo especial", stream: "especiales", emoji: "🔋" },
-    bombilla: { name: "Bombilla fundida", sub: "Residuo especial", stream: "especiales", emoji: "💡" }
+    bombilla: { name: "Bombilla fundida", sub: "Residuo especial", stream: "especiales", emoji: "💡" },
+    pintura: { name: "Bote de pintura", sub: "Residuo especial", stream: "especiales", emoji: "🎨" }
   };
 
   var LEVELS = [
@@ -61,6 +66,33 @@
       residues: ["botella", "lata", "yogur", "periodico", "caja", "frasco", "restos", "pila", "bombilla"],
       blind: true,
       colsSm: 3,
+      colsWide: 6
+    },
+    {
+      n: 5,
+      residues: ["botella", "brik", "periodico", "sobre", "frasco", "botellavidrio", "restos", "platano", "pila", "pintura"],
+      blind: true,
+      colsSm: 4,
+      colsWide: 5
+    },
+    {
+      n: 6,
+      residues: [
+        "botella", "lata", "brik", "periodico", "caja", "sobre",
+        "frasco", "botellavidrio", "restos", "platano", "pila", "pintura"
+      ],
+      blind: true,
+      colsSm: 4,
+      colsWide: 6
+    },
+    {
+      n: 7,
+      residues: [
+        "botella", "yogur", "brik", "periodico", "caja", "sobre",
+        "frasco", "botellavidrio", "restos", "platano", "bombilla", "pintura"
+      ],
+      blind: true,
+      colsSm: 4,
       colsWide: 6
     }
   ];
